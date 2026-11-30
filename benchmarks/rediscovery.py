@@ -49,10 +49,10 @@ def signal_length(example):
     return None
 
 
-def run_version(bug, env, examples, seeds):
+def run_version(bug, env, examples, seeds, declarations=DECLARATIONS):
     """Verify every declaration of the bug's function on one release; one entry per seed."""
     with Remote(env, SETUP[bug.library]) as remote:
-        operators = DECLARATIONS[bug.function](remote)
+        operators = declarations[bug.function](remote)
         runs = []
         for seed in seeds:
             per_seed = {}

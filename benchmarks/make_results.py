@@ -5,7 +5,8 @@
 
 Reads the JSON and CSV files the benchmark scripts write (``mutant_results.json``,
 ``precision_mutants.json``, ``precision_oracles.json``, ``calibrated_tolerance.json``,
-``validation.json``, ``error_profile.csv``, ``rediscovery.json``, ``automutation/summary.json``, ``gpu_fft_profile.json``) and derives one value per key, such as
+``validation.json``, ``error_profile.csv``, ``rediscovery.json``, ``automutation/summary.json``,
+``automutation/equivalent.json``, ``rediscovery_equivalent.json``, ``gpu_fft_profile.json``) and derives one value per key, such as
 ``precision.fft_twiddles.default`` = ``90 ε``. It then
 
 - writes ``benchmarks/results.md`` (one table: key, value, source file) and
@@ -234,6 +235,28 @@ def automutation(r: Results):
     r.add("automutation.lines_dsp", d["lines"]["dsp_default"], src)
 
 
+def equivalence(r: Results):
+    src = "automutation/equivalent.json"
+    d = load(src)["summary"]
+    for group in ("dsp_survivors", "reached_not_seen", "upstream_only_not_reached", "neither"):
+        g = d[group]
+        r.add(f"equivalent.{group}", g["mutants"], src)
+        for ref in ("documented", "released"):
+            r.add(f"equivalent.{group}.{ref}", g[ref], src)
+            r.add(f"equivalent.{group}.{ref}_applicable", g[ref + "_applicable"], src)
+    for fn, g in d["reached_not_seen"]["by_function"].items():
+        r.add(f"equivalent.reached_not_seen.{fn}", g["mutants"], src)
+        for ref in ("documented", "released"):
+            r.add(f"equivalent.reached_not_seen.{fn}.{ref}", g[ref], src)
+    src = "rediscovery_equivalent.json"
+    (fht,) = [b for b in load(src)["bugs"] if b["key"] == "scipy-fht-odd"]
+    r.add("equivalent.fht.found", fht["rediscovered_seeds"], src)
+    firsts = [min(e["examples_tried"] for e in s["faulty_only"]) for s in fht["seeds"] if s["rediscovered"]]
+    sizes = [min(e["counterexample_length"] for e in s["faulty_only"]) for s in fht["seeds"] if s["rediscovered"]]
+    r.add("equivalent.fht.first_inputs", ", ".join(str(n) for n in firsts), src)
+    r.add("equivalent.fht.counterexample", max(sizes), src)
+
+
 def gpu_fft(r: Results):
     src = "gpu_fft_profile.json"
     d = load(src)
@@ -251,7 +274,7 @@ def gpu_fft(r: Results):
 def collect() -> Results:
     r = Results()
     for part in (mutants, precision, oracles, calibrated, validation, error_profile, comparison, iir_structure,
-                 rediscovery, automutation, gpu_fft):
+                 rediscovery, automutation, equivalence, gpu_fft):
         part(r)
     return r
 

@@ -1,0 +1,214 @@
+{
+ "examples": 200,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bugs": [
+  {
+   "key": "scipy-fht-odd",
+   "refs": [
+    "scipy/scipy#21668"
+   ],
+   "faulty_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1"
+   },
+   "fixed_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.0"
+   },
+   "rediscovered_seeds": 3,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "fht",
+       "relation": "equivalence",
+       "examples_tried": 10,
+       "counterexample_length": 3,
+       "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j"
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "fht",
+       "relation": "equivalence",
+       "examples_tried": 7,
+       "counterexample_length": 3,
+       "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j"
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "fht",
+       "relation": "equivalence",
+       "examples_tried": 3,
+       "counterexample_length": 3,
+       "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j"
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "seconds": 46.7,
+   "faulty_runs": [
+    {
+     "fht": {
+      "seconds": 4.1,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j",
+        "examples_tried": 10,
+        "counterexample_length": 3,
+        "counterexample": [
+         [
+          0.01,
+          0.0
+         ],
+         {
+          "N": 3,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 1,
+          "samples": [
+           1.0,
+           0.0,
+           0.0
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "fht": {
+      "seconds": 4.7,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j",
+        "examples_tried": 7,
+        "counterexample_length": 3,
+        "counterexample": [
+         [
+          0.01,
+          0.0
+         ],
+         {
+          "N": 3,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 1,
+          "samples": [
+           1.0,
+           0.0,
+           0.0
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "fht": {
+      "seconds": 4.2,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "equivalence (against fftlog): L2 error 7.501e-01 exceeds tolerance 1.623e-12 (N=3, ref norm 1.000e+00); worst sample 0: got 0.201671, reference -0.328733-5.13478e-16j",
+        "examples_tried": 3,
+        "counterexample_length": 3,
+        "counterexample": [
+         [
+          0.01,
+          0.0
+         ],
+         {
+          "N": 3,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 1,
+          "samples": [
+           1.0,
+           0.0,
+           0.0
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "fht": {
+      "seconds": 7.8,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 8.6,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 8.0,
+      "checked": [
+       "linearity",
+       "inversibility",
+       "equivalence"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  }
+ ]
+}

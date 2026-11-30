@@ -103,6 +103,76 @@ rounded to float16, a float16 output. A fault common to both precisions
 what a calibration and `dsp-props calibrate --compare` are for (see
 [Choosing a tolerance](tolerances.md#precision-regressions-between-two-versions)).
 
+## Comparison with a reference: `dp.equivalent`, `reference=`
+
+The relations above check the *structure* of an operator. A wrong operator of
+the right class (a filter with wrong coefficients that is still LTI and
+causal, a resampler with another default filter, a transform whose inverse
+undoes the same fault) satisfies all of them; see [the blind
+spots](blind-spots.md#a-wrong-operator-of-the-right-class). The one relation
+that sees it compares values with a reference:
+
+| Relation | Checked property |
+| --- | --- |
+| `equivalence` | for a drawn input x, ‖f(x) − ref(x)‖₂ is within the tolerance model, relative to ‖x‖ for filters and resamplers (as in their other relations) and to ‖ref(x)‖ otherwise. Each side gets its own copy of x. A shape mismatch, a non-finite output or an output less precise than the declared precision fails |
+
+The reference is a function `x -> expected output`: an earlier or simpler
+implementation, a computation in extended precision, or a closed form. It may
+return an array of any floating dtype (`long double` included) or a
+`DoubleDouble` pair. Every declaration takes it as `reference=`, and
+`dp.equivalent` adds it to a declaration, above or below the other decorator:
+
+```python
+import numpy as np
+from scipy import signal
+import dsp_props as dp
+from dsp_props.core.tolerance import FFTTolerance
+
+b, a = signal.butter(4, 0.2)
+
+@dp.equivalent(lambda x: signal.sosfilt(signal.tf2sos(b, a), x))
+@dp.lti_filter(transfer=(b, a))
+def my_filter(x):
+    ...
+
+@dp.equivalent()                      # the declaration's extended reference
+@dp.transform(inverse=np.fft.ifft)
+def my_fft(x):
+    ...
+
+@dp.equivalent(old_version, tolerance=FFTTolerance(c=100))   # alone: no other relation
+def new_version(x):
+    ...
+```
+
+- `dp.equivalent()` with no argument, above a declaration, takes the
+  reference `dp.calibrate` would use: `extended_dft` for a `dft` or `rdft`
+  transform, `longdouble_lfilter(b, a)` for a filter with `transfer=`.
+- `tolerance=` replaces the declaration's tolerance for this relation only.
+  By default the relation uses the declaration's tolerance, or its
+  calibration when a [tolerance file](tolerances.md) holds one. With a
+  float64 reference, the error is that of both implementations; with an
+  extended one, the operator's only.
+- Alone, `dp.equivalent(ref)` declares an operator of no other kind, checked
+  against the reference only (on real inputs, complex ones with
+  `complex_input=True`), with `FFTTolerance()` by default. It takes `max_n`,
+  `min_n`, `precision` and `float32` like any declaration; above another
+  declaration, these come from that declaration.
+- In a family, the factory gives the reference to each member
+  (`dp.lti_filter(reference=...)`): the counterexample is then the
+  parameters and the input, both shrunk.
+- A block processor is compared in one `process` call; block invariance
+  covers the rest.
+
+What the comparison is worth depends on the reference. A reference written
+from a closed form or from the documentation checks that the operator
+computes what is documented. The previous release of the same code checks a
+refactoring, and catches every change of value, intended or not. Where the
+documentation does not define the output (the default filter of
+`resample_poly` is not given), only another implementation can serve. The
+measurements on SciPy are in [automatic mutation](automutation.md#with-a-reference)
+and [rediscovery](rediscovery.md#with-a-reference).
+
 ## Operator families: `dp.family`
 
 A declaration fixes its parameters (coefficients, rates, default arguments),

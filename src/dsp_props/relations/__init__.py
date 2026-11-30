@@ -1,4 +1,5 @@
 from .base import Relation
+from .equivalence import EQUIVALENCE, EQUIVALENCE_RELATIONS, Equivalence, Reference
 from .lti import LTI_RELATIONS, BoundedGain, Causality, LTILinearity, TimeInvariance, TransferConsistency
 from .multirate import (
     MULTIRATE_RELATIONS,
@@ -22,6 +23,10 @@ from .transforms import (
 
 __all__ = [
     "Relation",
+    "Equivalence",
+    "Reference",
+    "EQUIVALENCE",
+    "EQUIVALENCE_RELATIONS",
     "LTI_RELATIONS",
     "LTILinearity",
     "TimeInvariance",
