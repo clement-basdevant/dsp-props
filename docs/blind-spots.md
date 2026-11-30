@@ -88,7 +88,10 @@ documentation, which exist for three of the four functions, kill
 ([automatic mutation](automutation.md#with-a-reference)). The other
 <!-- r:equivalent.reached_not_seen.released_survivors -->47<!-- /r --> give the release's values on every
 drawn input: they sit in `axis` handling, argument checks and options the
-declarations do not draw, which a reference cannot reach either. The
+declarations do not draw, which a reference cannot reach either. Declaring
+the default axis (`axis=`, `axis_arg=`) kills the `axis` ones
+([automatic mutation](automutation.md#multichannel-inputs-and-axis)); the
+options remain. The
 rediscovery miss on `fht` with an odd `n` is found on all three seeds with
 the documented closed form as reference.
 

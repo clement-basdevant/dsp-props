@@ -203,6 +203,13 @@ otherwise), so a channel of amplitude 1e-100 next to one of 1e100 is judged on
 its own scale. Transforms are compared on their raw output (`N // 2 + 1` bins
 for `kind="rdft"`).
 
+When the declared function wraps a library function, pass the axis on only
+when it is given (`lambda x, **kw: signal.decimate(x, q, **kw)`): a wrapper
+with its own default (`lambda x, axis=-1: signal.decimate(x, q, axis=axis)`)
+checks the wrapper's default, not the library's, and a wrong default in the
+library goes unseen ([automatic mutation](automutation.md#multichannel-inputs-and-axis)
+measures the difference).
+
 They catch a wrong default axis (invisible on 1-D signals, where axis 0 is the
 last axis), an ignored or mishandled `axis` argument (negative values, axis
 moved but not moved back), channels mixed, swapped or leaking into each other,

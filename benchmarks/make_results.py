@@ -287,6 +287,10 @@ def multichannel(r: Results):
         r.add(f"multichannel.dsp{name}_rate", f"{100 * dsp / total:.0f} %", src)
         r.add(f"multichannel.union{name}", union, src)
         r.add(f"multichannel.union{name}_rate", f"{100 * union / total:.0f} %", src)
+    src = "automutation/multichannel_v1.json"  # first version: wrappers with their own default axis
+    v1 = load(src)["summary"]
+    r.add("multichannel.v1.dsp_survivors", v1["dsp_survivors"]["multichannel"], src)
+    r.add("multichannel.default_axis", d["dsp_survivors"]["multichannel"] - v1["dsp_survivors"]["multichannel"], src)
 
 
 def gpu_fft(r: Results):
