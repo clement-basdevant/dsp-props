@@ -23,6 +23,7 @@ from ..core.doubledouble import DoubleDouble
 from ..core.tolerance import ToleranceError, ToleranceModel, check_precision, norm
 from ..generators import complex_signals, lengths, signals
 from .base import Relation
+from .channels import AXIS, CHANNELS
 from .precision import Float32Consistency
 
 
@@ -67,7 +68,7 @@ def _output(spec, x):
     from ..api import StreamingSpec
 
     if isinstance(spec, StreamingSpec):
-        return np.asarray(spec.make().process(x))
+        return np.asarray(spec.new().process(x))
     return np.asarray(spec.func(x))
 
 
@@ -134,4 +135,4 @@ def _fmt(v) -> str:
 
 
 EQUIVALENCE = Equivalence()
-EQUIVALENCE_RELATIONS = [EQUIVALENCE, Float32Consistency()]  # dp.equivalent alone
+EQUIVALENCE_RELATIONS = [EQUIVALENCE, Float32Consistency(), CHANNELS, AXIS]  # dp.equivalent alone

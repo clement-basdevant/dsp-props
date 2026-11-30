@@ -8,6 +8,7 @@ from hypothesis import strategies as st
 from ..core.tolerance import assert_close, check_precision
 from ..generators import block_splits, lengths, signals, split_blocks
 from .base import Relation
+from .channels import CHANNELS
 from .equivalence import EQUIVALENCE
 from .precision import Float32Consistency
 
@@ -33,12 +34,12 @@ class BlockInvariance(Relation):
 
     def check(self, spec, inputs):
         x, cuts = inputs
-        whole = np.asarray(spec.make().process(x))
-        proc = spec.make()
+        whole = np.asarray(spec.new().process(x))
+        proc = spec.new()
         parts = [np.asarray(proc.process(b)) for b in split_blocks(x, cuts)]
         streamed = np.concatenate(parts) if parts else np.zeros(0, x.dtype)
         check_precision(whole, spec.precision, f"{self.name} (one call)")
         assert_close(streamed, whole, spec.tolerance, what=f"{self.name} (cuts={cuts})", precision=spec.precision)
 
 
-STREAMING_RELATIONS = [BlockInvariance(), Float32Consistency(), EQUIVALENCE]
+STREAMING_RELATIONS = [BlockInvariance(), Float32Consistency(), EQUIVALENCE, CHANNELS]

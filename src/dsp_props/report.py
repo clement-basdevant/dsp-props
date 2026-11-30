@@ -17,6 +17,8 @@ def describe(value) -> Any:
     if isinstance(value, np.ndarray):
         v = value.ravel()
         info = {"N": int(v.size), "dtype": str(v.dtype)}
+        if value.ndim > 1:
+            info["shape"] = list(value.shape)
         if v.size and np.all(np.isfinite(v)):
             info["max_abs"] = float(np.max(np.abs(v)))
             info["nonzero"] = int(np.count_nonzero(v))
@@ -41,10 +43,11 @@ def _scalar(s):
 def _short(desc) -> str:
     """One-line rendering of ``describe`` output."""
     if isinstance(desc, dict) and "N" in desc:
+        shape = f"shape {tuple(desc['shape'])}" if "shape" in desc else ""
         if "samples" in desc:
             vals = ", ".join(_fmt(s) for s in desc["samples"])
-            return f"[{vals}]"
-        parts = [f"N={desc['N']}"]
+            return f"array([{vals}], {shape})" if shape else f"[{vals}]"
+        parts = [shape] if shape else [f"N={desc['N']}"]
         if "max_abs" in desc:
             parts.append(f"max|x|={desc['max_abs']:.3g}")
             parts.append(f"{desc['nonzero']} non-zero")

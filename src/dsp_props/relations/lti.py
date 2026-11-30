@@ -12,6 +12,7 @@ from hypothesis import strategies as st
 from ..core.tolerance import assert_close, check_precision, norm
 from ..generators import lengths, signal_pairs, signals
 from .base import Relation
+from .channels import AXIS, CHANNELS
 from .equivalence import EQUIVALENCE
 from .precision import Float32Consistency
 
@@ -177,4 +178,5 @@ class BoundedGain(Relation):
             )
 
 
-LTI_RELATIONS = [LTILinearity(), TimeInvariance(), Causality(), TransferConsistency(), BoundedGain(), Float32Consistency(), EQUIVALENCE]
+LTI_RELATIONS = [LTILinearity(), TimeInvariance(), Causality(), TransferConsistency(), BoundedGain(), Float32Consistency(), EQUIVALENCE,
+                 CHANNELS, AXIS]

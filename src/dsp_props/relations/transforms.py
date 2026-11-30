@@ -8,6 +8,7 @@ from hypothesis import strategies as st
 from ..core.tolerance import ToleranceError, assert_close, check_precision, norm
 from ..generators import complex_signals, lengths, signal_pairs, signals
 from .base import Relation
+from .channels import AXIS, CHANNELS
 from .equivalence import EQUIVALENCE
 from .precision import Float32Consistency
 
@@ -197,4 +198,6 @@ TRANSFORM_RELATIONS = [
     RealBins(),
     Float32Consistency(),
     EQUIVALENCE,
+    CHANNELS,
+    AXIS,
 ]
