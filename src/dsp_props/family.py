@@ -34,19 +34,32 @@ __all__ = ["family", "FamilySpec", "FamilyRelation"]
 
 def _kind_relations(member) -> list:
     """Every relation of the member's kind (whether or not it applies to this member)."""
-    from .api import LTISpec, MultirateSpec, StreamingSpec, TransformSpec
-    from .relations import LTI_RELATIONS, MULTIRATE_RELATIONS, STREAMING_RELATIONS, TRANSFORM_RELATIONS
+    from .api import LTISpec, MultirateSpec, ReferenceSpec, StreamingSpec, TransformSpec
+    from .relations import (
+        EQUIVALENCE_RELATIONS,
+        LTI_RELATIONS,
+        MULTIRATE_RELATIONS,
+        STREAMING_RELATIONS,
+        TRANSFORM_RELATIONS,
+    )
 
     kinds = {TransformSpec: TRANSFORM_RELATIONS, LTISpec: LTI_RELATIONS, MultirateSpec: MULTIRATE_RELATIONS,
-             StreamingSpec: STREAMING_RELATIONS}
+             StreamingSpec: STREAMING_RELATIONS, ReferenceSpec: EQUIVALENCE_RELATIONS}
     return kinds.get(type(member), [])
 
 
 def _all_relations():
-    from .relations import LTI_RELATIONS, MULTIRATE_RELATIONS, STREAMING_RELATIONS, TRANSFORM_RELATIONS
+    from .relations import (
+        EQUIVALENCE_RELATIONS,
+        LTI_RELATIONS,
+        MULTIRATE_RELATIONS,
+        STREAMING_RELATIONS,
+        TRANSFORM_RELATIONS,
+    )
 
     unique: list[Relation] = []
-    for rel in [*TRANSFORM_RELATIONS, *LTI_RELATIONS, *MULTIRATE_RELATIONS, *STREAMING_RELATIONS]:
+    for rel in [*TRANSFORM_RELATIONS, *LTI_RELATIONS, *MULTIRATE_RELATIONS, *STREAMING_RELATIONS,
+                *EQUIVALENCE_RELATIONS]:
         if all(rel is not r for r in unique):
             unique.append(rel)
     return unique

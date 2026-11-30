@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import os
 import time
 from collections.abc import Callable
@@ -15,7 +16,14 @@ from hypothesis import seed as _seed
 from hypothesis.errors import FlakyFailure, HypothesisException
 
 from .core.tolerance import FFTTolerance, ToleranceModel
-from .relations import LTI_RELATIONS, MULTIRATE_RELATIONS, STREAMING_RELATIONS, TRANSFORM_RELATIONS
+from .relations import (
+    EQUIVALENCE_RELATIONS,
+    LTI_RELATIONS,
+    MULTIRATE_RELATIONS,
+    STREAMING_RELATIONS,
+    TRANSFORM_RELATIONS,
+)
+from .relations.equivalence import Reference
 from .report import Failure, PropertyViolation, Report
 
 KINDS = ("dft", "rdft", "generic")
@@ -75,6 +83,7 @@ class TransformSpec:
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
+    reference: Reference | None = None  # compared with it by the equivalence relation
 
     @property
     def relations(self):
@@ -114,6 +123,7 @@ class StreamingSpec:
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
+    reference: Reference | None = None  # compared with it by the equivalence relation
 
     @property
     def relations(self):
@@ -137,6 +147,7 @@ class LTISpec:
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
+    reference: Reference | None = None  # compared with it by the equivalence relation
 
     @property
     def relations(self):
@@ -144,7 +155,7 @@ class LTISpec:
 
 
 def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max_n=512,
-               precision=np.float64, float32=False, min_n=1):
+               precision=np.float64, float32=False, min_n=1, reference=None):
     """Declare a linear time-invariant filter applied with zero initial state.
 
     Checks linearity, time invariance and (if ``causal``) causality. With
@@ -174,6 +185,12 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     more samples than its padding: the relations then draw lengths in
     ``[min_n, max_n]`` only. Leave it at 1 unless the documentation rules
     shorter inputs out, since short inputs are where many faults show.
+
+    ``reference`` (every declaration takes it) is a function ``x -> y`` that
+    computes the expected output: an earlier or simpler implementation, an
+    extended-precision one, or a closed form. The ``equivalence`` relation
+    then compares the operator with it on every drawn input (see
+    ``dp.equivalent``, which also adds a reference to a declaration).
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
@@ -191,11 +208,10 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
             tolerance = FFTTolerance(c=1000.0)
 
     def decorate(func):
-        func.__dsp_props__ = LTISpec(func=func, causal=causal, transfer=transfer, max_gain=max_gain,
-                                     tolerance=tolerance, max_n=max_n, precision=precision,
-                                     tolerance_declared=declared, float32=float32,
-                                     min_n=min_n)
-        return func
+        return _declare(func, LTISpec(func=func, causal=causal, transfer=transfer, max_gain=max_gain,
+                                      tolerance=tolerance, max_n=max_n, precision=precision,
+                                      tolerance_declared=declared, float32=float32,
+                                      min_n=min_n, reference=_reference(reference)))
 
     return decorate
 
@@ -222,6 +238,7 @@ class MultirateSpec:
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
+    reference: Reference | None = None  # compared with it by the equivalence relation
 
     @property
     def relations(self):
@@ -233,7 +250,8 @@ class MultirateSpec:
 
 
 def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=1e-2,
-              stopband=0.1, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1):
+              stopband=0.1, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1,
+              reference=None):
     """Declare a rational resampler (up by ``up``, down by ``down``), like ``resample_poly``.
 
     Checks linearity and periodic time invariance (an input delay of
@@ -241,8 +259,8 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     disabled with ``None``: the output length (``"ceil"``: ceil(N up / down),
     ``"floor"``, or a callable), the DC gain within ``ripple`` away from the
     edges, and, when decimating, that a tone above the output Nyquist
-    frequency comes out below ``stopband`` (relative amplitude). ``precision``
-    and ``float32`` as for ``lti_filter``.
+    frequency comes out below ``stopband`` (relative amplitude). ``precision``,
+    ``float32`` and ``reference`` as for ``lti_filter``.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
@@ -256,34 +274,33 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     rule = rules[length] if (length is None or isinstance(length, str)) else length
 
     def decorate(func):
-        func.__dsp_props__ = MultirateSpec(func=func, up=up, down=down, causal=causal, length=rule,
-                                           dc_gain=dc_gain, ripple=ripple, stopband=stopband,
-                                           tolerance=tolerance or FFTTolerance(c=1000.0), max_n=max_n,
-                                           precision=precision, tolerance_declared=tolerance is not None,
-                                           float32=float32, min_n=min_n)
-        return func
+        return _declare(func, MultirateSpec(func=func, up=up, down=down, causal=causal, length=rule,
+                                            dc_gain=dc_gain, ripple=ripple, stopband=stopband,
+                                            tolerance=tolerance or FFTTolerance(c=1000.0), max_n=max_n,
+                                            precision=precision, tolerance_declared=tolerance is not None,
+                                            float32=float32, min_n=min_n, reference=_reference(reference)))
 
     return decorate
 
 
-def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1):
+def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None):
     """Declare a block processor: a class (or factory) whose instances have ``process(block)``.
 
     ``dp.verify`` then checks that a split into blocks gives the same output
     as one call. The splits drawn mix arbitrary cut points (up to
     ``max(N, 16)`` blocks, empty and one-sample blocks included), blocks of
     one sample, and blocks of a fixed size (see ``generators.block_splits``).
-    ``precision`` and ``float32`` as for ``lti_filter``.
+    ``precision``, ``float32`` and ``reference`` as for ``lti_filter``; the
+    reference is compared with one ``process`` call on the whole signal.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
 
     def decorate(make):
-        make.__dsp_props__ = StreamingSpec(make=make, tolerance=tolerance or FFTTolerance(c=1000.0),
-                                           max_n=max_n, precision=precision,
-                                           tolerance_declared=tolerance is not None, float32=float32,
-                                           min_n=min_n)
-        return make
+        return _declare(make, StreamingSpec(make=make, tolerance=tolerance or FFTTolerance(c=1000.0),
+                                            max_n=max_n, precision=precision,
+                                            tolerance_declared=tolerance is not None, float32=float32,
+                                            min_n=min_n, reference=_reference(reference)))
 
     return decorate
 
@@ -313,7 +330,7 @@ def stateful(func, init_state, **kwargs):
 
 def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval_scale=None,
               real_input_hermitian=False, real_input_only=None, inverse_takes_length=None,
-              tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1):
+              tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None):
     """Declare a function as a transform; ``dp.verify`` then checks it.
 
     ``kind="dft"``: complex DFT (shift and convolution theorems apply).
@@ -321,7 +338,7 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
     ``numpy.fft.rfft``; its inverse is called as ``inverse(X, N)``.
     ``kind="generic"``: any linear transform (DCT, wavelets, STFT...): only
     linearity, Parseval and inversibility are checked.
-    ``precision`` and ``float32`` as for ``lti_filter``.
+    ``precision``, ``float32`` and ``reference`` as for ``lti_filter``.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
@@ -333,7 +350,7 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
         inverse_takes_length = kind == "rdft"
 
     def decorate(func):
-        func.__dsp_props__ = TransformSpec(
+        return _declare(func, TransformSpec(
             func=func,
             inverse=inverse,
             kind=kind,
@@ -349,8 +366,126 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
             tolerance_declared=tolerance is not None,
             float32=float32,
             min_n=min_n,
-        )
-        return func
+            reference=_reference(reference),
+        ))
+
+    return decorate
+
+
+def _reference(reference, tolerance=None, name=""):
+    """A ``Reference`` from what a declaration was given (``None``, a callable or a ``Reference``)."""
+    if reference is None or isinstance(reference, Reference):
+        return reference
+    if not callable(reference):
+        raise TypeError(f"reference must be a function x -> expected output, got {reference!r}")
+    return Reference(reference, tolerance, name)
+
+
+def _declare(obj, spec):
+    """Store ``spec`` on ``obj``, keeping a reference that ``dp.equivalent`` attached first.
+
+    So that ``@dp.equivalent(ref)`` works above or below the other decorator.
+    """
+    previous = getattr(obj, "__dsp_props__", None)
+    if spec.reference is None and isinstance(previous, ReferenceSpec):
+        spec.reference = previous.reference
+    obj.__dsp_props__ = spec
+    return obj
+
+
+@dataclass
+class ReferenceSpec:
+    """Declaration made by ``dp.equivalent`` alone: an operator checked against a reference only."""
+
+    func: Callable
+    reference: Reference
+    tolerance: ToleranceModel = field(default_factory=FFTTolerance)
+    max_n: int = 512
+    min_n: int = 1
+    precision: np.dtype = np.dtype(np.float64)
+    complex_input: bool = False
+    tolerance_declared: bool = False
+    float32: bool = False
+
+    @property
+    def relations(self):
+        return [r for r in EQUIVALENCE_RELATIONS if r.applies(self)]
+
+
+_UNSET: Any = object()
+
+
+def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_UNSET, precision=_UNSET,
+               complex_input=_UNSET, float32=_UNSET):
+    """Declare that an operator computes the same values as ``reference``.
+
+    ``reference(x)`` returns the expected output for the input ``x``: an
+    earlier or simpler implementation, an extended-precision computation
+    (``dp.core.extended_dft``, ``dp.core.longdouble_lfilter``), or a closed
+    form. It may return an array or a ``DoubleDouble`` pair. The
+    ``equivalence`` relation compares the operator's output with it, in L2
+    norm, on every drawn input, and shrinks a failing input like any other
+    relation. This is the relation that sees a wrong operator of the right
+    class, which the structural relations cannot (``docs/blind-spots.md``).
+
+    Above or below another declaration, it adds the reference to it, and all
+    the relations of that declaration still run::
+
+        @dp.equivalent(lambda x: signal.lfilter(b, a, x))
+        @dp.lti_filter(transfer=(b, a))
+        def my_filter(x): ...
+
+    ``reference=None`` there takes the declaration's extended-precision
+    reference, as ``dp.calibrate`` does (``extended_dft`` for a ``dft`` or
+    ``rdft`` transform, ``longdouble_lfilter`` for a filter with
+    ``transfer=``). ``tolerance`` replaces the declaration's tolerance model
+    for this relation only; the default is the declaration's (or its
+    calibration, with a tolerance file). The input options (``max_n``,
+    ``min_n``, ``precision``) are the declaration's.
+
+    Alone, it declares an operator of no other kind, checked against the
+    reference only (and in single precision with ``float32=True``), on real
+    inputs, or complex ones with ``complex_input=True``. Its tolerance is
+    ``tolerance``, by default ``FFTTolerance()`` (20 eps log2 N) relative to
+    the norm of the reference output.
+    """
+    standalone = {"max_n": max_n, "min_n": min_n, "precision": precision, "complex_input": complex_input,
+                  "float32": float32}
+
+    def decorate(obj):
+        spec = getattr(obj, "__dsp_props__", None)
+        from .family import FamilySpec
+
+        if isinstance(spec, FamilySpec):
+            raise TypeError("dp.equivalent on a family: give the reference to the declaration that the "
+                            "factory returns (reference= or dp.equivalent inside the factory)")
+        if spec is None or isinstance(spec, ReferenceSpec):
+            if reference is None:
+                raise TypeError("dp.equivalent() without a reference takes the declaration's extended "
+                                "reference: put it above the other decorator, or give a reference function")
+            opts = {k: v for k, v in standalone.items() if v is not _UNSET}
+            n_max = opts.get("max_n", 512)
+            obj.__dsp_props__ = ReferenceSpec(
+                func=obj, reference=_reference(reference, None, name),
+                tolerance=tolerance or FFTTolerance(), max_n=n_max,
+                min_n=_min_n(opts.get("min_n", 1), n_max),
+                precision=_precision(opts.get("precision", np.float64)),
+                complex_input=bool(opts.get("complex_input", False)),
+                tolerance_declared=tolerance is not None, float32=bool(opts.get("float32", False)))
+            return obj
+        given_opts = sorted(k for k, v in standalone.items() if v is not _UNSET)
+        if given_opts:
+            raise TypeError(f"dp.equivalent on a declared operator takes its input options from the "
+                            f"declaration; set {given_opts} there")
+        if reference is None:
+            from .tolerances import default_reference
+
+            label, func = default_reference(spec)
+            ref = Reference(func, tolerance, name or label)
+        else:
+            ref = _reference(reference, tolerance, name)
+        obj.__dsp_props__ = dataclasses.replace(spec, reference=ref)
+        return obj
 
     return decorate
 
@@ -459,7 +594,7 @@ def verify(func, *, max_examples=None, raise_on_failure=True, derandomize=False,
     """
     spec = getattr(func, "__dsp_props__", None)
     if spec is None:
-        raise TypeError(f"{func!r} has no dsp-props declaration (use @dp.transform, @dp.lti_filter, @dp.resampler or @dp.streaming)")
+        raise TypeError(f"{func!r} has no dsp-props declaration (use @dp.transform, @dp.lti_filter, @dp.resampler, @dp.streaming or @dp.equivalent)")
     from .tolerances import apply
 
     spec, tolerance_source = apply(spec, func, tolerances)

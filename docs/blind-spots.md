@@ -59,6 +59,39 @@ that closes them:
 - `real_input_hermitian=False` (the default) skips the Hermitian-symmetry
   relation for a complex DFT.
 
+**Declare a reference when you have one.** `dp.equivalent(reference)`, or
+`reference=` on any declaration, adds the `equivalence` relation: the
+operator's values are compared with those of a reference implementation, an
+extended-precision computation or a closed form, on drawn inputs, and the
+counterexample is shrunk like any other ([catalogue](relations.md#comparison-with-a-reference-dpequivalent-reference)).
+It is the only relation that sees a wrong operator of the right class, and it
+is only as good as its reference:
+
+- a reference written from the documentation checks what is documented, and
+  nothing the documentation leaves open. `resample_poly`'s documentation does
+  not give the length of its default filter, so it defines no output to
+  compare with;
+- the previous release of the same code catches any change of value, which is
+  what a refactoring needs, but it also flags intended changes, and it cannot
+  find a fault the two releases share;
+- the tolerance is the declaration's by default. Two float64 implementations
+  differ by the error of both, and a reference evaluated differently (special
+  functions of large arguments, say) can need its own derived model, as
+  `fht`'s does ([rediscovery](rediscovery.md#with-a-reference)).
+
+On the SciPy mutants that the structural relations let through, the released
+SciPy as reference kills <!-- r:equivalent.reached_not_seen.released -->17<!-- /r -->
+of the <!-- r:equivalent.reached_not_seen -->64<!-- /r --> that SciPy's tests
+kill on lines the declarations reach; the references written from the
+documentation, which exist for three of the four functions, kill
+<!-- r:equivalent.reached_not_seen.documented -->3<!-- /r --> of them
+([automatic mutation](automutation.md#with-a-reference)). The other
+<!-- r:equivalent.reached_not_seen.released_survivors -->47<!-- /r --> give the release's values on every
+drawn input: they sit in `axis` handling, argument checks and options the
+declarations do not draw, which a reference cannot reach either. The
+rediscovery miss on `fht` with an odd `n` is found on all three seeds with
+the documented closed form as reference.
+
 ## Parameters are not generated
 
 A declaration fixes the operator's parameters (filter coefficients, rates, the

@@ -12,6 +12,7 @@ from hypothesis import strategies as st
 from ..core.tolerance import assert_close, check_precision, norm
 from ..generators import lengths, signal_pairs, signals
 from .base import Relation
+from .equivalence import EQUIVALENCE
 from .precision import Float32Consistency
 
 REAL_COEFFS = [1.0, -1.0, 2.0, 0.5, -0.75, 3.0]
@@ -176,4 +177,4 @@ class BoundedGain(Relation):
             )
 
 
-LTI_RELATIONS = [LTILinearity(), TimeInvariance(), Causality(), TransferConsistency(), BoundedGain(), Float32Consistency()]
+LTI_RELATIONS = [LTILinearity(), TimeInvariance(), Causality(), TransferConsistency(), BoundedGain(), Float32Consistency(), EQUIVALENCE]

@@ -19,7 +19,10 @@ Version 0.1.5 publiée sur PyPI (procédure : `RELEASING.md`). Plan de développ
    streaming (découpages tirés par `block_splits` : coupures arbitraires jusqu'à max(N, 16)
    blocs, vides et d'un échantillon compris, blocs d'un échantillon, blocs de taille fixe),
    cohérence float32/float64 (`float32=True` sur une déclaration float64 : sortie float32
-   proche de la sortie float64 à ε float32, entrées réelles seulement ; action 2.3).
+   proche de la sortie float64 à ε float32, entrées réelles seulement ; action 2.3),
+   équivalence à une référence (`dp.equivalent(ref)` ou `reference=` sur toute déclaration :
+   implémentation de référence, calcul étendu ou forme close, comparés en norme ℓ2 sur les
+   entrées tirées ; seule relation qui voit un opérateur faux de la bonne classe ; idée 1.1).
 2. **Générateurs de signaux** (stratégies Hypothesis) : impulsions, constantes, sinusoïdes
    hors grille et quasi-Nyquist, paires de tons proches, signaux parcimonieux, bruit blanc ;
    longueurs pathologiques (1, 2, premiers, 2^k ± 1 : environ 15 % des longueurs tirées sur
@@ -99,6 +102,8 @@ python benchmarks/campaign.py          # campagne sur 46 cibles réelles
 python benchmarks/error_profile.py     # profil d'erreur FFT, N = 2..1200
 dsp-props calibrate mod.py --tolerances tolerances.json [--compare]  # calibration versionnée
 env/lock.sh                            # recompile le verrou env/requirements-py312-linux.txt (uv, hachages) ; Dockerfile à la racine
+python benchmarks/automutation/equivalent.py # relation d'équivalence sur les 303 mutants SciPy survivants (~40 min)
+python benchmarks/rediscovery_equivalent.py  # fht n impair avec la forme close de la doc comme référence
 python benchmarks/make_results.py      # chiffres cités (results.md/.tex, marqueurs <!-- r:clé -->) ; --check en CI
 ```
 
@@ -146,6 +151,13 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   seule la FFT PyTorch (<!-- r:calibrated.torch_fft -->156 ε<!-- /r --> contre <!-- r:calibrated.numpy_fft -->2.7 ε<!-- /r --> pour NumPy) est signalée. Sur 5 filtres et 4
   rapports, calibré <!-- r:calibrated.gain_min -->7<!-- /r --> à <!-- r:calibrated.gain_max -->3400<!-- /r --> fois plus fin que le défaut : le modèle IIR dérivé est pessimiste.
   La calibration suppose une implémentation de confiance et une référence étendue.
+- Relation d'équivalence (idée 1.1, `dp.equivalent`) : sur les <!-- r:equivalent.reached_not_seen -->64<!-- /r --> mutants SciPy « atteints mais pas vus »,
+  la version publiée comme référence en tue <!-- r:equivalent.reached_not_seen.released -->17<!-- /r --> (filtre par défaut de `resample_poly`, filtres de `decimate`),
+  les références écrites d'après la doc <!-- r:equivalent.reached_not_seen.documented -->3<!-- /r --> (pas de référence documentée pour `resample_poly`) ; les
+  <!-- r:equivalent.reached_not_seen.released_survivors -->47<!-- /r --> autres donnent les valeurs de la version publiée (axis, contrôles d'arguments, options non tirées).
+  dsp-props passe de <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> à <!-- r:equivalent.dsp_released_rate -->62 %<!-- /r -->, l'union de <!-- r:automutation.union_rate -->82 %<!-- /r --> à <!-- r:equivalent.union_released_rate -->84 %<!-- /r -->. `fht` n impair retrouvé
+  <!-- r:equivalent.fht.found -->3<!-- /r -->/3 avec la forme close de la doc (`benchmarks/bugcorpus/references.py`). Références écrites après
+  lecture des survivants et du bug : compté à part, le score de la redécouverte (7/12) ne change pas.
 - Changements récents (PR #7 à #10, fusionnées) :
   - #8 : la relation « transfer function » borne la queue tronquée de la réponse
     impulsionnelle (`tail_l1_bound`, solution de Lyapunov) au lieu de supposer 1e-17 ·
