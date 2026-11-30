@@ -248,6 +248,17 @@ def equivalence(r: Results):
         r.add(f"equivalent.reached_not_seen.{fn}", g["mutants"], src)
         for ref in ("documented", "released"):
             r.add(f"equivalent.reached_not_seen.{fn}.{ref}", g[ref], src)
+    base = load("automutation/summary.json")["overall"]
+    total = base["mutants"]
+    for ref in ("documented", "released"):
+        dsp = base["dsp_default"] + d["dsp_survivors"][ref]
+        union = base["union"] + d["neither"][ref]
+        r.add(f"equivalent.dsp_{ref}", dsp, src)
+        r.add(f"equivalent.dsp_{ref}_rate", f"{100 * dsp / total:.0f} %", src)
+        r.add(f"equivalent.union_{ref}", union, src)
+        r.add(f"equivalent.union_{ref}_rate", f"{100 * union / total:.0f} %", src)
+    rns = d["reached_not_seen"]
+    r.add("equivalent.reached_not_seen.released_survivors", rns["mutants"] - rns["released"], src)
     src = "rediscovery_equivalent.json"
     (fht,) = [b for b in load(src)["bugs"] if b["key"] == "scipy-fht-odd"]
     r.add("equivalent.fht.found", fht["rediscovered_seeds"], src)

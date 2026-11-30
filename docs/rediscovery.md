@@ -106,7 +106,8 @@ error is above the declared bound only for filters of some length.
 - **`fht` with odd `n`.** The faulty release drops an imaginary part that a correct transform
   keeps. The result is still linear, and its declared inverse (the faulty `ifht`) undoes it. This is
   a fault of value, the blind spot of `docs/blind-spots.md`: only a reference, or a known closed
-  form, sees it.
+  form, sees it. With the closed form of the documentation as reference, the equivalence relation
+  finds it (see [below](#with-a-reference)).
 - **`decimate` with complex zeros.** The fault needs a `dlti` filter with real poles and complex
   zeros. The family draws real filters only. A family over complex filters would find it, but such
   a family would be written after reading the bug.
@@ -116,6 +117,49 @@ error is above the declared bound only for filters of some length.
   its input").
 - **`stft` with a large window.** The fault needs `n_fft` above about 2^15, where one frame exceeds
   librosa's memory block. The declaration draws at most `max_n = 512` samples.
+
+## With a reference
+
+The equivalence relation (`dp.equivalent`, see [the catalogue](relations.md#comparison-with-a-reference-dpequivalent-reference))
+compares values with a reference. It was added after this campaign, to close the `fht` miss. To keep
+the campaign's score as it was measured, the run with a reference is separate:
+`python benchmarks/rediscovery_equivalent.py` checks the bugs whose function has a reference in
+`benchmarks/bugcorpus/references.py`, with the same releases, seeds and criterion. Results go to
+`benchmarks/rediscovery_equivalent.json`.
+
+**Written after reading the bug.** The reference and its tolerance were written with the miss
+known, unlike the declarations of `corpus.py`. What limits the bias:
+
+- The reference is the documented definition, not SciPy's code. `fht`'s docstring defines the
+  input as a periodic sequence on a log-spaced grid centred at `(n - 1) / 2`; each Fourier mode
+  `(r / r_c)^(i eta)` of such a sequence has the closed-form transform
+  `(k r_c)^(-i eta) U(i eta)`, `U(x) = 2^x Gamma((mu + 1 + x) / 2) / Gamma((mu + 1 - x) / 2)`
+  (Hamilton 2000, cited by the docstring). `fftlog` sums these modes in O(n²), without an FFT. The
+  one choice the documentation leaves open is the Nyquist mode of an even `n`, split evenly between
+  `+n/2` and `-n/2` so that a real input stays real. Nothing in it is specific to odd `n`.
+- It was checked once against SciPy 1.18.1 (a fixed release), on N = 1 to 512, and agreed at the
+  first try; nothing was changed after that check.
+- Its tolerance is derived, not fitted. The transform is unitary (`|U(i eta)| = 1`), so the
+  difference between two implementations is the error on the phases of the `U(i eta)`, sums of
+  terms up to phi, a few hundred radians when `dln` is small: 8 eps phi for two implementations of
+  about four roundings each, plus the default 20 eps log2 N of a transform (`FFTLogTolerance`).
+  Measured against SciPy 1.18.1, the difference stays below 1.6 eps (phi + log2 N).
+
+| Bug | Releases | Found | Relation | First failing input | Counterexample |
+| --- | --- | --- | --- | --- | --- |
+| `fht`, odd `n` (scipy#21668) | 1.14.1 → 1.15.0 | <!-- r:equivalent.fht.found -->3<!-- /r -->/3 | equivalence | <!-- r:equivalent.fht.first_inputs -->10, 7, 3<!-- /r --> | <!-- r:equivalent.fht.counterexample -->3<!-- /r --> samples |
+
+The counterexample is the impulse `[1, 0, 0]` with `dln = 0.01`, `mu = 0`: the faulty release gives
+0.2017 for the first sample, the closed form -0.3287. The fixed release passes on all three seeds,
+so the relation has no false alarm here. This does not change the score of the campaign above
+(<!-- r:rediscovery.found -->7<!-- /r --> of <!-- r:rediscovery.bugs -->12<!-- /r -->): a
+declaration written after reading the bug does not count, and the next run of the campaign
+(idea 1.6) will have to say which of its declarations carry a reference written this way.
+
+The other misses are not faults of value that a reference would see with today's declarations:
+the `decimate` (b, a) miss is a loss of accuracy within the bound of the filter (`dp.calibrate`
+measures it), and the three others need inputs the declarations do not draw (complex zeros,
+`p0`/`p1` slices, windows above 2^15).
 
 ## Failures that are not the bug
 

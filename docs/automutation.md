@@ -102,6 +102,65 @@ that both sides miss. One example: the cutoff of `decimate`'s Chebyshev filter m
 1.8/q. The declaration did not ask for alias rejection (`stopband=None`), and SciPy's tests did not
 catch it either.
 
+## With a reference
+
+The equivalence relation (`dp.equivalent`, [catalogue](relations.md#comparison-with-a-reference-dpequivalent-reference))
+compares an operator's values with a reference. `benchmarks/automutation/equivalent.py` runs it on
+the <!-- r:equivalent.dsp_survivors -->303<!-- /r --> mutants that the declarations above did not
+kill, with the same declarations, the same inputs (30 then 200, derandomized) and two references:
+
+- **documented**: the output as the documentation defines it (`dsp_tests_reference/documented`):
+  Fourier interpolation for `resample`, the documented filter then every q-th sample for `decimate`,
+  F⁻¹(F(x) 2U) for `hilbert`. `resample_poly` has none: its documentation names the window of the
+  default filter but not its length, so it does not define the output.
+- **released**: the unmutated SciPy 1.18.1 (`dsp_tests_reference/released`), the case of a
+  refactoring checked against the previous release. A mutant that survives it computes the same
+  values as the release on every drawn input.
+
+Both sets of references were written after the run above, with its survivors known. The unmutated
+copy passes both (checked by the script before the run, and with 2000 inputs twice by hand).
+
+| Mutants that the declarations let through | Count | documented | released |
+| --- | --- | --- | --- |
+| killed by SciPy's tests, on lines the declarations reach | <!-- r:equivalent.reached_not_seen -->64<!-- /r --> | <!-- r:equivalent.reached_not_seen.documented -->3<!-- /r --> | <!-- r:equivalent.reached_not_seen.released -->17<!-- /r --> |
+| killed by SciPy's tests, on lines they never reach | <!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> | <!-- r:equivalent.upstream_only_not_reached.documented -->0<!-- /r --> | <!-- r:equivalent.upstream_only_not_reached.released -->0<!-- /r --> |
+| killed by neither | <!-- r:equivalent.neither -->126<!-- /r --> | <!-- r:equivalent.neither.documented -->13<!-- /r --> | <!-- r:equivalent.neither.released -->17<!-- /r --> |
+| all | <!-- r:equivalent.dsp_survivors -->303<!-- /r --> | <!-- r:equivalent.dsp_survivors.documented -->16<!-- /r --> | <!-- r:equivalent.dsp_survivors.released -->34<!-- /r --> |
+
+With the release as reference, dsp-props kills <!-- r:equivalent.dsp_released -->432<!-- /r -->
+mutants (<!-- r:equivalent.dsp_released_rate -->62 %<!-- /r -->, against
+<!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> without), and dsp-props and SciPy's tests
+together <!-- r:equivalent.union_released -->592<!-- /r -->
+(<!-- r:equivalent.union_released_rate -->84 %<!-- /r -->, against
+<!-- r:automutation.union_rate -->82 %<!-- /r -->). With the documented references:
+<!-- r:equivalent.dsp_documented_rate -->59 %<!-- /r --> and
+<!-- r:equivalent.union_documented_rate -->84 %<!-- /r -->.
+
+**What falls.** Every mutant the release kills is a change of filter: the length of the default
+filter of `resample_poly` (`10 * max_rate` becoming `10 + max_rate`, `2 * half_len + 1` becoming
+`2 * half_len + 2`) and the delay that follows from it (`n_pre_pad`, `n_pre_remove`), its Kaiser
+β (5 becoming 4 or 6), and the order, length and cutoff of `decimate`'s filters, including the
+Chebyshev cutoff moved from 0.8/q to 1.8/q that both suites missed. On `decimate`, the documented
+reference kills exactly the mutants the release kills (all <!-- r:equivalent.dsp_survivors.documented -->16<!-- /r --> of its kills are there);
+the gap between the two references is `resample_poly`, which has no documented reference.
+
+**What still survives, even against the release.** <!-- r:equivalent.reached_not_seen.released_survivors -->47<!-- /r -->
+of the 64 mutants SciPy's tests kill on reached lines compute the same values as the release on
+every drawn input. They are of three kinds, none of them a fault of value on a 1-D signal:
+
+- `axis` handling: a default `axis` of `-0` or `not 1` instead of `-1`, `moveaxis` with the same
+  change, `x.shape[-0]`: on a 1-D input, axis 0 is the last axis;
+- argument checks the generators never trigger (`up < 1 and down < 1` for `or`, `up < int(up)`);
+- branches on options the declarations do not draw: `padtype` and `cval` (the padding constant
+  0 becoming 1 is used only with `padtype='mean'`, `'median'`, `'minimum'` or `'maximum'`), `domain`, `ftype` compared as strings
+  (`ftype <= 'fir'` is still true for `'fir'` and false for `'iir'`), and the handling of the
+  Nyquist bin when `num <= n_x`, which the declaration never takes since it only upsamples.
+
+These are the cases of ideas 1.2 (`axis` and n-D inputs) and 1.3 (drawn options): a reference
+sees only the paths the declarations draw. On the
+<!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> mutants on lines the declarations
+never execute, no reference can help, and none falls.
+
 ## What this changes
 
 - A declaration is only as strong as the paths it draws. Options, `axis` and argument checks are

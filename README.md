@@ -159,7 +159,7 @@ report.to_json()           # for CI or a results table
 report.to_markdown()       # for a PR or an issue
 ```
 
-Known blind spot: a filter that is wrong but still linear, time-invariant and causal (gain multiplied by 1.01) passes every relation unless its transfer function is declared. With `transfer=(b, a)`, it is detected.
+Known blind spot: a filter that is wrong but still linear, time-invariant and causal (gain multiplied by 1.01) passes every relation unless its transfer function is declared. With `transfer=(b, a)`, it is detected, and so it is with a reference implementation or closed form (`dp.equivalent(reference)`, or `reference=` on any declaration), which compares values on the drawn inputs.
 
 ## Bug hunting in real libraries
 

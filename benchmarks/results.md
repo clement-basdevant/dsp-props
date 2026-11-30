@@ -139,6 +139,50 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `automutation.dsp_fast` | 397 | `automutation/summary.json` |
 | `automutation.lines_upstream` | 185 | `automutation/summary.json` |
 | `automutation.lines_dsp` | 132 | `automutation/summary.json` |
+| `equivalent.dsp_survivors` | 303 | `automutation/equivalent.json` |
+| `equivalent.dsp_survivors.documented` | 16 | `automutation/equivalent.json` |
+| `equivalent.dsp_survivors.documented_applicable` | 190 | `automutation/equivalent.json` |
+| `equivalent.dsp_survivors.released` | 34 | `automutation/equivalent.json` |
+| `equivalent.dsp_survivors.released_applicable` | 303 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen` | 64 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.documented` | 3 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.documented_applicable` | 33 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.released` | 17 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.released_applicable` | 64 | `automutation/equivalent.json` |
+| `equivalent.upstream_only_not_reached` | 113 | `automutation/equivalent.json` |
+| `equivalent.upstream_only_not_reached.documented` | 0 | `automutation/equivalent.json` |
+| `equivalent.upstream_only_not_reached.documented_applicable` | 82 | `automutation/equivalent.json` |
+| `equivalent.upstream_only_not_reached.released` | 0 | `automutation/equivalent.json` |
+| `equivalent.upstream_only_not_reached.released_applicable` | 113 | `automutation/equivalent.json` |
+| `equivalent.neither` | 126 | `automutation/equivalent.json` |
+| `equivalent.neither.documented` | 13 | `automutation/equivalent.json` |
+| `equivalent.neither.documented_applicable` | 75 | `automutation/equivalent.json` |
+| `equivalent.neither.released` | 17 | `automutation/equivalent.json` |
+| `equivalent.neither.released_applicable` | 126 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.decimate` | 11 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.decimate.documented` | 3 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.decimate.released` | 3 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.hilbert` | 6 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.hilbert.documented` | 0 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.hilbert.released` | 0 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample` | 16 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample.documented` | 0 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample.released` | 0 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample_poly` | 31 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample_poly.documented` | 0 | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.resample_poly.released` | 14 | `automutation/equivalent.json` |
+| `equivalent.dsp_documented` | 414 | `automutation/equivalent.json` |
+| `equivalent.dsp_documented_rate` | 59 % | `automutation/equivalent.json` |
+| `equivalent.union_documented` | 588 | `automutation/equivalent.json` |
+| `equivalent.union_documented_rate` | 84 % | `automutation/equivalent.json` |
+| `equivalent.dsp_released` | 432 | `automutation/equivalent.json` |
+| `equivalent.dsp_released_rate` | 62 % | `automutation/equivalent.json` |
+| `equivalent.union_released` | 592 | `automutation/equivalent.json` |
+| `equivalent.union_released_rate` | 84 % | `automutation/equivalent.json` |
+| `equivalent.reached_not_seen.released_survivors` | 47 | `automutation/equivalent.json` |
+| `equivalent.fht.found` | 3 | `rediscovery_equivalent.json` |
+| `equivalent.fht.first_inputs` | 10, 7, 3 | `rediscovery_equivalent.json` |
+| `equivalent.fht.counterexample` | 3 | `rediscovery_equivalent.json` |
 | `gpu_fft.numpy_cpu.c128.worst` | 3.6 ε | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.worst_n` | 1094 | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.median` | 1.2 ε | `gpu_fft_profile.json` |

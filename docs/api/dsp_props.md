@@ -24,6 +24,10 @@ The names below are importable directly from the package (`import dsp_props as d
     options:
       show_root_full_path: false
 
+::: dsp_props.api.equivalent
+    options:
+      show_root_full_path: false
+
 ## Verification
 
 ::: dsp_props.api.verify

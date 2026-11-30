@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Equivalence relation (idea 1.1): `dp.equivalent(reference)`, or `reference=` on every declaration,
+  compares an operator's values with a reference implementation, an extended-precision computation
+  or a closed form, on the drawn inputs, with the declaration's tolerance (or `tolerance=`), and
+  shrinks the counterexample like any relation. Above another declaration it adds the relation
+  (`dp.equivalent()` alone takes `extended_dft` or `longdouble_lfilter`, as `dp.calibrate` does);
+  alone it declares an operator checked against the reference only (`dp.ReferenceSpec`). It is the
+  relation that sees a wrong operator of the right class. Measured on the SciPy mutants that the
+  structural relations let through (`benchmarks/automutation/equivalent.py`): of the 64 that
+  SciPy's tests kill on lines the declarations reach, the released SciPy as reference kills 17 and
+  references written from the documentation 3; the other 47 give the release's values on every drawn
+  input (`axis`, argument checks, options not drawn). `fht` with an odd `n` (scipy#21668), missed by
+  the rediscovery campaign, is found on 3 seeds out of 3 with the documented closed form as reference
+  (`benchmarks/rediscovery_equivalent.py`). The references were written after reading the survivors
+  and the bug; the campaign scores are unchanged and the new results are reported apart.
+
 ## 0.1.5 (2026-11-25)
 
 - Frozen environment for reproducibility: `env/requirements-py312-linux.txt`, every development,
