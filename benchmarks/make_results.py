@@ -6,7 +6,7 @@
 Reads the JSON and CSV files the benchmark scripts write (``mutant_results.json``,
 ``precision_mutants.json``, ``precision_oracles.json``, ``calibrated_tolerance.json``,
 ``validation.json``, ``error_profile.csv``, ``rediscovery.json``, ``automutation/summary.json``,
-``automutation/equivalent.json``, ``rediscovery_equivalent.json``, ``gpu_fft_profile.json``) and derives one value per key, such as
+``automutation/equivalent.json``, ``automutation/multichannel.json``, ``rediscovery_equivalent.json``, ``gpu_fft_profile.json``) and derives one value per key, such as
 ``precision.fft_twiddles.default`` = ``90 ε``. It then
 
 - writes ``benchmarks/results.md`` (one table: key, value, source file) and
@@ -268,6 +268,31 @@ def equivalence(r: Results):
     r.add("equivalent.fht.counterexample", max(sizes), src)
 
 
+def multichannel(r: Results):
+    src = "automutation/multichannel.json"
+    data = load(src)
+    d = data["summary"]
+    r.add("multichannel.lines_nd", data["totals"]["lines_nd"], src)
+    for group in ("dsp_survivors", "reached_not_seen", "upstream_only_not_reached", "neither"):
+        g = d[group]
+        r.add(f"multichannel.{group}", g["multichannel"], src)
+        r.add(f"multichannel.{group}.reached_nd", g["reached_nd"], src)
+        r.add(f"multichannel.{group}.with_released", g["with_released"], src)
+    base = load("automutation/summary.json")["overall"]
+    total = base["mutants"]
+    for name, field in (("", "multichannel"), ("_released", "with_released")):
+        dsp = base["dsp_default"] + d["dsp_survivors"][field]
+        union = base["union"] + d["neither"][field]
+        r.add(f"multichannel.dsp{name}", dsp, src)
+        r.add(f"multichannel.dsp{name}_rate", f"{100 * dsp / total:.0f} %", src)
+        r.add(f"multichannel.union{name}", union, src)
+        r.add(f"multichannel.union{name}_rate", f"{100 * union / total:.0f} %", src)
+    src = "automutation/multichannel_v1.json"  # first version: wrappers with their own default axis
+    v1 = load(src)["summary"]
+    r.add("multichannel.v1.dsp_survivors", v1["dsp_survivors"]["multichannel"], src)
+    r.add("multichannel.default_axis", d["dsp_survivors"]["multichannel"] - v1["dsp_survivors"]["multichannel"], src)
+
+
 def gpu_fft(r: Results):
     src = "gpu_fft_profile.json"
     d = load(src)
@@ -285,7 +310,7 @@ def gpu_fft(r: Results):
 def collect() -> Results:
     r = Results()
     for part in (mutants, precision, oracles, calibrated, validation, error_profile, comparison, iir_structure,
-                 rediscovery, automutation, equivalence, gpu_fft):
+                 rediscovery, automutation, equivalence, multichannel, gpu_fft):
         part(r)
     return r
 

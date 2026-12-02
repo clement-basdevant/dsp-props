@@ -13,6 +13,7 @@ from hypothesis import strategies as st
 from ..core.tolerance import assert_close, check_precision, norm
 from ..generators import lengths, signals
 from .base import Relation
+from .channels import AXIS, CHANNELS
 from .equivalence import EQUIVALENCE
 from .lti import LTILinearity
 from .precision import Float32Consistency
@@ -126,4 +127,5 @@ class AliasRejection(Relation):
             )
 
 
-MULTIRATE_RELATIONS = [LTILinearity(), OutputLength(), PeriodicShift(), DCGain(), AliasRejection(), Float32Consistency(), EQUIVALENCE]
+MULTIRATE_RELATIONS = [LTILinearity(), OutputLength(), PeriodicShift(), DCGain(), AliasRejection(), Float32Consistency(),
+                       EQUIVALENCE, CHANNELS, AXIS]

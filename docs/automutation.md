@@ -161,6 +161,63 @@ sees only the paths the declarations draw. On the
 <!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> mutants on lines the declarations
 never execute, no reference can help, and none falls.
 
+## Multichannel inputs and `axis`
+
+The relations `channels` and `axis` ([catalogue](relations.md#multichannel-inputs-and-axis-axis-axis_arg))
+draw n-D inputs, which no other relation does. `benchmarks/automutation/multichannel.py` runs them on
+the <!-- r:equivalent.dsp_survivors -->303<!-- /r --> mutants that the 1-D declarations did not kill,
+with the declarations of `dsp_tests/` plus the default axis that the documentation gives (0 for
+`resample` and `resample_poly`, -1 for `decimate` and `hilbert`) and `axis_arg="axis"`
+(`dsp_tests_nd/`), the same inputs (30 then 200, derandomized), and no reference. These declarations
+were written after the run above, with the list of unreached lines known, so their kills are
+reported here and not in the scores at the top.
+
+| Mutants that the 1-D declarations let through | Count | killed by `channels` and `axis` | with the release as reference too |
+| --- | --- | --- | --- |
+| killed by SciPy's tests, on lines the declarations reach | <!-- r:equivalent.reached_not_seen -->64<!-- /r --> | <!-- r:multichannel.reached_not_seen -->14<!-- /r --> | <!-- r:multichannel.reached_not_seen.with_released -->31<!-- /r --> |
+| killed by SciPy's tests, on lines they never reach | <!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> | <!-- r:multichannel.upstream_only_not_reached -->8<!-- /r --> | <!-- r:multichannel.upstream_only_not_reached.with_released -->8<!-- /r --> |
+| killed by neither | <!-- r:equivalent.neither -->126<!-- /r --> | <!-- r:multichannel.neither -->17<!-- /r --> | <!-- r:multichannel.neither.with_released -->34<!-- /r --> |
+| all | <!-- r:equivalent.dsp_survivors -->303<!-- /r --> | <!-- r:multichannel.dsp_survivors -->39<!-- /r --> | <!-- r:multichannel.dsp_survivors.with_released -->73<!-- /r --> |
+
+dsp-props then kills <!-- r:multichannel.dsp -->437<!-- /r --> mutants
+(<!-- r:multichannel.dsp_rate -->62 %<!-- /r -->, against
+<!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> with 1-D declarations only), and
+<!-- r:multichannel.dsp_released -->471<!-- /r --> (<!-- r:multichannel.dsp_released_rate -->67 %<!-- /r -->)
+with the release as reference too. With SciPy's tests: <!-- r:multichannel.union_rate -->84 %<!-- /r -->,
+and <!-- r:multichannel.union_released_rate -->87 %<!-- /r --> with the reference.
+
+**What falls.**
+
+- The `moveaxis` and `ndim` branches of `resample` and `hilbert` (axis moved to the wrong place,
+  or not moved back, `x.shape[-0]` for `x.shape[-1]`): the 8 unreached mutants killed are all
+  there, on the two lines of `resample` that only an n-D input executes.
+- A wrong default axis, in all four functions (`axis=-0` or `not 1` for `-1`, `axis=-1` for `0`).
+  On a 1-D signal, axis 0 is the last axis, so these were invisible; SciPy's tests kill those of
+  `decimate` and `hilbert` and miss those of `resample` and `resample_poly`, which the `channels`
+  relation kills (they are in the "neither" row).
+
+**Declaration revision.** The first version of `dsp_tests_nd/` wrapped each function with its own
+default (`lambda x, axis=-1: decimate(x, q, axis=axis)`), so a call without `axis` tested the
+wrapper's default, not SciPy's. It killed <!-- r:multichannel.v1.dsp_survivors -->32<!-- /r -->
+mutants (`multichannel_v1.json`). Passing the axis on only when given (`**kw`) kills the
+<!-- r:multichannel.default_axis -->7<!-- /r --> mutants of the default axes too, and nothing else
+changed. The catalogue now warns about this wrapper.
+
+**What still does not fall.** The n-D declarations execute
+<!-- r:multichannel.lines_nd -->134<!-- /r --> lines of the copy, against
+<!-- r:automutation.lines_dsp -->132<!-- /r --> for the 1-D ones: the `axis` and n-D code of these
+functions is short, and most of it is shared with the 1-D path. Of the
+<!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> mutants on lines the 1-D declarations
+never reach, only 8 were on n-D lines. The other 105 are on options and argument checks:
+
+- `resample`: the spectral `window` (37) and the time vector `t` (22);
+- `resample_poly`: a custom `window`, `padtype` and `cval` (31);
+- `decimate`: a `dlti` filter, float16 inputs and the choice of `sos` (15).
+
+That is idea 1.3 (drawing the options), not idea 1.2. The "reached but not seen" mutants of
+`resample_poly` that still survive are of the same kind (`padtype`, argument checks), and the
+release as reference does not kill them either.
+
 ## What this changes
 
 - A declaration is only as strong as the paths it draws. Options, `axis` and argument checks are

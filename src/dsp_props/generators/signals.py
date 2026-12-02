@@ -206,3 +206,36 @@ def split_blocks(x, cuts):
     """Split ``x`` at the sorted cut points ``cuts`` (from ``block_splits``) into a list of blocks."""
     edges = [0, *cuts, len(x)]
     return [x[i:j] for i, j in zip(edges[:-1], edges[1:])]
+
+
+# --- multichannel arrays ------------------------------------------------------------------------
+
+
+def channel_shapes(min_dims: int = 1, max_dims: int = 2, max_size: int = 3) -> st.SearchStrategy[tuple]:
+    """Shapes of the channel (batch) dimensions of an n-D signal: ``min_dims`` to ``max_dims``
+    dimensions of 1 to ``max_size`` each.
+
+    Size-1 dimensions come first, so that counterexamples shrink to a single channel when the
+    fault does not need more; a size of 1 is also where squeezing and broadcasting bugs show.
+    """
+    return st.lists(st.integers(1, max_size), min_size=min_dims, max_size=max_dims).map(tuple)
+
+
+@st.composite
+def multichannel(draw, n: int, shape: tuple = (), axis: int = -1, dtype=np.float64, complex: bool = False):
+    """An n-D signal: one independent signal of length ``n`` per channel, along ``axis``.
+
+    The array has ``len(shape) + 1`` dimensions: ``shape`` for the channels, with the time axis
+    inserted at position ``axis``. Each channel is drawn from ``signals`` (``complex_signals`` if
+    ``complex``), with its own kind and amplitude, so that a fault that mixes, swaps or drops
+    channels changes the output. The array is either C-contiguous or a strided view (time axis
+    moved into place by ``np.moveaxis``), the layout most n-D code receives from a transpose.
+    """
+    count = int(np.prod(shape, dtype=np.int64)) if shape else 1
+    kind = complex_signals if complex else signals
+    channels = draw(st.lists(kind(n, dtype), min_size=count, max_size=count))
+    stacked = np.stack(channels).reshape(tuple(shape) + (n,))
+    moved = np.moveaxis(stacked, -1, axis)
+    if draw(st.booleans()):
+        return moved  # a strided view (when the time axis is not last)
+    return np.ascontiguousarray(moved)

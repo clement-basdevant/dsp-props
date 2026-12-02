@@ -21,7 +21,7 @@ def _run(spec, x):
     from ..api import StreamingSpec, TransformSpec
 
     if isinstance(spec, StreamingSpec):
-        return np.asarray(spec.make().process(x))
+        return np.asarray(spec.new().process(x))
     if isinstance(spec, TransformSpec) and spec.is_fourier:
         return np.asarray(spec.full(x))
     return np.asarray(spec.func(x))

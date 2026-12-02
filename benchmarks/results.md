@@ -183,6 +183,29 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `equivalent.fht.found` | 3 | `rediscovery_equivalent.json` |
 | `equivalent.fht.first_inputs` | 10, 7, 3 | `rediscovery_equivalent.json` |
 | `equivalent.fht.counterexample` | 3 | `rediscovery_equivalent.json` |
+| `multichannel.lines_nd` | 134 | `automutation/multichannel.json` |
+| `multichannel.dsp_survivors` | 39 | `automutation/multichannel.json` |
+| `multichannel.dsp_survivors.reached_nd` | 171 | `automutation/multichannel.json` |
+| `multichannel.dsp_survivors.with_released` | 73 | `automutation/multichannel.json` |
+| `multichannel.reached_not_seen` | 14 | `automutation/multichannel.json` |
+| `multichannel.reached_not_seen.reached_nd` | 64 | `automutation/multichannel.json` |
+| `multichannel.reached_not_seen.with_released` | 31 | `automutation/multichannel.json` |
+| `multichannel.upstream_only_not_reached` | 8 | `automutation/multichannel.json` |
+| `multichannel.upstream_only_not_reached.reached_nd` | 8 | `automutation/multichannel.json` |
+| `multichannel.upstream_only_not_reached.with_released` | 8 | `automutation/multichannel.json` |
+| `multichannel.neither` | 17 | `automutation/multichannel.json` |
+| `multichannel.neither.reached_nd` | 99 | `automutation/multichannel.json` |
+| `multichannel.neither.with_released` | 34 | `automutation/multichannel.json` |
+| `multichannel.dsp` | 437 | `automutation/multichannel.json` |
+| `multichannel.dsp_rate` | 62 % | `automutation/multichannel.json` |
+| `multichannel.union` | 592 | `automutation/multichannel.json` |
+| `multichannel.union_rate` | 84 % | `automutation/multichannel.json` |
+| `multichannel.dsp_released` | 471 | `automutation/multichannel.json` |
+| `multichannel.dsp_released_rate` | 67 % | `automutation/multichannel.json` |
+| `multichannel.union_released` | 609 | `automutation/multichannel.json` |
+| `multichannel.union_released_rate` | 87 % | `automutation/multichannel.json` |
+| `multichannel.v1.dsp_survivors` | 32 | `automutation/multichannel_v1.json` |
+| `multichannel.default_axis` | 7 | `automutation/multichannel_v1.json` |
 | `gpu_fft.numpy_cpu.c128.worst` | 3.6 ε | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.worst_n` | 1094 | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.median` | 1.2 ε | `gpu_fft_profile.json` |

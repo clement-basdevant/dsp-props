@@ -22,7 +22,10 @@ Version 0.1.5 publiée sur PyPI (procédure : `RELEASING.md`). Plan de développ
    proche de la sortie float64 à ε float32, entrées réelles seulement ; action 2.3),
    équivalence à une référence (`dp.equivalent(ref)` ou `reference=` sur toute déclaration :
    implémentation de référence, calcul étendu ou forme close, comparés en norme ℓ2 sur les
-   entrées tirées ; seule relation qui voit un opérateur faux de la bonne classe ; idée 1.1).
+   entrées tirées ; seule relation qui voit un opérateur faux de la bonne classe ; idée 1.1),
+   entrées multicanales (`axis=` et `axis_arg=` sur toute déclaration : relation `channels`, chaque
+   canal d'un tableau 2-D ou 3-D = ce canal seul ; relation `axis`, `f(X, axis=k)` = transposer,
+   traiter, retransposer ; streaming construit pour la forme des canaux, état par canal ; idée 1.2).
 2. **Générateurs de signaux** (stratégies Hypothesis) : impulsions, constantes, sinusoïdes
    hors grille et quasi-Nyquist, paires de tons proches, signaux parcimonieux, bruit blanc ;
    longueurs pathologiques (1, 2, premiers, 2^k ± 1 : environ 15 % des longueurs tirées sur
@@ -158,6 +161,12 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   dsp-props passe de <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> à <!-- r:equivalent.dsp_released_rate -->62 %<!-- /r -->, l'union de <!-- r:automutation.union_rate -->82 %<!-- /r --> à <!-- r:equivalent.union_released_rate -->84 %<!-- /r -->. `fht` n impair retrouvé
   <!-- r:equivalent.fht.found -->3<!-- /r -->/3 avec la forme close de la doc (`benchmarks/bugcorpus/references.py`). Références écrites après
   lecture des survivants et du bug : compté à part, le score de la redécouverte (7/12) ne change pas.
+- Multicanal et `axis` (idée 1.2, `benchmarks/automutation/multichannel.py`) : sur les
+  <!-- r:equivalent.dsp_survivors -->303<!-- /r --> mutants SciPy survivants, `channels` et `axis` en tuent <!-- r:multichannel.dsp_survivors -->39<!-- /r --> (dont <!-- r:multichannel.upstream_only_not_reached -->8<!-- /r -->
+  des 113 non atteints, les seuls sur du code n-D : les 105 autres sont des options, idée 1.3, et
+  les <!-- r:multichannel.default_axis -->7<!-- /r --> axes par défaut faux). dsp-props <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> → <!-- r:multichannel.dsp_rate -->62 %<!-- /r -->, <!-- r:multichannel.dsp_released_rate -->67 %<!-- /r --> avec la référence publiée ;
+  union <!-- r:multichannel.union_released_rate -->87 %<!-- /r -->. Déclarations n-D écrites après la campagne, rapportées à part ; première
+  version (enveloppe avec son propre axe par défaut, qui masque celui de SciPy) : <!-- r:multichannel.v1.dsp_survivors -->32<!-- /r -->.
 - Changements récents (PR #7 à #10, fusionnées) :
   - #8 : la relation « transfer function » borne la queue tronquée de la réponse
     impulsionnelle (`tail_l1_bound`, solution de Lyapunov) au lieu de supposer 1e-17 ·

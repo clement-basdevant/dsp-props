@@ -136,7 +136,7 @@ def _measured(spec) -> Callable:
     from .api import StreamingSpec
 
     if isinstance(spec, StreamingSpec):
-        return lambda x: spec.make().process(x)  # one call on the whole signal
+        return lambda x: spec.new().process(x)  # one call on the whole signal
     return spec.func
 
 

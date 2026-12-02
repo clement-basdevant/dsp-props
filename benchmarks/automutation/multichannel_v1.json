@@ -1,0 +1,4785 @@
+{
+ "scipy": "1.18.1",
+ "suite": "-m pytest -x -q -p no:cacheprovider -p scipy_patch -k channels or axis --dsp-props-derandomize --dsp-props-database none dsp_tests_nd",
+ "totals": {
+  "mutants": 701,
+  "lines_nd": 134
+ },
+ "lines_reached_nd": [
+  10,
+  12,
+  14,
+  253,
+  256,
+  257,
+  258,
+  259,
+  260,
+  261,
+  262,
+  263,
+  265,
+  266,
+  278,
+  279,
+  280,
+  285,
+  286,
+  287,
+  288,
+  290,
+  291,
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  299,
+  300,
+  301,
+  302,
+  303,
+  305,
+  306,
+  307,
+  309,
+  312,
+  436,
+  438,
+  439,
+  441,
+  443,
+  444,
+  445,
+  447,
+  453,
+  454,
+  455,
+  456,
+  457,
+  458,
+  459,
+  460,
+  462,
+  470,
+  471,
+  472,
+  473,
+  474,
+  475,
+  480,
+  483,
+  484,
+  485,
+  487,
+  490,
+  492,
+  495,
+  499,
+  501,
+  502,
+  504,
+  505,
+  506,
+  507,
+  508,
+  509,
+  515,
+  519,
+  520,
+  521,
+  522,
+  525,
+  528,
+  531,
+  621,
+  622,
+  624,
+  627,
+  628,
+  633,
+  634,
+  635,
+  636,
+  637,
+  638,
+  639,
+  640,
+  641,
+  642,
+  643,
+  644,
+  645,
+  667,
+  669,
+  670,
+  671,
+  676,
+  677,
+  678,
+  681,
+  687,
+  688,
+  692,
+  694,
+  697,
+  795,
+  797,
+  798,
+  801,
+  802,
+  803,
+  806,
+  807,
+  808,
+  809,
+  810,
+  812,
+  813,
+  815,
+  816,
+  817
+ ],
+ "summary": {
+  "dsp_survivors": {
+   "mutants": 303,
+   "reached_nd": 171,
+   "multichannel": 32,
+   "with_released": 66,
+   "by_function": {
+    "decimate": {
+     "mutants": 50,
+     "multichannel": 0
+    },
+    "hilbert": {
+     "mutants": 16,
+     "multichannel": 4
+    },
+    "resample": {
+     "mutants": 124,
+     "multichannel": 28
+    },
+    "resample_poly": {
+     "mutants": 113,
+     "multichannel": 0
+    }
+   }
+  },
+  "reached_not_seen": {
+   "mutants": 64,
+   "reached_nd": 64,
+   "multichannel": 10,
+   "with_released": 27,
+   "by_function": {
+    "decimate": {
+     "mutants": 11,
+     "multichannel": 0
+    },
+    "hilbert": {
+     "mutants": 6,
+     "multichannel": 4
+    },
+    "resample": {
+     "mutants": 16,
+     "multichannel": 6
+    },
+    "resample_poly": {
+     "mutants": 31,
+     "multichannel": 0
+    }
+   }
+  },
+  "upstream_only_not_reached": {
+   "mutants": 113,
+   "reached_nd": 8,
+   "multichannel": 8,
+   "with_released": 8,
+   "by_function": {
+    "decimate": {
+     "mutants": 15,
+     "multichannel": 0
+    },
+    "resample": {
+     "mutants": 67,
+     "multichannel": 8
+    },
+    "resample_poly": {
+     "mutants": 31,
+     "multichannel": 0
+    }
+   }
+  },
+  "neither": {
+   "mutants": 126,
+   "reached_nd": 99,
+   "multichannel": 14,
+   "with_released": 31,
+   "by_function": {
+    "decimate": {
+     "mutants": 24,
+     "multichannel": 0
+    },
+    "hilbert": {
+     "mutants": 10,
+     "multichannel": 0
+    },
+    "resample": {
+     "mutants": 41,
+     "multichannel": 14
+    },
+    "resample_poly": {
+     "mutants": 51,
+     "multichannel": 0
+    }
+   }
+  }
+ },
+ "mutants": [
+  {
+   "id": "3317a5d2bef94d0da06d9fe3f751dbc5",
+   "operator": "core/NumberReplacer",
+   "occurrence": 99,
+   "function": "decimate",
+   "line": 531,
+   "diff": [
+    "@@ -531 +531 @@",
+    "-def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):",
+    "+def decimate(x, q, n=None, ftype='iir', axis=- 0, zero_phase=True):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b1df5f97779b4f958dfc27ef1c96902c",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 531,
+   "diff": [
+    "@@ -531 +531 @@",
+    "-def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):",
+    "+def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=False):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e86bf5e842164ec483c344572e7f4733",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 531,
+   "diff": [
+    "@@ -531 +531 @@",
+    "-def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):",
+    "+def decimate(x, q, n=None, ftype='iir', axis=not 1, zero_phase=True):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "78dc266a949146d6a0e7f84afa8365fb",
+   "operator": "core/AddNot",
+   "occurrence": 30,
+   "function": "decimate",
+   "line": 628,
+   "diff": [
+    "@@ -628 +628 @@",
+    "-    if not np.issubdtype(result_type, np.inexact) \\",
+    "+    if not not np.issubdtype(result_type, np.inexact) \\"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "2f26fbfae1a74152af32753d73d209b1",
+   "operator": "core/ReplaceUnaryOperator_Delete_Not",
+   "occurrence": 2,
+   "function": "decimate",
+   "line": 628,
+   "diff": [
+    "@@ -628 +628 @@",
+    "-    if not np.issubdtype(result_type, np.inexact) \\",
+    "+    if  np.issubdtype(result_type, np.inexact) \\"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "11cd6f77864b46ed972186057cb41bdb",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 629,
+   "diff": [
+    "@@ -629 +629 @@",
+    "-       or result_type.type == np.float16:",
+    "+       or result_type.type is np.float16:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "dea0acfb7ed84cff9a2e77ad01e9e454",
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 629,
+   "diff": [
+    "@@ -629 +629 @@",
+    "-       or result_type.type == np.float16:",
+    "+       or result_type.type is not np.float16:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "862f2d6b2f4f4c2cb3a4e4aa9372ef1d",
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "diff": [
+    "@@ -629 +629 @@",
+    "-       or result_type.type == np.float16:",
+    "+       or result_type.type != np.float16:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e44cc4c8b5224423afdd17175f98d58b",
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 2,
+   "function": "decimate",
+   "line": 629,
+   "diff": [
+    "@@ -629 +629 @@",
+    "-       or result_type.type == np.float16:",
+    "+       and result_type.type == np.float16:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "8f28f6f7637b424e876da9beb6b3ce57",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 633,
+   "diff": [
+    "@@ -633 +633 @@",
+    "-    if ftype == 'fir':",
+    "+    if ftype is 'fir':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3b3150c37dee46fa810d6f4b7c64628f",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "diff": [
+    "@@ -633 +633 @@",
+    "-    if ftype == 'fir':",
+    "+    if ftype <= 'fir':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f6cf45cf9e0d4e93a234506d04ee4b75",
+   "operator": "core/NumberReplacer",
+   "occurrence": 100,
+   "function": "decimate",
+   "line": 635,
+   "diff": [
+    "@@ -635 +635 @@",
+    "-            half_len = 10 * q  # reasonable cutoff for our sinc-like function",
+    "+            half_len = 11 * q  # reasonable cutoff for our sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "bc3c65c0f8934a72a878d70df6f5cf76",
+   "operator": "core/NumberReplacer",
+   "occurrence": 101,
+   "function": "decimate",
+   "line": 635,
+   "diff": [
+    "@@ -635 +635 @@",
+    "-            half_len = 10 * q  # reasonable cutoff for our sinc-like function",
+    "+            half_len = 9 * q  # reasonable cutoff for our sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7fb936540f644f88bf3ba475b5d64763",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "diff": [
+    "@@ -635 +635 @@",
+    "-            half_len = 10 * q  # reasonable cutoff for our sinc-like function",
+    "+            half_len = 10 + q  # reasonable cutoff for our sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ea87442e0e9941a8afb024d1ac37d291",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "diff": [
+    "@@ -635 +635 @@",
+    "-            half_len = 10 * q  # reasonable cutoff for our sinc-like function",
+    "+            half_len = 10 // q  # reasonable cutoff for our sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "40a34ce737fd4f0494ffd22ebd8098fa",
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "diff": [
+    "@@ -635 +635 @@",
+    "-            half_len = 10 * q  # reasonable cutoff for our sinc-like function",
+    "+            half_len = 10 - q  # reasonable cutoff for our sinc-like function"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9ac764d0c04742c1b8068fc02affa525",
+   "operator": "core/NumberReplacer",
+   "occurrence": 103,
+   "function": "decimate",
+   "line": 636,
+   "diff": [
+    "@@ -636 +636 @@",
+    "-            n = 2 * half_len",
+    "+            n = 1 * half_len"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5da076eafa814ce38d8f39e9a135ee70",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "diff": [
+    "@@ -636 +636 @@",
+    "-            n = 2 * half_len",
+    "+            n = 2 + half_len"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f45f6fc7aa164808a63a2bdfd3bdb49b",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "diff": [
+    "@@ -636 +636 @@",
+    "-            n = 2 * half_len",
+    "+            n = 2 // half_len"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9ed17d9823924b57a4df509cf0e4ad3c",
+   "operator": "core/NumberReplacer",
+   "occurrence": 104,
+   "function": "decimate",
+   "line": 637,
+   "diff": [
+    "@@ -637 +637 @@",
+    "-        b, a = firwin(n+1, 1. / q, window='hamming'), 1.",
+    "+        b, a = firwin(n+ 2, 1. / q, window='hamming'), 1."
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7fe50b7e5c414ce5a5c915e7e8c6f743",
+   "operator": "core/NumberReplacer",
+   "occurrence": 105,
+   "function": "decimate",
+   "line": 637,
+   "diff": [
+    "@@ -637 +637 @@",
+    "-        b, a = firwin(n+1, 1. / q, window='hamming'), 1.",
+    "+        b, a = firwin(n+ 0, 1. / q, window='hamming'), 1."
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "728823718ba441cfa7031c86d79fa53f",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "diff": [
+    "@@ -637 +637 @@",
+    "-        b, a = firwin(n+1, 1. / q, window='hamming'), 1.",
+    "+        b, a = firwin(n//1, 1. / q, window='hamming'), 1."
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "8ce9d0f836df40499e4c7ff4b8f32c05",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "diff": [
+    "@@ -637 +637 @@",
+    "-        b, a = firwin(n+1, 1. / q, window='hamming'), 1.",
+    "+        b, a = firwin(n*1, 1. / q, window='hamming'), 1."
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9265c1157428406b81a0beefdb5b5a2c",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "diff": [
+    "@@ -637 +637 @@",
+    "-        b, a = firwin(n+1, 1. / q, window='hamming'), 1.",
+    "+        b, a = firwin(n-1, 1. / q, window='hamming'), 1."
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3e893393579645c59bc6f424640866ab",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "diff": [
+    "@@ -640 +640 @@",
+    "-    elif ftype == 'iir':",
+    "+    elif ftype >= 'iir':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a769054d1821472cb88139beab6ce8d3",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 640,
+   "diff": [
+    "@@ -640 +640 @@",
+    "-    elif ftype == 'iir':",
+    "+    elif ftype is 'iir':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b6a6998b9c8645a783132c7b1cfdb4fb",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "diff": [
+    "@@ -640 +640 @@",
+    "-    elif ftype == 'iir':",
+    "+    elif ftype <= 'iir':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "49ae0ea3ec1a40028306dd399cbceca6",
+   "operator": "core/NumberReplacer",
+   "occurrence": 110,
+   "function": "decimate",
+   "line": 643,
+   "diff": [
+    "@@ -643 +643 @@",
+    "-            n = 8",
+    "+            n = 9"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9917c7f180d84d4bb6486476129d8056",
+   "operator": "core/NumberReplacer",
+   "occurrence": 111,
+   "function": "decimate",
+   "line": 643,
+   "diff": [
+    "@@ -643 +643 @@",
+    "-            n = 8",
+    "+            n = 7"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9d2cac6dbc6f4b8cb2fa40caeca9e8b5",
+   "operator": "core/NumberReplacer",
+   "occurrence": 114,
+   "function": "decimate",
+   "line": 644,
+   "diff": [
+    "@@ -644 +644 @@",
+    "-        sos = cheby1(n, 0.05, 0.8 / q, output='sos')",
+    "+        sos = cheby1(n, 0.05, 1.8 / q, output='sos')"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f3758d0cfebd4fd6a3ebee08970e265c",
+   "operator": "core/AddNot",
+   "occurrence": 34,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if not system.poles.shape[0] == 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "2f5d06d485fd480a91ab55a64ea8b4eb",
+   "operator": "core/NumberReplacer",
+   "occurrence": 116,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[ 1] == 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ef7c4be09c7e4df3a374e1bba03d3640",
+   "operator": "core/NumberReplacer",
+   "occurrence": 117,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[ -1] == 0:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "da25112bbe384bf2868e314f94d5a8d2",
+   "operator": "core/NumberReplacer",
+   "occurrence": 118,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] == 1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7a64ef9bf07f48eb9567498a427ccf5a",
+   "operator": "core/NumberReplacer",
+   "occurrence": 119,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] == -1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6a94a45d7c8141fa84a7960750ddaadf",
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] > 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "959ea93e337f4b36bdcd35ff0ef8a9f5",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] >= 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c4a466b459804684b953229d5a954f0a",
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] < 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "2384badae84d49219fd835e04b9d1634",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] <= 0:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "144b3ce66b8243da9ee173a0eb2c5cc2",
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "diff": [
+    "@@ -648 +648 @@",
+    "-        if system.poles.shape[0] == 0:",
+    "+        if system.poles.shape[0] != 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "765818dc41d6499da29df4e48ffd044e",
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 3,
+   "function": "decimate",
+   "line": 654,
+   "diff": [
+    "@@ -654 +654 @@",
+    "-              or any(np.iscomplex(system.poles))",
+    "+              and any(np.iscomplex(system.poles))"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fb4dc2dfb12741aa9491c8bff6659cc4",
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 655,
+   "diff": [
+    "@@ -655 +655 @@",
+    "-              or np.iscomplex(system.gain)):",
+    "+              and np.iscomplex(system.gain)):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c8025dafab224ce591c4efa3ee731a0b",
+   "operator": "core/ReplaceFalseWithTrue",
+   "occurrence": 0,
+   "function": "decimate",
+   "line": 657,
+   "diff": [
+    "@@ -657 +657 @@",
+    "-            iir_use_sos = False",
+    "+            iir_use_sos = True"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "48630b2fc93441ea8a9f65d3297cbf99",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 661,
+   "diff": [
+    "@@ -661 +661 @@",
+    "-            iir_use_sos = True",
+    "+            iir_use_sos = False"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b3175c68f0d44373af850d153bdb6693",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 669,
+   "diff": [
+    "@@ -669 +669 @@",
+    "-    if ftype == 'fir':",
+    "+    if ftype is 'fir':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ad24945808ff4cfa9197ad6a1c2531bc",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "diff": [
+    "@@ -669 +669 @@",
+    "-    if ftype == 'fir':",
+    "+    if ftype <= 'fir':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5f96b8cdb5304015ae3d668cdd1bd2d8",
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 670,
+   "diff": [
+    "@@ -670 +670 @@",
+    "-        b = b / a",
+    "+        b = b * a"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "32e5d5d148584c9bb7cc3360255fc014",
+   "operator": "core/NumberReplacer",
+   "occurrence": 120,
+   "function": "decimate",
+   "line": 672,
+   "diff": [
+    "@@ -672 +672 @@",
+    "-            y = resample_poly(x, 1, q, axis=axis, window=b)",
+    "+            y = resample_poly(x, 2, q, axis=axis, window=b)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "374534e3bc244c2ebfb4a868a18c58f4",
+   "operator": "core/NumberReplacer",
+   "occurrence": 121,
+   "function": "decimate",
+   "line": 672,
+   "diff": [
+    "@@ -672 +672 @@",
+    "-            y = resample_poly(x, 1, q, axis=axis, window=b)",
+    "+            y = resample_poly(x, 0, q, axis=axis, window=b)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "4098ebe6293045c89a1d298f79f9fd15",
+   "operator": "core/AddNot",
+   "occurrence": 38,
+   "function": "decimate",
+   "line": 682,
+   "diff": [
+    "@@ -682 +682 @@",
+    "-            if iir_use_sos:",
+    "+            if not iir_use_sos:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9eec966ace604852b95692de9f526d24",
+   "operator": "core/NumberReplacer",
+   "occurrence": 125,
+   "function": "hilbert",
+   "line": 697,
+   "diff": [
+    "@@ -697 +697 @@",
+    "-def hilbert(x, N=None, axis=-1):",
+    "+def hilbert(x, N=None, axis=- 0):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9a2cc68274ff44558674744eb439326a",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 9,
+   "function": "hilbert",
+   "line": 697,
+   "diff": [
+    "@@ -697 +697 @@",
+    "-def hilbert(x, N=None, axis=-1):",
+    "+def hilbert(x, N=None, axis=not 1):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "54d53995f22c4132a23578c8c4b34d24",
+   "operator": "core/NumberReplacer",
+   "occurrence": 127,
+   "function": "hilbert",
+   "line": 803,
+   "diff": [
+    "@@ -803 +803 @@",
+    "-    if N <= 0:",
+    "+    if N <= -1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "613c14ee8dd643118b7d296591f37ce3",
+   "operator": "core/ReplaceComparisonOperator_LtE_Eq",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "diff": [
+    "@@ -803 +803 @@",
+    "-    if N <= 0:",
+    "+    if N == 0:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b90a303ee505474a8624813a2a80aee1",
+   "operator": "core/ReplaceComparisonOperator_LtE_Lt",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "diff": [
+    "@@ -803 +803 @@",
+    "-    if N <= 0:",
+    "+    if N < 0:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7b97d5f88444412e8fa3dd189fd7be76",
+   "operator": "core/NumberReplacer",
+   "occurrence": 129,
+   "function": "hilbert",
+   "line": 807,
+   "diff": [
+    "@@ -807 +807 @@",
+    "-    Xf = xp.moveaxis(Xf, axis, -1)",
+    "+    Xf = xp.moveaxis(Xf, axis, - 0)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "c0d5f6cef8cb4d9bb29225d4c0fefc7b",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 10,
+   "function": "hilbert",
+   "line": 807,
+   "diff": [
+    "@@ -807 +807 @@",
+    "-    Xf = xp.moveaxis(Xf, axis, -1)",
+    "+    Xf = xp.moveaxis(Xf, axis, not 1)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "35d3751ee2664242acac2954fa015341",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "diff": [
+    "@@ -808 +808 @@",
+    "-    if N % 2 == 0:",
+    "+    if N % 2 <= 0:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "660c908769ad424da5a31bf62534b432",
+   "operator": "core/NumberReplacer",
+   "occurrence": 148,
+   "function": "hilbert",
+   "line": 812,
+   "diff": [
+    "@@ -812 +812 @@",
+    "-        Xf = xpx.at(Xf)[..., 1: (N + 1) // 2].multiply(2.0)",
+    "+        Xf = xpx.at(Xf)[..., 1: (N + 2) // 2].multiply(2.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6bf81d7da5ac4b84b75ccdb5534be15a",
+   "operator": "core/NumberReplacer",
+   "occurrence": 151,
+   "function": "hilbert",
+   "line": 812,
+   "diff": [
+    "@@ -812 +812 @@",
+    "-        Xf = xpx.at(Xf)[..., 1: (N + 1) // 2].multiply(2.0)",
+    "+        Xf = xpx.at(Xf)[..., 1: (N + 1) // 1].multiply(2.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f5d697a819be40b18c61bd1968f8c0a1",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "diff": [
+    "@@ -812 +812 @@",
+    "-        Xf = xpx.at(Xf)[..., 1: (N + 1) // 2].multiply(2.0)",
+    "+        Xf = xpx.at(Xf)[..., 1: (N + 1) + 2].multiply(2.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "95b9c669e5604578b1ff8c0a4549b208",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "diff": [
+    "@@ -812 +812 @@",
+    "-        Xf = xpx.at(Xf)[..., 1: (N + 1) // 2].multiply(2.0)",
+    "+        Xf = xpx.at(Xf)[..., 1: (N + 1) * 2].multiply(2.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3f1405035dc84eb6a3f01b35eee3f0a1",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "diff": [
+    "@@ -812 +812 @@",
+    "-        Xf = xpx.at(Xf)[..., 1: (N + 1) // 2].multiply(2.0)",
+    "+        Xf = xpx.at(Xf)[..., 1: (N + 1) - 2].multiply(2.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "42fc81729f2f438f8105d6f308f83853",
+   "operator": "core/NumberReplacer",
+   "occurrence": 154,
+   "function": "hilbert",
+   "line": 813,
+   "diff": [
+    "@@ -813 +813 @@",
+    "-        Xf = xpx.at(Xf)[..., (N + 1) // 2:N].set(0.0)",
+    "+        Xf = xpx.at(Xf)[..., (N + 2) // 2:N].set(0.0)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f9cb0e2fbb9c4d64a9000dbc6fe06cf8",
+   "operator": "core/NumberReplacer",
+   "occurrence": 161,
+   "function": "hilbert",
+   "line": 815,
+   "diff": [
+    "@@ -815 +815 @@",
+    "-    Xf = xp.moveaxis(Xf, -1, axis)",
+    "+    Xf = xp.moveaxis(Xf, - 0, axis)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "9188958ca42a4bd58ff8759fc01ec3c0",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 815,
+   "diff": [
+    "@@ -815 +815 @@",
+    "-    Xf = xp.moveaxis(Xf, -1, axis)",
+    "+    Xf = xp.moveaxis(Xf, not 1, axis)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "b34676f185dc48dfbb1d2f3138ea0418",
+   "operator": "core/NumberReplacer",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 14,
+   "diff": [
+    "@@ -14 +14 @@",
+    "-def resample(x, num, t=None, axis=0, window=None, domain='time'):",
+    "+def resample(x, num, t=None, axis= 1, window=None, domain='time'):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c754d829755e4377a19514ff48729f62",
+   "operator": "core/NumberReplacer",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 14,
+   "diff": [
+    "@@ -14 +14 @@",
+    "-def resample(x, num, t=None, axis=0, window=None, domain='time'):",
+    "+def resample(x, num, t=None, axis= -1, window=None, domain='time'):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7d9ba7bf125a4972831f4b666e5e3bf1",
+   "operator": "core/AddNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if not x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "cacdba94478a4db4b219ce0ef41aa21c",
+   "operator": "core/NumberReplacer",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim > 2:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "8187221da71d4b76b09d73dbc05ff31b",
+   "operator": "core/NumberReplacer",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim > 0:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "4ba8f05fe2144e7d94db94156bf82a4e",
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim == 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "f06c20fbbd124db8b1d2cc2a572374be",
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim >= 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d468c26c7d424aef8c0c8c35a369493b",
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim < 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "fde36904b9784e2eb8ea635353511d28",
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim <= 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "16b0763648bb4055988b2fdafc78a309",
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "diff": [
+    "@@ -258 +258 @@",
+    "-    if x.ndim > 1:  # moving active axis to end allows to use `...` in indexing:",
+    "+    if x.ndim != 1:  # moving active axis to end allows to use `...` in indexing:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "45c84f96c5084528acf9d119c9f94a5d",
+   "operator": "core/NumberReplacer",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, - 2)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "9c552aa55fce4d819e771d9f53342543",
+   "operator": "core/NumberReplacer",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, - 0)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "e77fb91b353a41b29d01a9c9d12d9f3f",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, 1)"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "557ce550b99444b9ae629adba66d0067",
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, ~1)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "b43861a2db364717b9c75d53e8d249f6",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, not 1)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "80f20e2fc29740d3807047182c5b173e",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "diff": [
+    "@@ -259 +259 @@",
+    "-        x = xp.moveaxis(x, axis, -1)",
+    "+        x = xp.moveaxis(x, axis, +1)"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "7b2456836c52428e99ab58da2a350262",
+   "operator": "core/NumberReplacer",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 260,
+   "diff": [
+    "@@ -260 +260 @@",
+    "-    n_x = x.shape[-1]  # number of samples along the time/frequency axis",
+    "+    n_x = x.shape[- 0]  # number of samples along the time/frequency axis"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "a690fd8ccacd4815be0af924091d9fc1",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 260,
+   "diff": [
+    "@@ -260 +260 @@",
+    "-    n_x = x.shape[-1]  # number of samples along the time/frequency axis",
+    "+    n_x = x.shape[not 1]  # number of samples along the time/frequency axis"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "8b301fde5c344cdb82e209b40ae8f78e",
+   "operator": "core/AddNot",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if not window.shape != (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "babddb0da57b443a903a707eecf9bad9",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape == (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "682cf06c7f8c439b94cfc6a3b5c312bb",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape > (n_x,):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "93d44da5acf448859e702ca451823d7d",
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape >= (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "cbbd596d9f434f58ab3dbd0aa4750d44",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape is (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0a49941c149b4948b6dde200d82aec4b",
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape is not (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fc81c5b06f6549bfb0ef97013eb742d4",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape < (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1a3e70ea761b4298b8620995733c766d",
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "diff": [
+    "@@ -270 +270 @@",
+    "-        if window.shape != (n_x,):",
+    "+        if window.shape <= (n_x,):"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b4d9be1baf544064ae2914700697ad55",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "diff": [
+    "@@ -271 +271 @@",
+    "-            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" +",
+    "+            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" /"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c53953f45d604553b8207ccf980dc272",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "diff": [
+    "@@ -271 +271 @@",
+    "-            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" +",
+    "+            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" //"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0a39a8e848554f3b8723ad6f5ece7570",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "diff": [
+    "@@ -271 +271 @@",
+    "-            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" +",
+    "+            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" *"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "07537476b23a491e85d67ecd271f3374",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "diff": [
+    "@@ -271 +271 @@",
+    "-            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" +",
+    "+            raise ValueError(f\"{window.shape=} != ({n_x},), i.e., window length \" -"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "da4ed36415fd4437a900fb958329e810",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 273,
+   "diff": [
+    "@@ -273 +273 @@",
+    "-        W = xp.asarray(window, copy=True)  # prevent modifying the function parameters",
+    "+        W = xp.asarray(window, copy=False)  # prevent modifying the function parameters"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6a277e37e66a48bf8dc715c7029f5de3",
+   "operator": "core/AddNot",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if not domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b292f2689ed2403f9227ca914e87a1be",
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain > 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b0c04d8544a64536aec71d6953fbab30",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain >= 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5199d3c9f16c4fc5bc89964dd326872b",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain is 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a7f9bcc64fec4934b51958c94ea07070",
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain is not 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "dff43105f4b04597a3610ee5ff6172b7",
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain < 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9a72596037904c32abb135348d82118f",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain <= 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "31eb36821583426da9c3ef4b091694d2",
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "diff": [
+    "@@ -278 +278 @@",
+    "-    if domain == 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():",
+    "+    if domain != 'time' and not xp.isdtype(x.dtype, 'complex floating'):  # use rfft():"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "34b323f6add24431a8436cca5512b7e9",
+   "operator": "core/NumberReplacer",
+   "occurrence": 12,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[- 2]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "964ead5f718c43a98d3c8043671ae2b9",
+   "operator": "core/NumberReplacer",
+   "occurrence": 13,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[- 0]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "415c1e49f4b44e62ab19534ad1681ff6",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "424fbbb584444a1bb042c53917c51f6f",
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[~1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b4536d2b6158490ead031ea0587f5b06",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[not 1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d4613e86f7d445148bfcaca0763a6209",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "diff": [
+    "@@ -281 +281 @@",
+    "-            n_X = X.shape[-1]",
+    "+            n_X = X.shape[+1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f628f63b5bae45158b062e79e6611e21",
+   "operator": "core/NumberReplacer",
+   "occurrence": 14,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[ 2:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "53f3b925ea0549a391dab76f776c01f3",
+   "operator": "core/NumberReplacer",
+   "occurrence": 15,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[ 0:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0e774559ce2a4de8b56664b62d8a9bef",
+   "operator": "core/NumberReplacer",
+   "occurrence": 16,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X+ 2:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "81d9660b40b145fdaa520c63726454a6",
+   "operator": "core/NumberReplacer",
+   "occurrence": 17,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X+ 0:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "493d79145a4d42d89121b394a09d5b53",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X/1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "06bcbf58c89543fb985181d4889eac7a",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X//1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fd358b93d41147f48bc49e8d24310238",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X*1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1ae8f25625bf4e22bdb179978e029d89",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[-n_X-1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7883b301ab52423f987cb40cfaec0743",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ff93baa30fe84c3b920caf0d41b9fe6e",
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[~n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e098fd59b5ac4b45b21c6e3a6907e1a3",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[not n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ff2c380bd2f745039b675f347ee5d4db",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "diff": [
+    "@@ -282 +282 @@",
+    "-            W[1:n_X] += xp.flip(W[-n_X+1:])  #W[:-n_X:-1]",
+    "+            W[1:n_X] += xp.flip(W[+n_X+1:])  #W[:-n_X:-1]"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "29a3e391f2304514bfdb949477dced88",
+   "operator": "core/NumberReplacer",
+   "occurrence": 18,
+   "function": "resample",
+   "line": 283,
+   "diff": [
+    "@@ -283 +283 @@",
+    "-            W[1:n_X] /= 2",
+    "+            W[ 2:n_X] /= 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d01252592ca54c56aac08a2d60a6bd9c",
+   "operator": "core/NumberReplacer",
+   "occurrence": 19,
+   "function": "resample",
+   "line": 283,
+   "diff": [
+    "@@ -283 +283 @@",
+    "-            W[1:n_X] /= 2",
+    "+            W[ 0:n_X] /= 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "039031a38baf4e779827892d71047e36",
+   "operator": "core/NumberReplacer",
+   "occurrence": 20,
+   "function": "resample",
+   "line": 283,
+   "diff": [
+    "@@ -283 +283 @@",
+    "-            W[1:n_X] /= 2",
+    "+            W[1:n_X] /= 3"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "97131fbf0ed140b79ed0192bf00b0069",
+   "operator": "core/NumberReplacer",
+   "occurrence": 21,
+   "function": "resample",
+   "line": 283,
+   "diff": [
+    "@@ -283 +283 @@",
+    "-            W[1:n_X] /= 2",
+    "+            W[1:n_X] /= 1"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "af683138772648fba4ddf31fbdec066f",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "diff": [
+    "@@ -286 +286 @@",
+    "-        if m % 2 == 0 and num != n_x:  # Account for unpaired bin at m//2:",
+    "+        if m % 2 <= 0 and num != n_x:  # Account for unpaired bin at m//2:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fee62ae2fc2e4813b4e954f9716653f1",
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "diff": [
+    "@@ -286 +286 @@",
+    "-        if m % 2 == 0 and num != n_x:  # Account for unpaired bin at m//2:",
+    "+        if m % 2 == 0 and num is not n_x:  # Account for unpaired bin at m//2:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "255018a479784edf8faa22c52a22d427",
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "diff": [
+    "@@ -287 +287 @@",
+    "-            X[..., m//2] *= 2 if num < n_x else 0.5",
+    "+            X[..., m//2] *= 2 if num <= n_x else 0.5"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "42f1b6c1fd8741a5829dc21f4a3792df",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "diff": [
+    "@@ -288 +288 @@",
+    "-        x_r = sp_fft.irfft(X / s_fac, n=num, overwrite_x=True)",
+    "+        x_r = sp_fft.irfft(X / s_fac, n=num, overwrite_x=False)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "62bf8f1c98d449eca62b3c1837a12dee",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "diff": [
+    "@@ -290 +290 @@",
+    "-        X = sp_fft.fft(x) if domain == 'time' else x",
+    "+        X = sp_fft.fft(x) if domain >= 'time' else x"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "2807f66994e9469fb37de4c5892ae46a",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 290,
+   "diff": [
+    "@@ -290 +290 @@",
+    "-        X = sp_fft.fft(x) if domain == 'time' else x",
+    "+        X = sp_fft.fft(x) if domain is 'time' else x"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6aad5eb1e1e44f57a346badc57b15e2a",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "diff": [
+    "@@ -290 +290 @@",
+    "-        X = sp_fft.fft(x) if domain == 'time' else x",
+    "+        X = sp_fft.fft(x) if domain <= 'time' else x"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0b2f304c47514a7395a3afc1a97e874c",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "diff": [
+    "@@ -292 +292 @@",
+    "-            X = X * W  # writing X *= W could modify parameter x",
+    "+            X = X + W  # writing X *= W could modify parameter x"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "22424482288f4d308e7284569b7b7fff",
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "diff": [
+    "@@ -292 +292 @@",
+    "-            X = X * W  # writing X *= W could modify parameter x",
+    "+            X = X / W  # writing X *= W could modify parameter x"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "488eeed2d7c54483a4000defd04f6332",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "diff": [
+    "@@ -292 +292 @@",
+    "-            X = X * W  # writing X *= W could modify parameter x",
+    "+            X = X // W  # writing X *= W could modify parameter x"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0393c019505347baab5b23757c53878a",
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "diff": [
+    "@@ -292 +292 @@",
+    "-            X = X * W  # writing X *= W could modify parameter x",
+    "+            X = X - W  # writing X *= W could modify parameter x"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d4139d00044b4b048010d5e4f0a035d2",
+   "operator": "core/NumberReplacer",
+   "occurrence": 32,
+   "function": "resample",
+   "line": 293,
+   "diff": [
+    "@@ -293 +293 @@",
+    "-        Y = xp.zeros(X.shape[:-1] + (num,), dtype=X.dtype)",
+    "+        Y = xp.zeros(X.shape[:- 2] + (num,), dtype=X.dtype)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "5f14b8315e6443df8fe580ee3fe0ce63",
+   "operator": "core/NumberReplacer",
+   "occurrence": 33,
+   "function": "resample",
+   "line": 293,
+   "diff": [
+    "@@ -293 +293 @@",
+    "-        Y = xp.zeros(X.shape[:-1] + (num,), dtype=X.dtype)",
+    "+        Y = xp.zeros(X.shape[:- 0] + (num,), dtype=X.dtype)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "a924bfab28494206a93aebc4065f45e6",
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "diff": [
+    "@@ -293 +293 @@",
+    "-        Y = xp.zeros(X.shape[:-1] + (num,), dtype=X.dtype)",
+    "+        Y = xp.zeros(X.shape[:~1] + (num,), dtype=X.dtype)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "752fcece9f7f4bfea67794acd71d577e",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "diff": [
+    "@@ -293 +293 @@",
+    "-        Y = xp.zeros(X.shape[:-1] + (num,), dtype=X.dtype)",
+    "+        Y = xp.zeros(X.shape[:not 1] + (num,), dtype=X.dtype)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "3e0c10074f1542bd858c2db970d1c2ad",
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "diff": [
+    "@@ -295 +295 @@",
+    "-        if m2 < m:  # == m > 2",
+    "+        if m2 is not m:  # == m > 2"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "bd7873cb7c764a9d994d5ad62d183a95",
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "diff": [
+    "@@ -295 +295 @@",
+    "-        if m2 < m:  # == m > 2",
+    "+        if m2 != m:  # == m > 2"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "98679db7c5f6476a8f8b9f89351cd5e5",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "diff": [
+    "@@ -297 +297 @@",
+    "-        if m % 2 == 0:  # Account for unpaired bin at m//2:",
+    "+        if m % 2 <= 0:  # Account for unpaired bin at m//2:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fe907f5bfc5a4c2081af9c84cb1e0be7",
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "diff": [
+    "@@ -298 +298 @@",
+    "-            if num < n_x:  # down-sampling: unite bin pair into one unpaired bin",
+    "+            if num <= n_x:  # down-sampling: unite bin pair into one unpaired bin"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "39849b68836b4e0a910554274d178de0",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "diff": [
+    "@@ -299 +299 @@",
+    "-                Y[..., -m//2] += X[..., -m//2]",
+    "+                Y[..., m//2] += X[..., -m//2]"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "29c3775a4ca040f189f6850f511cc659",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "diff": [
+    "@@ -299 +299 @@",
+    "-                Y[..., -m//2] += X[..., -m//2]",
+    "+                Y[..., -m//2] += X[..., m//2]"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9c46ce2241c94fdf9a52a6735d217a16",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "diff": [
+    "@@ -299 +299 @@",
+    "-                Y[..., -m//2] += X[..., -m//2]",
+    "+                Y[..., +m//2] += X[..., -m//2]"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "04ba127d1d3a4d1aa43d18536459b412",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "diff": [
+    "@@ -299 +299 @@",
+    "-                Y[..., -m//2] += X[..., -m//2]",
+    "+                Y[..., -m//2] += X[..., +m//2]"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "73ca373f0b024ad4a8da4a63b26ba49c",
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "diff": [
+    "@@ -300 +300 @@",
+    "-            elif n_x < num:  # up-sampling: split unpaired bin into bin pair",
+    "+            elif n_x is not num:  # up-sampling: split unpaired bin into bin pair"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ea76fd9ae9c74ecf96ab291ea8f5db4b",
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "diff": [
+    "@@ -300 +300 @@",
+    "-            elif n_x < num:  # up-sampling: split unpaired bin into bin pair",
+    "+            elif n_x <= num:  # up-sampling: split unpaired bin into bin pair"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7b95a52888c643bbbf48ffaca42246bb",
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "diff": [
+    "@@ -300 +300 @@",
+    "-            elif n_x < num:  # up-sampling: split unpaired bin into bin pair",
+    "+            elif n_x != num:  # up-sampling: split unpaired bin into bin pair"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "efa55bedee234e50bda88fcb8a6853fb",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "diff": [
+    "@@ -303 +303 @@",
+    "-        x_r = sp_fft.ifft(Y / s_fac, n=num, overwrite_x=True)",
+    "+        x_r = sp_fft.ifft(Y / s_fac, n=num, overwrite_x=False)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d29f3205252f49b993924a0d0ad1de22",
+   "operator": "core/AddNot",
+   "occurrence": 13,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if not x_r.ndim > 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "2b177d79472848d784b452f69a477bb8",
+   "operator": "core/NumberReplacer",
+   "occurrence": 50,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim > 2:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "a1ec4b1d93d74363ae838c624ee6e4a3",
+   "operator": "core/NumberReplacer",
+   "occurrence": 51,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim > 0:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a5d3517ce0a14749b179b326f936e40b",
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim == 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "e402716cfeb3466bb693e44bc8ecf897",
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim >= 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "851719eec9f845ada264035e8285cd3a",
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim < 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "42918b11855d444c81c1349cbc06dc19",
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim <= 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "638566c89f5a45eca3b54b90facb3db9",
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "diff": [
+    "@@ -305 +305 @@",
+    "-    if x_r.ndim > 1:  # moving active axis back to original position:",
+    "+    if x_r.ndim != 1:  # moving active axis back to original position:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "8e516aa414f04bd59c1731555f0a7545",
+   "operator": "core/NumberReplacer",
+   "occurrence": 52,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, - 2, axis)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "2a7a7c63d3274d06b03716557d740660",
+   "operator": "core/NumberReplacer",
+   "occurrence": 53,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, - 0, axis)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "b42ae2b776f84a0891108dbdf9c952e8",
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, 1, axis)"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "aea989c0c81140e59969e947f495f125",
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, ~1, axis)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "a2e0a15371a9437ab41f587526e2e51a",
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, not 1, axis)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "8db959d395f040bf8ce75ec7b3f31737",
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "diff": [
+    "@@ -306 +306 @@",
+    "-        x_r = xp.moveaxis(x_r, -1, axis)",
+    "+        x_r = xp.moveaxis(x_r, +1, axis)"
+   ],
+   "group": "neither",
+   "multichannel": "killed",
+   "multichannel_profile": "fast"
+  },
+  {
+   "id": "63a5ee4777ce42f0800b90fe6ed9e8be",
+   "operator": "core/NumberReplacer",
+   "occurrence": 54,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[ 1] + (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "83d5a17362864ed290d96ba3e433109a",
+   "operator": "core/NumberReplacer",
+   "occurrence": 55,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[ -1] + (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3157f4d2248041f1b97cd85f8f86e169",
+   "operator": "core/NumberReplacer",
+   "occurrence": 56,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[ 2] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b2c32ee2c2ec49368480e7e736e810d4",
+   "operator": "core/NumberReplacer",
+   "occurrence": 57,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[ 0] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0475e79829bf48bdb647e5d22734a752",
+   "operator": "core/NumberReplacer",
+   "occurrence": 58,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[ 1]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3443403edd5f4e9f9823023900d59e07",
+   "operator": "core/NumberReplacer",
+   "occurrence": 59,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[ -1]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ca83b56d7e464ddb9d139f816d49c773",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] / (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "722d3b0ccb5c4196ada1d92fb3afd062",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] // (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0c70ae0f0cf64f2f97779174963b274d",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] * (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c0255258d47c42499f8582ff55008fd6",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] - (t[1] - t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f4444e089ae7433e8381aba894ae3098",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) + s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6efbd77dcde54f59954baa4aab2f0b21",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) * s_fac + xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fd3bd04786004490b1545d201e86f739",
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) / s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "8685a7947170484eb2ae402bc6b41681",
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) * s_fac / xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "cbc22f5b27394cdebb30be425b944f97",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) // s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1b4d6ec74e5f4b9cb67d6a5628bea28d",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) * s_fac // xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ceade215e2a1443fab7f64dd843d3279",
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) - s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "99982079b2b8491b9142d8d38b7be004",
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] - t[0]) * s_fac - xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f77200f978c34e92b81a03a9d5225e5f",
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] + t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d6236fea36c144c1bf4300ccc38f57fa",
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] / t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f5cec2dd39294439a3fb95d060e2bb76",
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] // t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f32cf737d0b44b7389b40758e14fa082",
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "diff": [
+    "@@ -308 +308 @@",
+    "-        return x_r, t[0] + (t[1] - t[0]) * s_fac * xp.arange(num)",
+    "+        return x_r, t[0] + (t[1] * t[0]) * s_fac * xp.arange(num)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7cabc50ae0874226a91338d509df7366",
+   "operator": "core/NumberReplacer",
+   "occurrence": 61,
+   "function": "resample_poly",
+   "line": 312,
+   "diff": [
+    "@@ -312 +312 @@",
+    "-def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),",
+    "+def resample_poly(x, up, down, axis= -1, window=('kaiser', 5.0),"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "40092099f52247ddb9f1e5d072059067",
+   "operator": "core/NumberReplacer",
+   "occurrence": 62,
+   "function": "resample_poly",
+   "line": 312,
+   "diff": [
+    "@@ -312 +312 @@",
+    "-def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),",
+    "+def resample_poly(x, up, down, axis=0, window=('kaiser', 6.0),"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3033b68e01334ba2930abbd4727aec4b",
+   "operator": "core/NumberReplacer",
+   "occurrence": 63,
+   "function": "resample_poly",
+   "line": 312,
+   "diff": [
+    "@@ -312 +312 @@",
+    "-def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),",
+    "+def resample_poly(x, up, down, axis=0, window=('kaiser', 4.0),"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a445d87ce24f457cadfeac07e1d59a07",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "diff": [
+    "@@ -439 +439 @@",
+    "-    if up != int(up):",
+    "+    if up > int(up):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ed75a7b2e347419592b91fd231d390aa",
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "diff": [
+    "@@ -439 +439 @@",
+    "-    if up != int(up):",
+    "+    if up is not int(up):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5fa7120d8cfc40fb9b0a3ee58a5410b5",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "diff": [
+    "@@ -439 +439 @@",
+    "-    if up != int(up):",
+    "+    if up < int(up):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1cec9bd1fc504263816b8a8dc3fe3938",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "diff": [
+    "@@ -441 +441 @@",
+    "-    if down != int(down):",
+    "+    if down > int(down):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a70a6632b6ac4972a38943cf66a5b860",
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "diff": [
+    "@@ -441 +441 @@",
+    "-    if down != int(down):",
+    "+    if down is not int(down):"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d43da24c613c44439f1eca927682711b",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "diff": [
+    "@@ -441 +441 @@",
+    "-    if down != int(down):",
+    "+    if down < int(down):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b5c864aa60104e1199e82bdfe0f7c547",
+   "operator": "core/NumberReplacer",
+   "occurrence": 65,
+   "function": "resample_poly",
+   "line": 445,
+   "diff": [
+    "@@ -445 +445 @@",
+    "-    if up < 1 or down < 1:",
+    "+    if up < 0 or down < 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1518d230cddf46e88c138ca95dfee9bf",
+   "operator": "core/NumberReplacer",
+   "occurrence": 67,
+   "function": "resample_poly",
+   "line": 445,
+   "diff": [
+    "@@ -445 +445 @@",
+    "-    if up < 1 or down < 1:",
+    "+    if up < 1 or down < 0:"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1bd1089a89594855bfb60209b1d40ac1",
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 0,
+   "function": "resample_poly",
+   "line": 445,
+   "diff": [
+    "@@ -445 +445 @@",
+    "-    if up < 1 or down < 1:",
+    "+    if up < 1 and down < 1:"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f91be15d0f854cd2a2cac3ce5d1210cc",
+   "operator": "core/AddNot",
+   "occurrence": 18,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if not cval is not None and padtype != 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e76b8cdb11414b0faa05c1bb741972fd",
+   "operator": "core/ReplaceAndWithOr",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None or padtype != 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a609622948404fecbca68f1f961679b0",
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is None and padtype != 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e442fe323fa840aa8d4063f29c141b3c",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype == 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e6c5c5e20ba14fc7985638a10e274043",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype > 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "379880c533694cfa8167749463bae1e1",
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype >= 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "57de4d75be22497cb8e7118e139abf0c",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype is 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "cecc26b9fd1e481b8cd049310b660a26",
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype is not 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "dd0ac3f50f484cb88f6366457245778c",
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype < 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fa3495315e0b47cbbe289141f4c71724",
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "diff": [
+    "@@ -447 +447 @@",
+    "-    if cval is not None and padtype != 'constant':",
+    "+    if cval is not None and padtype <= 'constant':"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d43c25af83324bf68bce94864ef616ed",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "diff": [
+    "@@ -456 +456 @@",
+    "-    if up == down == 1:",
+    "+    if up == down >= 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "157501e6dcb94954958f024f054bcc3d",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 456,
+   "diff": [
+    "@@ -456 +456 @@",
+    "-    if up == down == 1:",
+    "+    if up is down == 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "779d7aa2464345d4a2c1a5da68e0f4ef",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "diff": [
+    "@@ -456 +456 @@",
+    "-    if up == down == 1:",
+    "+    if up <= down == 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d732cd11734d4509b649bd391f8745ce",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "diff": [
+    "@@ -456 +456 @@",
+    "-    if up == down == 1:",
+    "+    if up == down <= 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "55a5159749124d9e89b34d3381d7dfde",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 457,
+   "diff": [
+    "@@ -457 +457 @@",
+    "-        return xp.asarray(x, copy=True)",
+    "+        return xp.asarray(x, copy=False)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d558478e20ed47a780656fae48a816ad",
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 1,
+   "function": "resample_poly",
+   "line": 462,
+   "diff": [
+    "@@ -462 +462 @@",
+    "-    if isinstance(window, list) or is_array_api_obj(window):",
+    "+    if isinstance(window, list) and is_array_api_obj(window):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3ddc5f85bb1c4e76ac907fef87220c60",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 463,
+   "diff": [
+    "@@ -463 +463 @@",
+    "-        window = xp.asarray(window, copy=True)  # force a copy (we modify `window`)",
+    "+        window = xp.asarray(window, copy=False)  # force a copy (we modify `window`)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f272aa22f7554198831777ba7363f13e",
+   "operator": "core/AddNot",
+   "occurrence": 21,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if not window.ndim > 1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "21db48dc30da4c9fa77b7b66d9e84740",
+   "operator": "core/NumberReplacer",
+   "occurrence": 70,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim > 2:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "dba81b6f85904e1b841a5705c097114f",
+   "operator": "core/NumberReplacer",
+   "occurrence": 71,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim > 0:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3d873d20dac14234849aa068860aa621",
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim == 1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ca8660a25ff9412383473ec21de0d247",
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim >= 1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "ab53a105ade140568a2215c435a08dd4",
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim < 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d19d002ae30b45f0a17e50e722776b3f",
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim <= 1:"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e5af1756f1a642d08cad2264ce6936dd",
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "diff": [
+    "@@ -464 +464 @@",
+    "-        if window.ndim > 1:",
+    "+        if window.ndim != 1:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e85b4f025c3e48a7970344ed620d5292",
+   "operator": "core/NumberReplacer",
+   "occurrence": 72,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 2) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "78c879b8c93b488bb3818d0c2d219400",
+   "operator": "core/NumberReplacer",
+   "occurrence": 73,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 0) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "1c7a3cfc703148d2809de68c9ab5f8b2",
+   "operator": "core/NumberReplacer",
+   "occurrence": 74,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) // 3"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3cb0f60572984e699688d8f405135bd7",
+   "operator": "core/NumberReplacer",
+   "occurrence": 75,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) // 1"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "befc510a6c5641fdb3678c1012e03164",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) + 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "af7d1652f0b14a2292c9c9a1175c7a08",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) / 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "79bd9d8bf2e34c0899bbc4d0355856c1",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) * 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "65b48cf204ac439ea4cd82c76dc48d50",
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) - 1) - 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "88bbb82e43f244109ef3607cdb55b8a7",
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) + 1) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3370fa33951d46f9ade13d512cf723ff",
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) / 1) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5f29e27e71854442b680fd159380a939",
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) // 1) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "64064beadf3848c1afb576ceb25d5504",
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "diff": [
+    "@@ -466 +466 @@",
+    "-        half_len = (xp_size(window) - 1) // 2",
+    "+        half_len = (xp_size(window) * 1) // 2"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d66b2fa519a74b4da76d910b18bc3ce5",
+   "operator": "core/NumberReplacer",
+   "occurrence": 78,
+   "function": "resample_poly",
+   "line": 472,
+   "diff": [
+    "@@ -472 +472 @@",
+    "-        half_len = 10 * max_rate  # reasonable cutoff for sinc-like function",
+    "+        half_len = 11 * max_rate  # reasonable cutoff for sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "4e49249504084c16b49856915b4cd374",
+   "operator": "core/NumberReplacer",
+   "occurrence": 79,
+   "function": "resample_poly",
+   "line": 472,
+   "diff": [
+    "@@ -472 +472 @@",
+    "-        half_len = 10 * max_rate  # reasonable cutoff for sinc-like function",
+    "+        half_len = 9 * max_rate  # reasonable cutoff for sinc-like function"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "64f8d80d3ada49f6bb2aa523ac39eda7",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 472,
+   "diff": [
+    "@@ -472 +472 @@",
+    "-        half_len = 10 * max_rate  # reasonable cutoff for sinc-like function",
+    "+        half_len = 10 + max_rate  # reasonable cutoff for sinc-like function"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9b1ed7d70df2412b9bb9022cf1db82da",
+   "operator": "core/AddNot",
+   "occurrence": 22,
+   "function": "resample_poly",
+   "line": 473,
+   "diff": [
+    "@@ -473 +473 @@",
+    "-        if xp.isdtype(x.dtype, (\"real floating\", \"complex floating\")):",
+    "+        if not xp.isdtype(x.dtype, (\"real floating\", \"complex floating\")):"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "477fdbfd149643e682159d104e5deca8",
+   "operator": "core/NumberReplacer",
+   "occurrence": 80,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin( 3 * half_len + 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5eec2473345b4722bcd38c7e091dc511",
+   "operator": "core/NumberReplacer",
+   "occurrence": 81,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin( 1 * half_len + 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "408b937795c8458993e509325744c884",
+   "operator": "core/NumberReplacer",
+   "occurrence": 82,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len + 2, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "55945e68b31a43b3a505942904a65d3b",
+   "operator": "core/NumberReplacer",
+   "occurrence": 83,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len + 0, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "e1535e16ea4545a09d36599c02e1ea84",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len // 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "dd9be2822aa24eec918e96b0aa495a45",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len * 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "7ce1fa52e1554408b0738ebfc4a14adf",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len - 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "cdcca15efdc9493a892ca240d261546d",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 474,
+   "diff": [
+    "@@ -474 +474 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 + half_len + 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "918b023e245d4486bd99bdaa1c5cff4c",
+   "operator": "core/NumberReplacer",
+   "occurrence": 84,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin( 3 * half_len + 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "cf9b2dec5638488391980aedef3e6c7e",
+   "operator": "core/NumberReplacer",
+   "occurrence": 85,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin( 1 * half_len + 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c7c7f5b144eb4ef090fa71d5d3d0349e",
+   "operator": "core/NumberReplacer",
+   "occurrence": 86,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len + 2, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "9d143cdc84a54186b68e24ba379833ec",
+   "operator": "core/NumberReplacer",
+   "occurrence": 87,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len + 0, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d0dbfeb27e674330a9ebcceeca0d967e",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len / 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "8e6a8215ddba4fa1bd4d453dc3f70a79",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len // 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "506f6ba29a6445c2bade2abf25f9591d",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len * 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "bf41a7239b6646d28f318ae128e4112c",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 * half_len - 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "448da45a8fa046d1965501595364e12f",
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 + half_len + 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "18a32a5cc9a34dd6a474ad5ec1cd4358",
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 / half_len + 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "55c8498fdd5e4d33af8f7409368947bc",
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 // half_len + 1, f_c, window=window)"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "847e213430cd42f7b6b70c37e7b81abf",
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "diff": [
+    "@@ -477 +477 @@",
+    "-            h = firwin(2 * half_len + 1, f_c, window=window)",
+    "+            h = firwin(2 - half_len + 1, f_c, window=window)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "611f934be1304e509bf1455ab75823e7",
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "diff": [
+    "@@ -483 +483 @@",
+    "-    n_pre_pad = (down - half_len % down)",
+    "+    n_pre_pad = (down + half_len % down)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "61e8b8e1f3a443bca7d0db162f3ffbd8",
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "diff": [
+    "@@ -483 +483 @@",
+    "-    n_pre_pad = (down - half_len % down)",
+    "+    n_pre_pad = (down // half_len % down)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "aded531257fc4664a4997ee8b810aa8f",
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "diff": [
+    "@@ -483 +483 @@",
+    "-    n_pre_pad = (down - half_len % down)",
+    "+    n_pre_pad = (down * half_len % down)"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b7c8968be6694a59885f8ce8ef18dbe4",
+   "operator": "core/NumberReplacer",
+   "occurrence": 88,
+   "function": "resample_poly",
+   "line": 484,
+   "diff": [
+    "@@ -484 +484 @@",
+    "-    n_post_pad = 0",
+    "+    n_post_pad = 1"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "f1d754bfd3714f439daa2bcffdec61b2",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "diff": [
+    "@@ -485 +485 @@",
+    "-    n_pre_remove = (half_len + n_pre_pad) // down",
+    "+    n_pre_remove = (half_len // n_pre_pad) // down"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "27cbda20c71c4e96a2bec4feb3480e2d",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "diff": [
+    "@@ -485 +485 @@",
+    "-    n_pre_remove = (half_len + n_pre_pad) // down",
+    "+    n_pre_remove = (half_len - n_pre_pad) // down"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d06ff4b8332041bb868bd09a4dd7f8e5",
+   "operator": "core/NumberReplacer",
+   "occurrence": 91,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[ -1] + n_pre_pad + n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "aa75c7038cbc4681a3861d385be6fa72",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] / n_pre_pad + n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0ce7c8af48eb442b9c8e142caa476ef3",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] // n_pre_pad + n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "d9280613ff8a428885f84e13322e3ccd",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] * n_pre_pad + n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "2fac3d2e1e214192a085a14b88d6c5af",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] + n_pre_pad * n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fbf024ae758b4af1998cb807ddec807a",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] - n_pre_pad + n_post_pad, n_in,"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3844b37d47d5475b90aa9c9edc0ce9ff",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "diff": [
+    "@@ -487 +487 @@",
+    "-    while _output_len(h.shape[0] + n_pre_pad + n_post_pad, n_in,",
+    "+    while _output_len(h.shape[0] + n_pre_pad - n_post_pad, n_in,"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c4e776b9c60c4c728eb06164937a342c",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) < n_out / n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "79c38dfc72e14daea0d2be80bf289e19",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) < n_out // n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "870b1abac64f4a0a8c7502262e418fb0",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) < n_out - n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "32ee05ef5eda41a598599e99500d2009",
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) == n_out + n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "55442b5cd0214fe2891fbfd6573493b7",
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) is n_out + n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "58b6574a89764d75bbbd2980acb28d8a",
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "diff": [
+    "@@ -488 +488 @@",
+    "-                      up, down) < n_out + n_pre_remove:",
+    "+                      up, down) <= n_out + n_pre_remove:"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "30b8e299a73d4b07a0089ea76bd6fc50",
+   "operator": "core/NumberReplacer",
+   "occurrence": 92,
+   "function": "resample_poly",
+   "line": 489,
+   "diff": [
+    "@@ -489 +489 @@",
+    "-        n_post_pad += 1",
+    "+        n_post_pad += 2"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6b0203921b9645b4af53f4e3c8cce8e9",
+   "operator": "core/NumberReplacer",
+   "occurrence": 93,
+   "function": "resample_poly",
+   "line": 489,
+   "diff": [
+    "@@ -489 +489 @@",
+    "-        n_post_pad += 1",
+    "+        n_post_pad += 0"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "a498553156d6430bb25737c689fa5795",
+   "operator": "core/NumberReplacer",
+   "occurrence": 94,
+   "function": "resample_poly",
+   "line": 501,
+   "diff": [
+    "@@ -501 +501 @@",
+    "-    upfirdn_kwargs = {'mode': 'constant', 'cval': 0}",
+    "+    upfirdn_kwargs = {'mode': 'constant', 'cval': 1}"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "60b14b826bd443c2926b6efd75b1445c",
+   "operator": "core/NumberReplacer",
+   "occurrence": 95,
+   "function": "resample_poly",
+   "line": 501,
+   "diff": [
+    "@@ -501 +501 @@",
+    "-    upfirdn_kwargs = {'mode': 'constant', 'cval': 0}",
+    "+    upfirdn_kwargs = {'mode': 'constant', 'cval': -1}"
+   ],
+   "group": "upstream_only_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "314b2805499a42669454c6779372ae60",
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 503,
+   "diff": [
+    "@@ -503 +503 @@",
+    "-        background_values = funcs[padtype](x, axis=axis, keepdims=True)",
+    "+        background_values = funcs[padtype](x, axis=axis, keepdims=False)"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "148fee1380dd491ea8178ef3c799f883",
+   "operator": "core/AddNot",
+   "occurrence": 25,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if not padtype == 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "5b4801c02aff4b4b8a29b681c1b6b744",
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype > 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3512aa04cf3f4e0ab3eb758fd357d8d0",
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype >= 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "3934797ccbd24dc4b9b5d2c7a4db5a01",
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype is 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0d70f5a18ac84a308aed61d927ffc383",
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype is not 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "05240f0418fe4ac597970b9386791734",
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype < 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "6f263718a9de420d8766c459df6f3e2d",
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype <= 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "318d737388354736a18f7ec19968ae4c",
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "diff": [
+    "@@ -506 +506 @@",
+    "-        if padtype == 'constant':",
+    "+        if padtype != 'constant':"
+   ],
+   "group": "neither",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "da88a1c8834e4a6c91d2c79f2d88cca5",
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "diff": [
+    "@@ -512 +512 @@",
+    "-            'padtype must be one of: maximum, mean, median, minimum, ' +",
+    "+            'padtype must be one of: maximum, mean, median, minimum, ' /"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "733ceca1c3cd40d5916926c173eccd24",
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "diff": [
+    "@@ -512 +512 @@",
+    "-            'padtype must be one of: maximum, mean, median, minimum, ' +",
+    "+            'padtype must be one of: maximum, mean, median, minimum, ' //"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "c78c3b629e824616ad286d4870326b89",
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "diff": [
+    "@@ -512 +512 @@",
+    "-            'padtype must be one of: maximum, mean, median, minimum, ' +",
+    "+            'padtype must be one of: maximum, mean, median, minimum, ' *"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "77d454e1c85f4c12ac9fbce74eadca4f",
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "diff": [
+    "@@ -512 +512 @@",
+    "-            'padtype must be one of: maximum, mean, median, minimum, ' +",
+    "+            'padtype must be one of: maximum, mean, median, minimum, ' -"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "4b09a6abb51b4df18b0a79b9c675d630",
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "diff": [
+    "@@ -516 +516 @@",
+    "-        x = x - background_values",
+    "+        x = x + background_values"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "fbededf597264753809709b388f6b17f",
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "diff": [
+    "@@ -516 +516 @@",
+    "-        x = x - background_values",
+    "+        x = x / background_values"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "0dd8e375e8bd4f5d92025d32f57e5261",
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "diff": [
+    "@@ -516 +516 @@",
+    "-        x = x - background_values",
+    "+        x = x // background_values"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  },
+  {
+   "id": "b963f52b74ff41c085efe5c44a502a9e",
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "diff": [
+    "@@ -516 +516 @@",
+    "-        x = x - background_values",
+    "+        x = x * background_values"
+   ],
+   "group": "upstream_only_not_reached",
+   "multichannel": "survived",
+   "multichannel_profile": null
+  }
+ ]
+}

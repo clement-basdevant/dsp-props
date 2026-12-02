@@ -44,6 +44,22 @@ def _min_n(min_n, max_n):
     return int(min_n)
 
 
+def _axis(axis, axis_arg, streaming=False):
+    """Validate the declared ``axis`` and ``axis_arg`` and return them."""
+    if axis is None:
+        if axis_arg is not None:
+            raise ValueError("axis_arg needs axis=, the axis the operator works along when called without one")
+        return None, None
+    if isinstance(axis, bool) or not isinstance(axis, (int, np.integer)):
+        raise TypeError(f"axis must be an integer (the default time axis, such as -1 or 0), got {axis!r}")
+    if axis_arg is not None:
+        if streaming:
+            raise ValueError("axis_arg is not supported for block processors: declare their default axis only")
+        if not isinstance(axis_arg, str) or not axis_arg.isidentifier():
+            raise TypeError(f"axis_arg must be the name of the axis keyword, such as 'axis', got {axis_arg!r}")
+    return int(axis), axis_arg
+
+
 def hermitian_extend(half, n):
     """Full length-``n`` DFT from the ``n // 2 + 1`` bins of a real-input DFT.
 
@@ -84,6 +100,8 @@ class TransformSpec:
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
     reference: Reference | None = None  # compared with it by the equivalence relation
+    axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
+    axis_arg: str | None = None  # name of the axis keyword (axis relation)
 
     @property
     def relations(self):
@@ -113,7 +131,9 @@ class StreamingSpec:
     """Declaration of a block processor, stored by ``streaming`` and ``stateful``.
 
     ``make`` is called with no argument to build a fresh processor whose
-    ``process(block)`` method returns the output for that block.
+    ``process(block)`` method returns the output for that block. With
+    ``axis`` declared, it is called with the shape of the channels instead
+    (the input shape without the time axis, ``()`` for a 1-D input).
     """
 
     make: Callable
@@ -124,10 +144,16 @@ class StreamingSpec:
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
     reference: Reference | None = None  # compared with it by the equivalence relation
+    axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
+    axis_arg: str | None = None  # name of the axis keyword (axis relation)
 
     @property
     def relations(self):
         return [r for r in STREAMING_RELATIONS if r.applies(self)]
+
+    def new(self, channels=()):
+        """A fresh processor, for 1-D blocks or, with ``axis`` declared, for these channels."""
+        return self.make() if self.axis is None else self.make(tuple(channels))
 
 
 @dataclass
@@ -148,6 +174,8 @@ class LTISpec:
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
     reference: Reference | None = None  # compared with it by the equivalence relation
+    axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
+    axis_arg: str | None = None  # name of the axis keyword (axis relation)
 
     @property
     def relations(self):
@@ -155,7 +183,7 @@ class LTISpec:
 
 
 def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max_n=512,
-               precision=np.float64, float32=False, min_n=1, reference=None):
+               precision=np.float64, float32=False, min_n=1, reference=None, axis=None, axis_arg=None):
     """Declare a linear time-invariant filter applied with zero initial state.
 
     Checks linearity, time invariance and (if ``causal``) causality. With
@@ -191,9 +219,21 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     extended-precision one, or a closed form. The ``equivalence`` relation
     then compares the operator with it on every drawn input (see
     ``dp.equivalent``, which also adds a reference to a declaration).
+
+    ``axis`` (every declaration takes it) declares that the operator takes
+    n-D arrays and works along this axis when called without one (``-1``
+    for ``lfilter``, ``0`` for ``resample_poly``). The ``channels``
+    relation then checks, on 2-D and 3-D inputs, that each channel of the
+    output is the output of that channel alone. ``axis_arg`` is the name of
+    the keyword that selects another axis (``"axis"`` for SciPy): the
+    ``axis`` relation checks that ``f(X, axis=k)`` is the output along the
+    default axis of ``X`` with axis ``k`` moved there, moved back, for every
+    valid ``k`` (negative ones too, and on 1-D inputs). The other relations
+    keep drawing 1-D signals.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
+    axis, axis_arg = _axis(axis, axis_arg)
     declared = tolerance is not None
     if transfer is not None:
         from .core.iir import check_stable
@@ -211,7 +251,8 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
         return _declare(func, LTISpec(func=func, causal=causal, transfer=transfer, max_gain=max_gain,
                                       tolerance=tolerance, max_n=max_n, precision=precision,
                                       tolerance_declared=declared, float32=float32,
-                                      min_n=min_n, reference=_reference(reference)))
+                                      min_n=min_n, reference=_reference(reference), axis=axis,
+                                      axis_arg=axis_arg))
 
     return decorate
 
@@ -239,6 +280,8 @@ class MultirateSpec:
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
     reference: Reference | None = None  # compared with it by the equivalence relation
+    axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
+    axis_arg: str | None = None  # name of the axis keyword (axis relation)
 
     @property
     def relations(self):
@@ -251,7 +294,7 @@ class MultirateSpec:
 
 def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=1e-2,
               stopband=0.1, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1,
-              reference=None):
+              reference=None, axis=None, axis_arg=None):
     """Declare a rational resampler (up by ``up``, down by ``down``), like ``resample_poly``.
 
     Checks linearity and periodic time invariance (an input delay of
@@ -260,10 +303,11 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     ``"floor"``, or a callable), the DC gain within ``ripple`` away from the
     edges, and, when decimating, that a tone above the output Nyquist
     frequency comes out below ``stopband`` (relative amplitude). ``precision``,
-    ``float32`` and ``reference`` as for ``lti_filter``.
+    ``float32``, ``reference``, ``axis`` and ``axis_arg`` as for ``lti_filter``.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
+    axis, axis_arg = _axis(axis, axis_arg)
     if up < 1 or down < 1:
         raise ValueError("up and down must be positive integers")
     rules = {
@@ -278,12 +322,14 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
                                             dc_gain=dc_gain, ripple=ripple, stopband=stopband,
                                             tolerance=tolerance or FFTTolerance(c=1000.0), max_n=max_n,
                                             precision=precision, tolerance_declared=tolerance is not None,
-                                            float32=float32, min_n=min_n, reference=_reference(reference)))
+                                            float32=float32, min_n=min_n, reference=_reference(reference),
+                                            axis=axis, axis_arg=axis_arg))
 
     return decorate
 
 
-def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None):
+def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None,
+              axis=None):
     """Declare a block processor: a class (or factory) whose instances have ``process(block)``.
 
     ``dp.verify`` then checks that a split into blocks gives the same output
@@ -292,15 +338,23 @@ def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False,
     one sample, and blocks of a fixed size (see ``generators.block_splits``).
     ``precision``, ``float32`` and ``reference`` as for ``lti_filter``; the
     reference is compared with one ``process`` call on the whole signal.
+
+    ``axis`` declares that ``process`` takes n-D blocks, cut along this
+    axis. ``make`` (the class or factory) is then called with the shape of
+    the channels (the block shape without the time axis, ``()`` for 1-D
+    blocks), so that it can size its state, and the ``channels`` relation
+    checks that n-D blocks give, channel by channel, the output of each
+    channel alone in one call.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
+    axis, _ = _axis(axis, None, streaming=True)
 
     def decorate(make):
         return _declare(make, StreamingSpec(make=make, tolerance=tolerance or FFTTolerance(c=1000.0),
                                             max_n=max_n, precision=precision,
                                             tolerance_declared=tolerance is not None, float32=float32,
-                                            min_n=min_n, reference=_reference(reference)))
+                                            min_n=min_n, reference=_reference(reference), axis=axis))
 
     return decorate
 
@@ -316,10 +370,23 @@ class _StatefulProcessor:
 
 
 def stateful(func, init_state, **kwargs):
-    """Wrap ``func(block, state) -> (out, state)`` (e.g. lfilter with zi) as a streaming operator."""
+    """Wrap ``func(block, state) -> (out, state)`` (e.g. lfilter with zi) as a streaming operator.
 
-    def make():
-        return _StatefulProcessor(func, init_state)
+    ``init_state`` is the initial state, or a function returning it. With
+    ``axis=`` (n-D blocks), it must be a function of the shape of the
+    channels, such as ``lambda ch: np.zeros(ch + (order,))`` for ``lfilter``
+    along the last axis.
+    """
+    make: Callable
+    if kwargs.get("axis") is not None:
+        if not callable(init_state):
+            raise TypeError("with axis=, init_state must be a function of the shape of the channels")
+
+        def make(channels=()):
+            return _StatefulProcessor(func, lambda: init_state(channels))
+    else:
+        def make():
+            return _StatefulProcessor(func, init_state)
 
     # report and collect it under the wrapped function's name and module (pytest plugin)
     for attr in ("__module__", "__name__", "__qualname__"):
@@ -330,7 +397,8 @@ def stateful(func, init_state, **kwargs):
 
 def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval_scale=None,
               real_input_hermitian=False, real_input_only=None, inverse_takes_length=None,
-              tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None):
+              tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None,
+              axis=None, axis_arg=None):
     """Declare a function as a transform; ``dp.verify`` then checks it.
 
     ``kind="dft"``: complex DFT (shift and convolution theorems apply).
@@ -338,10 +406,13 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
     ``numpy.fft.rfft``; its inverse is called as ``inverse(X, N)``.
     ``kind="generic"``: any linear transform (DCT, wavelets, STFT...): only
     linearity, Parseval and inversibility are checked.
-    ``precision``, ``float32`` and ``reference`` as for ``lti_filter``.
+    ``precision``, ``float32``, ``reference``, ``axis`` and ``axis_arg`` as
+    for ``lti_filter``; the ``channels`` and ``axis`` relations compare the
+    raw outputs (``N // 2 + 1`` bins for ``rdft``).
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
+    axis, axis_arg = _axis(axis, axis_arg)
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
     if real_input_only is None:
@@ -367,6 +438,8 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
             float32=float32,
             min_n=min_n,
             reference=_reference(reference),
+            axis=axis,
+            axis_arg=axis_arg,
         ))
 
     return decorate
@@ -406,6 +479,8 @@ class ReferenceSpec:
     complex_input: bool = False
     tolerance_declared: bool = False
     float32: bool = False
+    axis: int | None = None
+    axis_arg: str | None = None
 
     @property
     def relations(self):
@@ -416,7 +491,7 @@ _UNSET: Any = object()
 
 
 def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_UNSET, precision=_UNSET,
-               complex_input=_UNSET, float32=_UNSET):
+               complex_input=_UNSET, float32=_UNSET, axis=_UNSET, axis_arg=_UNSET):
     """Declare that an operator computes the same values as ``reference``.
 
     ``reference(x)`` returns the expected output for the input ``x``: an
@@ -447,10 +522,11 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
     reference only (and in single precision with ``float32=True``), on real
     inputs, or complex ones with ``complex_input=True``. Its tolerance is
     ``tolerance``, by default ``FFTTolerance()`` (20 eps log2 N) relative to
-    the norm of the reference output.
+    the norm of the reference output. ``axis`` and ``axis_arg`` as for
+    ``lti_filter`` (the reference itself is called on 1-D signals only).
     """
     standalone = {"max_n": max_n, "min_n": min_n, "precision": precision, "complex_input": complex_input,
-                  "float32": float32}
+                  "float32": float32, "axis": axis, "axis_arg": axis_arg}
 
     def decorate(obj):
         spec = getattr(obj, "__dsp_props__", None)
@@ -465,13 +541,15 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
                                 "reference: put it above the other decorator, or give a reference function")
             opts = {k: v for k, v in standalone.items() if v is not _UNSET}
             n_max = opts.get("max_n", 512)
+            ax, ax_arg = _axis(opts.get("axis"), opts.get("axis_arg"))
             obj.__dsp_props__ = ReferenceSpec(
                 func=obj, reference=_reference(reference, None, name),
                 tolerance=tolerance or FFTTolerance(), max_n=n_max,
                 min_n=_min_n(opts.get("min_n", 1), n_max),
                 precision=_precision(opts.get("precision", np.float64)),
                 complex_input=bool(opts.get("complex_input", False)),
-                tolerance_declared=tolerance is not None, float32=bool(opts.get("float32", False)))
+                tolerance_declared=tolerance is not None, float32=bool(opts.get("float32", False)),
+                axis=ax, axis_arg=ax_arg)
             return obj
         given_opts = sorted(k for k, v in standalone.items() if v is not _UNSET)
         if given_opts:

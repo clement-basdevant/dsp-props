@@ -173,6 +173,70 @@ documentation does not define the output (the default filter of
 measurements on SciPy are in [automatic mutation](automutation.md#with-a-reference)
 and [rediscovery](rediscovery.md#with-a-reference).
 
+## Multichannel inputs and `axis`: `axis=`, `axis_arg=`
+
+Every other relation draws 1-D signals. An operator that takes n-D arrays
+declares the axis it works along when called without one, and, if it has
+one, the name of its axis keyword. Every declaration takes both:
+
+```python
+from scipy import signal
+import dsp_props as dp
+
+@dp.lti_filter(transfer=(b, a), axis=-1, axis_arg="axis")
+def lfilter(x, axis=-1):
+    return signal.lfilter(b, a, x, axis=axis)
+
+@dp.resampler(2, 3, axis=0, axis_arg="axis")   # resample_poly works along axis 0 by default
+def resample_poly(x, axis=0):
+    return signal.resample_poly(x, 2, 3, axis=axis)
+```
+
+| Relation | Checked property |
+| --- | --- |
+| `channels` | for a 2-D or 3-D array X with the time axis at the declared `axis` (1 to 3 channels per dimension, an independent signal of any kind and amplitude per channel, C-contiguous or a strided view), the output keeps the channel dimensions and each of its channels equals the output of that channel alone (1-D call) |
+| `axis` | for X with 1 to 3 dimensions and any valid k (negative ones included), `f(X, axis=k)` equals `f` applied along the default axis to X with axis k moved there, with the result moved back; on a 1-D input, `f(x, axis=0)` and `f(x, axis=-1)` both equal `f(x)` |
+
+Channels are compared one by one, each with the declaration's tolerance
+relative to its own norm (input norm for filters and resamplers, output norm
+otherwise), so a channel of amplitude 1e-100 next to one of 1e100 is judged on
+its own scale. Transforms are compared on their raw output (`N // 2 + 1` bins
+for `kind="rdft"`).
+
+When the declared function wraps a library function, pass the axis on only
+when it is given (`lambda x, **kw: signal.decimate(x, q, **kw)`): a wrapper
+with its own default (`lambda x, axis=-1: signal.decimate(x, q, axis=axis)`)
+checks the wrapper's default, not the library's, and a wrong default in the
+library goes unseen ([automatic mutation](automutation.md#multichannel-inputs-and-axis)
+measures the difference).
+
+They catch a wrong default axis (invisible on 1-D signals, where axis 0 is the
+last axis), an ignored or mishandled `axis` argument (negative values, axis
+moved but not moved back), channels mixed, swapped or leaking into each other,
+and a dimension of size 1 squeezed away.
+
+**Block processors.** `dp.streaming(axis=...)` and
+`dp.stateful(func, init_state, axis=...)` declare n-D blocks cut along
+`axis`. The class or factory is then called with the shape of the channels
+(the block shape without the time axis, `()` for 1-D blocks), and
+`init_state` must be a function of it, so that the state has one slot per
+channel:
+
+```python
+order = max(len(a), len(b)) - 1
+lfilter_stream = dp.stateful(lambda block, zi: signal.lfilter(b, a, block, zi=zi),
+                             lambda channels: np.zeros(channels + (order,)), axis=-1)
+```
+
+For a block processor, `channels` feeds X in blocks along the axis (splits
+drawn as for `block invariance`) to a processor built for these channels, and
+compares each channel with one call on that channel alone: a state of the
+wrong shape, or shared by all channels, shows there. `axis_arg` is not
+supported for block processors.
+
+The measurements on SciPy's `axis` handling are in
+[automatic mutation](automutation.md#multichannel-inputs-and-axis).
+
 ## Operator families: `dp.family`
 
 A declaration fixes its parameters (coefficients, rates, default arguments),

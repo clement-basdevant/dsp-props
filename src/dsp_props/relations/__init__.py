@@ -1,4 +1,5 @@
 from .base import Relation
+from .channels import AXIS, CHANNEL_RELATIONS, CHANNELS, AxisArgument, Channels
 from .equivalence import EQUIVALENCE, EQUIVALENCE_RELATIONS, Equivalence, Reference
 from .lti import LTI_RELATIONS, BoundedGain, Causality, LTILinearity, TimeInvariance, TransferConsistency
 from .multirate import (
@@ -49,4 +50,9 @@ __all__ = [
     "RealBins",
     "TRANSFORM_RELATIONS",
     "Float32Consistency",
+    "Channels",
+    "AxisArgument",
+    "CHANNELS",
+    "AXIS",
+    "CHANNEL_RELATIONS",
 ]

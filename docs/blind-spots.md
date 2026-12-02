@@ -88,7 +88,10 @@ documentation, which exist for three of the four functions, kill
 ([automatic mutation](automutation.md#with-a-reference)). The other
 <!-- r:equivalent.reached_not_seen.released_survivors -->47<!-- /r --> give the release's values on every
 drawn input: they sit in `axis` handling, argument checks and options the
-declarations do not draw, which a reference cannot reach either. The
+declarations do not draw, which a reference cannot reach either. Declaring
+the default axis (`axis=`, `axis_arg=`) kills the `axis` ones
+([automatic mutation](automutation.md#multichannel-inputs-and-axis)); the
+options remain. The
 rediscovery miss on `fht` with an odd `n` is found on all three seeds with
 the documented closed form as reference.
 
@@ -138,10 +141,16 @@ cover everything:
   `precision` (float64 or complex128 by default, float32 or complex64 with
   `precision=np.float32`). Complex signals go to every transform not declared
   `real_input_only` (`kind="rdft"` is real-input only by default); filters,
-  resamplers and streaming processors get real signals only. Integer inputs,
-  multi-channel arrays and the `axis=` argument are never exercised, and an
-  operator is checked in one precision per declaration (see
-  [below](#the-expected-precision-is-the-declared-one)).
+  resamplers and streaming processors get real signals only. Integer inputs
+  are never exercised, and an operator is checked in one precision per
+  declaration (see [below](#the-expected-precision-is-the-declared-one)).
+  Multichannel arrays and the `axis=` argument are exercised only when the
+  declaration gives `axis=` (and `axis_arg=`), by the `channels` and `axis`
+  relations ([catalogue](relations.md#multichannel-inputs-and-axis-axis-axis_arg));
+  every other relation still draws 1-D signals, so a fault that needs both an
+  n-D input and, say, a delayed one is seen only as far as it changes a
+  channel. Channel dimensions have 1 to 3 entries and at most 3 dimensions in
+  all: no empty channel dimension, no large batch.
 - **Length.** Lengths go up to `max_n` (512 by default; the convolution theorem
   caps at 256). A bug that appears only for longer signals, such as a code path
   for large N, is missed unless you raise `max_n` in the declaration.

@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Multichannel inputs and `axis` (idea 1.2): every declaration takes `axis=` (the axis the operator
+  works along when called without one) and `axis_arg=` (the name of its axis keyword). The
+  `channels` relation checks, on 2-D and 3-D inputs (1 to 3 channels per dimension, an independent
+  signal per channel, contiguous or strided), that each output channel is the output of that channel
+  alone; the `axis` relation checks that `f(X, axis=k)` is the default-axis output of X with axis k
+  moved there, moved back, for every valid k (negative ones and 1-D inputs too). Block processors
+  (`dp.streaming(axis=)`, `dp.stateful(..., axis=)`) are built for the shape of the channels and
+  checked in blocks, so a state of the wrong shape or shared by the channels shows. New generators
+  `channel_shapes` and `multichannel`; reports show the shape of an n-D counterexample. Measured on
+  the 303 SciPy mutants that the 1-D declarations let through (`benchmarks/automutation/multichannel.py`):
+  39 killed, among them 8 of the 113 on lines the 1-D declarations never reach (the only ones on n-D
+  code: the other 105 are on options, idea 1.3) and the 7 mutants of the default axes, 5 of which
+  SciPy's tests also miss. dsp-props goes from 57 % to 62 % of the mutants (67 % with the release as
+  reference too). The n-D declarations were written after the campaign; their first version, whose
+  wrappers had their own default axis, killed 32 (`multichannel_v1.json`), and both are reported.
 - Equivalence relation (idea 1.1): `dp.equivalent(reference)`, or `reference=` on every declaration,
   compares an operator's values with a reference implementation, an extended-precision computation
   or a closed form, on the drawn inputs, with the declaration's tolerance (or `tolerance=`), and

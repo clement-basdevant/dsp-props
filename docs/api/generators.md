@@ -23,6 +23,8 @@ Every name below is also importable from `dsp_props.generators`.
         - signal_pairs
         - block_splits
         - split_blocks
+        - channel_shapes
+        - multichannel
 
 ::: dsp_props.generators.parameters
     options:
