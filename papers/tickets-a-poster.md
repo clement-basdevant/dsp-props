@@ -10,6 +10,9 @@ Brouillons prêts, à poster depuis le compte GitHub du projet. Une fois posté,
 | 3 | commentaire sur scipy#26406 : impact librosa | posté le 15/10/2026 sur [scipy#26406](https://github.com/scipy/scipy/issues/26406) |
 | 4 | scipy/scipy : filtfilt(method="gust") et zéros en fin de `a` ou `b` | posté le 04/11/2026 : [scipy#26610](https://github.com/scipy/scipy/issues/26610), correctif proposé dans [scipy#26624](https://github.com/scipy/scipy/pull/26624) (ouverte le 05/11/2026, en attente de revue) |
 | 5 | scipy/scipy : filtfilt(method="gust") imprécis avec des pôles proches de zéro | posté le 18/11/2026 : [scipy#26755](https://github.com/scipy/scipy/issues/26755) |
+| 6 | scipy/scipy : decimate avec un filtre `dlti` IIR réel passe par `lfilter(b, a)` | posté le 25/11/2026 : [scipy#26832](https://github.com/scipy/scipy/issues/26832) |
+| 7 | scipy/scipy : `upfirdn` (et `resample_poly`) tue l'interpréteur sur un signal d'un échantillon en mode `reflect` | à poster |
+| 8 | commentaire sur scipy#26832 : `decimate` avec `dlti` perd les retards purs sur le chemin `sosfilt` | à poster |
 
 ---
 
@@ -209,3 +212,76 @@ for q in [2, 8, 20]:
     print(q, np.linalg.norm(y_dlti - y_sos) / np.linalg.norm(x))
 # grows from about 1e-14 (q=2) to about 2e-7 (q=20)
 ```
+
+## 7. scipy/scipy : `upfirdn` tue l'interpréteur sur un signal d'un échantillon en mode `reflect`
+
+**Pas posté.** Texte à écrire par toi (politique IA de SciPy). Recherche faite le 03/12/2026 :
+aucun ticket ouvert ou fermé sur `upfirdn` et `reflect`, ni sur « Floating point exception » dans
+`signal`.
+
+Trouvé par les déclarations qui tirent les options (idée 1.3,
+`benchmarks/automutation/dsp_tests_options/`), sur la version publiée : la famille
+`resample_poly_linear` tire `padtype="reflect"` et un signal d'un échantillon, et pytest meurt
+(« Fatal Python error: Floating-point exception »).
+
+Faits vérifiés le 03/12/2026 sur SciPy 1.18.1, NumPy 2.5.3, Python 3.13, Linux x86-64 :
+- `scipy.signal.upfirdn(h, x, mode="reflect")` avec `len(x) == 1` et `len(h) >= 2` tue le
+  processus par SIGFPE (code de sortie 136), sans exception Python. Pareil avec
+  `mode="antireflect"`. Les autres modes passent (`line` donne NaN, voir plus bas).
+- Cause probable : `scipy/signal/_upfirdn_apply.pyx`, toujours sur `main` le 03/12/2026, calcule
+  l'indice réfléchi par `idx % (2 * (len_x - 1))` (lignes 133, 160, 195, 223 de `main`) : modulo
+  par zéro quand `len_x == 1`, en C (`cdivision`). `numpy.pad(x, 3, mode="reflect")` renvoie
+  `x` répété pour un seul échantillon.
+- `resample_poly(x, up, down, padtype="reflect")` passe par `upfirdn` : même plantage pour un
+  signal d'un échantillon, avec tout rapport.
+- À côté, moins grave : `padtype="line"` sur un seul échantillon donne NaN (pente 0/0), là où
+  une constante serait le prolongement naturel. À mentionner ou non.
+
+Code pour reproduire (dans un sous-processus, puisqu'il tue l'interpréteur) :
+
+```python
+import numpy as np
+import scipy.signal as ss
+
+ss.upfirdn([1.0, 1.0], [1.0], mode="reflect")              # Floating point exception (core dumped)
+# ss.resample_poly(np.ones(1), 1, 2, padtype="reflect")    # same
+```
+
+Correctif possible : traiter `len_x == 1` à part (l'échantillon répété, comme `numpy.pad`), ou
+refuser l'entrée par une `ValueError` avant d'entrer dans le code Cython.
+
+## 8. Commentaire sur scipy#26832 : `decimate` avec `dlti` perd les retards purs sur le chemin `sosfilt`
+
+**Pas posté.** Texte à écrire par toi. Utile pour la PR de correction annoncée par yash-8923 :
+router plus de filtres vers `sosfilt` (ce que propose #26832) étendrait le problème ci-dessous à
+tous les filtres réels.
+
+Trouvé par les mêmes déclarations (famille `decimate_dlti`, référence documentée
+`lfilter(b, a, x)[::q]`), sur la version publiée.
+
+Faits vérifiés le 03/12/2026 sur SciPy 1.18.1 (code identique sur `main`) :
+- Un `dlti` à pôles réels passe par `zpk2sos`, qui supprime un retard pur (plus de pôles que de
+  zéros : c'est scipy#26417). Exemple : `decimate(x, 2, ftype=dlti([0, 1], [1, 0.5]),
+  zero_phase=False)` donne `lfilter([1], [1, 0.5], x)[::2]` au lieu de
+  `lfilter([0, 1], [1, 0.5], x)[::2]` : la sortie est avancée d'un échantillon.
+- Le même retard sur un filtre à pôles complexes passe par `lfilter(b, a)` (le test
+  `np.iscomplex(system.poles)` de #26832) et est gardé. Le résultat dépend donc de la nature des
+  pôles. Le correctif de #26832 tel que proposé (tout filtre réel vers `sosfilt`) ferait perdre le
+  retard aussi aux filtres à pôles complexes.
+- Chemin FIR : `dlti(b, [1])` retire les zéros en tête de `b` (normalisation de
+  `TransferFunction`, avertissement `BadCoefficients`, voir #7345) ; `decimate(x, q,
+  ftype=dlti([0, 1], [1]))` filtre donc par `[1]`, sans le retard.
+
+```python
+import numpy as np
+import scipy.signal as ss
+
+x = np.arange(1.0, 9.0)
+print(ss.decimate(x, 2, ftype=ss.dlti([0, 1], [1, 0.5]), zero_phase=False))  # [1. 2.25 3.5625 4.890625]
+print(ss.lfilter([0, 1], [1, 0.5], x)[::2])                                    # [0. 1.5 2.875 4.21875]
+```
+
+Remarque, plus mineure, notée dans les déclarations : `decimate` convertit un signal float16 en
+float64 pour le filtrage, mais avec `zero_phase=True` (IIR), `sosfiltfilt` prolonge le signal en
+float16 avant : la sortie diffère d'environ 5e-5 (relatif) de celle des mêmes valeurs en float64.
+

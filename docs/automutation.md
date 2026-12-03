@@ -214,15 +214,112 @@ never reach, only 8 were on n-D lines. The other 105 are on options and argument
 - `resample_poly`: a custom `window`, `padtype` and `cval` (31);
 - `decimate`: a `dlti` filter, float16 inputs and the choice of `sos` (15).
 
-That is idea 1.3 (drawing the options), not idea 1.2. The "reached but not seen" mutants of
+That is idea 1.3 (drawing the options), not idea 1.2: [below](#drawn-options). The "reached but not seen" mutants of
 `resample_poly` that still survive are of the same kind (`padtype`, argument checks), and the
 release as reference does not kill them either.
+
+## Drawn options
+
+The declarations above call each function with its default options. The families of
+`dsp_tests_options/` ([catalogue](relations.md#operator-families-dpfamily)) draw the options too,
+with `dp.generators.windows` and `extension_modes`, and give each option the relation that its
+documentation implies:
+
+- `resample`, `window` and `domain`: `X = W * fft(x)`, computed by the two-sided FFT for complex
+  inputs and the one-sided one for real inputs, so a real input gives the real part of the same
+  input taken as complex, and an FFT passed with `domain='freq'` gives the output of its signal
+  (windows by name, callable and array); `t`: the samples do not change and the timestamps are the
+  documented `t[0] + T * n_x / num * np.arange(num)`; any ratio `num / n_x`, downsampling included;
+- `resample_poly`, a custom FIR filter, any window and the linear `padtype`s: a linear resampler,
+  periodically time-invariant with zero padding only (`zero_padded=False` otherwise); a centred
+  unit impulse as filter with `up = 1` keeps every `down`-th sample; `cval` adds the response to a
+  zero signal padded with `cval`; with `mean`, `median`, `minimum` and `maximum`, adding a constant
+  to the signal adds it to the output; an integer input gives the output of the same values as
+  floats;
+- `decimate`: a `dlti` filter then every q-th sample (`lfilter(b, a, x)[::q]`), `zero_phase=True`
+  as a linear resampler that keeps the output length, integer and float16 inputs as the same
+  values in float64; the default axes are declared, as in `dsp_tests_nd/`.
+
+`benchmarks/automutation/options.py` runs them on the
+<!-- r:equivalent.dsp_survivors -->303<!-- /r --> mutants that the default declarations did not
+kill, each mutant against the families that call its function (`decimate` calls `resample_poly`),
+with the same inputs (30 then 200, derandomized) and no reference. **These families were written
+after the runs above, with the list of the surviving mutants and of their lines known**: their kills
+are reported here and not in the scores at the top. The unmutated copy passes them with 200 inputs
+derandomized and with 2000 random inputs, three times.
+
+| Mutants that the default declarations let through | Count | killed by the drawn options | with `channels` and `axis` | and the release as reference |
+| --- | --- | --- | --- | --- |
+| killed by SciPy's tests, on lines the declarations reach | <!-- r:equivalent.reached_not_seen -->64<!-- /r --> | <!-- r:options.reached_not_seen -->45<!-- /r --> | <!-- r:options.reached_not_seen.with_nd -->55<!-- /r --> | <!-- r:options.reached_not_seen.with_nd_released -->59<!-- /r --> |
+| killed by SciPy's tests, on lines they never reach | <!-- r:equivalent.upstream_only_not_reached -->113<!-- /r --> | <!-- r:options.upstream_only_not_reached -->100<!-- /r --> | <!-- r:options.upstream_only_not_reached.with_nd -->100<!-- /r --> | <!-- r:options.upstream_only_not_reached.with_nd_released -->100<!-- /r --> |
+| killed by neither | <!-- r:equivalent.neither -->126<!-- /r --> | <!-- r:options.neither -->32<!-- /r --> | <!-- r:options.neither.with_nd -->33<!-- /r --> | <!-- r:options.neither.with_nd_released -->50<!-- /r --> |
+| all | <!-- r:equivalent.dsp_survivors -->303<!-- /r --> | <!-- r:options.dsp_survivors -->177<!-- /r --> | <!-- r:options.dsp_survivors.with_nd -->188<!-- /r --> | <!-- r:options.dsp_survivors.with_nd_released -->209<!-- /r --> |
+
+dsp-props then kills <!-- r:options.dsp -->575<!-- /r --> mutants
+(<!-- r:options.dsp_rate -->82 %<!-- /r -->, against
+<!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> with the default options only),
+<!-- r:options.dsp_nd_rate -->84 %<!-- /r --> with the n-D declarations and
+<!-- r:options.dsp_nd_released_rate -->87 %<!-- /r --> with the release as reference too. With
+SciPy's tests: <!-- r:options.union_rate -->87 %<!-- /r -->, and
+<!-- r:options.union_nd_released_rate -->89 %<!-- /r --> with everything. The families and the
+default declarations together execute <!-- r:options.lines -->177<!-- /r --> lines of the copy,
+against <!-- r:automutation.lines_dsp -->132<!-- /r --> for the default ones.
+
+**What falls.** On the lines the default declarations never reach,
+<!-- r:options.upstream_only_not_reached.resample -->61<!-- /r --> of the
+<!-- r:options.upstream_only_not_reached.resample.mutants -->67<!-- /r --> mutants of `resample`
+(the window, its folding for the one-sided FFT, `t`), all
+<!-- r:options.upstream_only_not_reached.decimate -->15<!-- /r --> of `decimate` (`dlti` filters, FIR
+or IIR, real or complex poles, float16 and integer inputs) and
+<!-- r:options.upstream_only_not_reached.resample_poly -->24<!-- /r --> of the
+<!-- r:options.upstream_only_not_reached.resample_poly.mutants -->31<!-- /r --> of `resample_poly`
+(custom filters, the background of `mean` and the others, integer inputs). On reached lines, the
+mutants that only the drawn options execute: the Nyquist bin of `resample` when it downsamples, the
+`cval` default used by the statistics, `zero_phase=True`. And
+<!-- r:options.neither -->32<!-- /r --> mutants that SciPy's tests miss too, mostly in the window
+code of `resample` and in `resample_poly`'s padding.
+
+**What still survives.** On the unreached lines,
+<!-- r:options.upstream_only_not_reached.survivors -->13<!-- /r -->: 8 change the message of an
+error that a correct call never raises (`"..." / ...` makes a `TypeError` of the `ValueError`), 3
+give the same `half_len` for a custom filter of odd length (`(size - 0) // 2` for
+`(size - 1) // 2`; the documentation centres the output on the filter without saying where the
+centre of an even one is), and 2 compare the shape of a window in a way that a window of the
+right shape passes (`is`, `<`). One mutant of `resample_poly` (`n_post_pad += 0`) loops forever
+and counts as killed (timeout). On reached lines, <!-- r:options.reached_not_seen.survivors -->19<!-- /r -->,
+argument checks (`up < int(up)`, `up < 1 and down < 1`), the length of the default filters
+(`10 + max_rate`, `firwin(n + 2, ...)`, which only a reference sees), the batch shape of
+`resample`'s two-sided path (`X.shape[:-2]`, which only n-D complex inputs see) and the 6 of
+`hilbert`, whose only options are `N` and `axis`. A mutant of
+the default axis of `resample_poly` crashes the interpreter (SIGFPE, below) and is counted as an
+error, not a kill, as in `run.py`.
+
+**Two faults of the released SciPy, found on the way.** The unmutated copy did not pass the first
+version of the families:
+
+- `upfirdn`, and so `resample_poly`, kills the interpreter with a floating-point exception on a
+  one-sample signal with `mode="reflect"` or `"antireflect"` and a filter of two taps or more
+  (`scipy.signal.upfirdn([1., 1.], [1.], mode="reflect")`): a modulo by `2 * (len_x - 1)` in
+  `_upfirdn_apply.pyx`, still on `main`. `"line"` gives NaN there. The families draw at least two
+  samples for these modes (`tests/test_options.py` checks that the crash is still there).
+- `decimate` with a `dlti` filter loses a pure delay when the poles are real:
+  `decimate(x, 2, ftype=dlti([0, 1], [1, 0.5]), zero_phase=False)` gives
+  `lfilter([1], [1, 0.5], x)[::2]`, because `zpk2sos` drops the delay (scipy/scipy#26417), while a
+  filter with complex poles goes through `lfilter(b, a)` and keeps it. `dlti(b, [1])` also strips
+  the leading zeros of an FIR numerator. The families draw no pure delay.
+
+Smaller, and left as is: a named window of `resample` is `fftshift(get_window(window, n_x))`, which
+for an odd `n_x` peaks half a bin off zero, so a real signal taken as complex gives a complex
+output (the one-sided path returns its real part); and `decimate` filters float16 inputs in float64
+except for `sosfiltfilt`'s extension of the signal, computed in float16 (about 5e-5 relative with
+`zero_phase=True`).
 
 ## What this changes
 
 - A declaration is only as strong as the paths it draws. Options, `axis` and argument checks are
-  where SciPy's example-based tests are better. A declaration per option would close part of the
-  gap, and it would cost one decorator each.
+  where SciPy's example-based tests are better. A family per option closes most of the gap (the
+  [drawn options](#drawn-options), written after the fact): what remains is argument checks and
+  values that only a reference fixes.
 - Where both reach the code, the two kinds of tests find different faults. SciPy's tests check
   values; the relations check structure across lengths that example tests rarely pick. Running both
   kills <!-- r:automutation.union_rate -->82 %<!-- /r --> of the mutants, against

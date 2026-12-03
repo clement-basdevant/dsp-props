@@ -1,11 +1,12 @@
-"""Hypothesis strategies for operator parameters: filter coefficients and rate pairs.
+"""Hypothesis strategies for operator parameters: filter coefficients, rate pairs and options.
 
 A declaration fixes its parameters, so a fault that shows only for other
 parameter values (an order-0 filter, a numerator shorter than the
-denominator, a rate of 1) is invisible to the relations. These strategies,
-used with ``dp.family``, draw the parameters too. They shrink towards the
-degenerate cases that break DSP code most often: order 0, a single
-coefficient, ``a[0] = 1``, ``L = M = 1``.
+denominator, a rate of 1, a window or a padding mode other than the default)
+is invisible to the relations. These strategies, used with ``dp.family``,
+draw the parameters too. They shrink towards the degenerate cases that break
+DSP code most often: order 0, a single coefficient, ``a[0] = 1``,
+``L = M = 1``, the rectangular window, zero padding.
 """
 
 from __future__ import annotations
@@ -72,3 +73,49 @@ def rate_pairs(max_rate: int = 8) -> st.SearchStrategy[tuple[int, int]]:
         return pair[0] // g, pair[1] // g
 
     return st.tuples(st.integers(1, max_rate), st.integers(1, max_rate)).map(reduce)
+
+
+# Windows that ``scipy.signal.get_window`` builds for any length, rectangular first (it shrinks
+# there: the window that changes nothing is the degenerate case).
+WINDOW_NAMES = ["boxcar", "hann", "hamming", "blackman", "bartlett", "triang", "flattop", "nuttall",
+                "blackmanharris", "bohman", "barthann", "cosine", "parzen", "lanczos"]
+
+
+def windows(parametric: bool = True) -> st.SearchStrategy:
+    """Window specifications as ``scipy.signal.get_window`` takes them: a name or a ``(name, parameter)`` tuple.
+
+    Names first (``"boxcar"`` first), then, with ``parametric=True``,
+    ``("kaiser", beta)``, ``("tukey", alpha)`` and ``("gaussian", std)``.
+    For an option such as the ``window`` of ``resample``, ``resample_poly``,
+    ``firwin`` or ``stft``.
+    """
+    names = st.sampled_from(WINDOW_NAMES)
+    if not parametric:
+        return names
+    return st.one_of(
+        names,
+        st.tuples(st.just("kaiser"), st.sampled_from([5.0, 0.0, 8.6, 14.0, 1.5])),
+        st.tuples(st.just("tukey"), st.sampled_from([0.5, 0.0, 1.0, 0.25])),
+        st.tuples(st.just("gaussian"), st.sampled_from([2.0, 0.5, 7.0])),
+    )
+
+
+# Signal extension modes, zero padding first: ``numpy.pad`` and ``scipy.signal.upfirdn`` names.
+# The first nine are linear in the signal (``upfirdn``'s modes); the statistics are not, except
+# ``mean``.
+LINEAR_EXTENSION_MODES = ["constant", "edge", "reflect", "symmetric", "wrap", "line", "smooth",
+                          "antireflect", "antisymmetric"]
+STATISTIC_EXTENSION_MODES = ["mean", "median", "minimum", "maximum"]
+
+
+def extension_modes(linear_only: bool = False) -> st.SearchStrategy[str]:
+    """How a signal is extended beyond its ends (``padtype``, ``mode``): ``"constant"`` (zeros) first.
+
+    The linear modes of ``upfirdn`` (``constant``, ``edge``, ``reflect``,
+    ``symmetric``, ``wrap``, ``line``, ``smooth``, ``antireflect``,
+    ``antisymmetric``), then, unless ``linear_only``, the statistics of
+    ``numpy.pad`` (``mean``, ``median``, ``minimum``, ``maximum``): of these
+    only ``mean`` keeps the operator linear.
+    """
+    modes = LINEAR_EXTENSION_MODES if linear_only else LINEAR_EXTENSION_MODES + STATISTIC_EXTENSION_MODES
+    return st.sampled_from(modes)

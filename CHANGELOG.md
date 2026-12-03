@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Drawn options (idea 1.3): new parameter strategies `dp.generators.windows()` (specifications for
+  `get_window`, `"boxcar"` first) and `extension_modes()` (`padtype`/`mode`, zero padding first);
+  `dp.resampler(zero_padded=False)` for a resampler that extends the signal with something other
+  than zeros (the periodic time invariance is then not checked); `dp.equivalent(...,
+  relative_to_input=True)` for an operator that may attenuate its input (errors relative to ‖x‖, as
+  for filters). Families that draw the options of `resample` (`window`, `domain`, `t`),
+  `resample_poly` (`window`, `padtype`, `cval`, integer inputs) and `decimate` (`dlti`,
+  `zero_phase`, integer and float16 inputs), each with the relation its documentation gives
+  (`benchmarks/automutation/options.py`), kill 177 of the 303 SciPy mutants that the default
+  declarations let through, 100 of the 113 on lines those never reach: dsp-props goes from 57 % to
+  82 % (87 % with the n-D declarations and the release as reference). Written after the campaign,
+  with its survivors known, and reported apart. On the way, two faults of SciPy 1.18.1: `upfirdn`
+  (and `resample_poly`) kills the interpreter on a one-sample signal with `mode="reflect"`, and
+  `decimate` with a `dlti` of real poles loses a pure delay (drafts in `papers/tickets-a-poster.md`).
+
 - Multichannel inputs and `axis` (idea 1.2): every declaration takes `axis=` (the axis the operator
   works along when called without one) and `axis_arg=` (the name of its axis keyword). The
   `channels` relation checks, on 2-D and 3-D inputs (1 to 3 channels per dimension, an independent

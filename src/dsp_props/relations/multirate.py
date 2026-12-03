@@ -59,6 +59,9 @@ class PeriodicShift(Relation):
 
     name = "periodic time invariance"
 
+    def applies(self, spec):
+        return spec.zero_padded  # an input delayed by zeros changes the extension of another padding
+
     def inputs(self, spec):
         return st.tuples(_signal(spec.max_n, spec.precision, min_n=spec.min_n), st.integers(1, 8))
 
