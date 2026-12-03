@@ -73,10 +73,13 @@ def _output(spec, x):
 
 
 def _relative_to_input(spec) -> bool:
-    """Filters and resamplers bound their error relative to the input (``IIRTolerance`` does)."""
+    """Filters and resamplers bound their error relative to the input (``IIRTolerance`` does).
+
+    So does ``dp.equivalent(..., relative_to_input=True)``.
+    """
     from ..api import LTISpec, MultirateSpec
 
-    return isinstance(spec, (LTISpec, MultirateSpec))
+    return isinstance(spec, (LTISpec, MultirateSpec)) or getattr(spec, "relative_to_input", False)
 
 
 class Equivalence(Relation):

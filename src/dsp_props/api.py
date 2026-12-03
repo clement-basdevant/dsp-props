@@ -282,6 +282,7 @@ class MultirateSpec:
     reference: Reference | None = None  # compared with it by the equivalence relation
     axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
     axis_arg: str | None = None  # name of the axis keyword (axis relation)
+    zero_padded: bool = True  # zeros beyond the ends of the signal (periodic time invariance)
 
     @property
     def relations(self):
@@ -294,7 +295,7 @@ class MultirateSpec:
 
 def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=1e-2,
               stopband=0.1, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1,
-              reference=None, axis=None, axis_arg=None):
+              reference=None, axis=None, axis_arg=None, zero_padded=True):
     """Declare a rational resampler (up by ``up``, down by ``down``), like ``resample_poly``.
 
     Checks linearity and periodic time invariance (an input delay of
@@ -304,6 +305,13 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     edges, and, when decimating, that a tone above the output Nyquist
     frequency comes out below ``stopband`` (relative amplitude). ``precision``,
     ``float32``, ``reference``, ``axis`` and ``axis_arg`` as for ``lti_filter``.
+
+    ``zero_padded=False`` declares a resampler that extends the signal beyond
+    its ends with something other than zeros (``padtype="edge"``,
+    ``"reflect"``, ``"mean"``... of ``resample_poly``, ``zero_phase=True`` of
+    ``decimate``): delaying the input by zeros then changes the output near
+    the start, so the periodic time invariance is not checked. The other
+    relations are.
     """
     precision = _precision(precision)
     min_n = _min_n(min_n, max_n)
@@ -323,7 +331,7 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
                                             tolerance=tolerance or FFTTolerance(c=1000.0), max_n=max_n,
                                             precision=precision, tolerance_declared=tolerance is not None,
                                             float32=float32, min_n=min_n, reference=_reference(reference),
-                                            axis=axis, axis_arg=axis_arg))
+                                            axis=axis, axis_arg=axis_arg, zero_padded=zero_padded))
 
     return decorate
 
@@ -481,6 +489,7 @@ class ReferenceSpec:
     float32: bool = False
     axis: int | None = None
     axis_arg: str | None = None
+    relative_to_input: bool = False  # errors relative to ||x||, as for filters (an operator that attenuates)
 
     @property
     def relations(self):
@@ -491,7 +500,7 @@ _UNSET: Any = object()
 
 
 def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_UNSET, precision=_UNSET,
-               complex_input=_UNSET, float32=_UNSET, axis=_UNSET, axis_arg=_UNSET):
+               complex_input=_UNSET, float32=_UNSET, axis=_UNSET, axis_arg=_UNSET, relative_to_input=_UNSET):
     """Declare that an operator computes the same values as ``reference``.
 
     ``reference(x)`` returns the expected output for the input ``x``: an
@@ -522,11 +531,15 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
     reference only (and in single precision with ``float32=True``), on real
     inputs, or complex ones with ``complex_input=True``. Its tolerance is
     ``tolerance``, by default ``FFTTolerance()`` (20 eps log2 N) relative to
-    the norm of the reference output. ``axis`` and ``axis_arg`` as for
-    ``lti_filter`` (the reference itself is called on 1-D signals only).
+    the norm of the reference output, or to the norm of the input with
+    ``relative_to_input=True``, as for filters and resamplers: the choice for
+    an operator that may attenuate its input (a filter in the frequency
+    domain), whose rounding errors scale with the input and not with an output
+    that can be much smaller. ``axis`` and ``axis_arg`` as for ``lti_filter``
+    (the reference itself is called on 1-D signals only).
     """
     standalone = {"max_n": max_n, "min_n": min_n, "precision": precision, "complex_input": complex_input,
-                  "float32": float32, "axis": axis, "axis_arg": axis_arg}
+                  "float32": float32, "axis": axis, "axis_arg": axis_arg, "relative_to_input": relative_to_input}
 
     def decorate(obj):
         spec = getattr(obj, "__dsp_props__", None)
@@ -549,7 +562,7 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
                 precision=_precision(opts.get("precision", np.float64)),
                 complex_input=bool(opts.get("complex_input", False)),
                 tolerance_declared=tolerance is not None, float32=bool(opts.get("float32", False)),
-                axis=ax, axis_arg=ax_arg)
+                axis=ax, axis_arg=ax_arg, relative_to_input=bool(opts.get("relative_to_input", False)))
             return obj
         given_opts = sorted(k for k, v in standalone.items() if v is not _UNSET)
         if given_opts:

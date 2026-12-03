@@ -1,4 +1,4 @@
-from .parameters import fir_taps, iir_coefficients, rate_pairs
+from .parameters import extension_modes, fir_taps, iir_coefficients, rate_pairs, windows
 from .signals import (
     amplitudes,
     block_splits,
@@ -40,6 +40,8 @@ __all__ = [
     "channel_shapes",
     "multichannel",
     "iir_coefficients",
+    "extension_modes",
     "fir_taps",
     "rate_pairs",
+    "windows",
 ]

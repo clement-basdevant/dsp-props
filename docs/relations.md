@@ -67,7 +67,7 @@ A resampler by L/M is not time-invariant but periodically time-varying.
 | --- | --- | --- |
 | `linearity` | as for filters | always |
 | `output length` | len(Rx) = ⌈N L / M⌉ (`length="ceil"`), ⌊N L / M⌋ (`"floor"`), or a callable | `length` not `None` |
-| `periodic time invariance` | R(D_{Ms} x) = D_{Ls}(Rx), s in [1, 8]; a non-causal resampler is compared after dropping the first Ls output samples | always |
+| `periodic time invariance` | R(D_{Ms} x) = D_{Ls}(Rx), s in [1, 8]; a non-causal resampler is compared after dropping the first Ls output samples | `zero_padded=True` (default) |
 | `DC gain` | a constant input gives the declared constant `dc_gain` within `ripple`, in the middle half of the output | `dc_gain` not `None` |
 | `alias rejection` | a tone between 1.25 × the output Nyquist frequency and 0.95 × the input Nyquist frequency leaves an rms below `stopband / √2` in the middle half of the output | `stopband` not `None` and decimating enough for such a tone to exist (1.25 L/M < 0.9) |
 
@@ -80,6 +80,13 @@ dp.resampler(2, 3)(lambda x: signal.resample_poly(x, 2, 3))
 The DC-gain and alias-rejection relations draw signals of at least
 64 × max(L, M) samples, so that the middle of the output is free of edge
 transients.
+
+`zero_padded=False` declares a resampler that extends the signal beyond its
+ends with something other than zeros: `resample_poly` with `padtype="edge"`,
+`"reflect"`, `"line"` or `"mean"`, `decimate` with `zero_phase=True`
+(`filtfilt` extends both ends). Delaying such an input by zeros changes its
+extension, so the periodic time invariance does not hold near the start and
+is not checked; the other relations are.
 
 ## Streaming processors: `dp.streaming`, `dp.stateful`
 
@@ -157,7 +164,11 @@ def new_version(x):
   against the reference only (on real inputs, complex ones with
   `complex_input=True`), with `FFTTolerance()` by default. It takes `max_n`,
   `min_n`, `precision` and `float32` like any declaration; above another
-  declaration, these come from that declaration.
+  declaration, these come from that declaration. Its error is relative to
+  ‖ref(x)‖, or to ‖x‖ with `relative_to_input=True`, as for filters: the
+  choice for an operator that may attenuate its input (a filter in the
+  frequency domain, `resample` with a `window`), whose rounding errors scale
+  with the input and not with an output that can be much smaller.
 - In a family, the factory gives the reference to each member
   (`dp.lti_filter(reference=...)`): the counterexample is then the
   parameters and the input, both shrunk.
@@ -265,6 +276,8 @@ The parameter strategies shrink towards the degenerate cases:
 | `iir_coefficients(max_order=6)` | stable `(b, a)`: denominators of order 0 to `max_order` (real poles and conjugate pairs of radius 0 to 0.99), numerators of 1 to `max_order + 2` coefficients (shorter than, as long as or longer than the denominator), `a[0]` not always 1 |
 | `fir_taps(max_taps=16)` | 1 to `max_taps` coefficients, not all zero |
 | `rate_pairs(max_rate=8)` | coprime `(up, down)`, `(1, 1)` included |
+| `windows(parametric=True)` | window specifications for `scipy.signal.get_window` (the `window` option of `resample`, `resample_poly`, `firwin`, `stft`...): `"boxcar"` first, 13 other names, then `("kaiser", beta)`, `("tukey", alpha)`, `("gaussian", std)` |
+| `extension_modes(linear_only=False)` | how a signal is extended beyond its ends (`padtype`, `mode`): `"constant"` (zeros) first, the linear modes of `upfirdn` (`edge`, `reflect`, `symmetric`, `wrap`, `line`, `smooth`, `antireflect`, `antisymmetric`), then the statistics of `numpy.pad` (`mean`, `median`, `minimum`, `maximum`), of which only `mean` keeps the operator linear |
 
 Any Hypothesis strategy works (`st.tuples(fir_taps(), rate_pairs(), st.booleans())`
 to draw whether default arguments are used, say); a tuple is unpacked into
@@ -275,6 +288,31 @@ skips the draws where it does not. The counterexample is
 `a[0]` when it has no poles is reported with `b = [1]`, `a = [2]`.
 Each member keeps its own tolerance (`IIRTolerance(b, a)` for a filter
 declared with `transfer=`); tolerance files do not apply to families.
+
+A declaration that calls a function with its default options checks those
+defaults only: a fault in the code of another option is never executed. A
+family can draw the options too, and give each one the relation its
+documentation implies:
+
+```python
+from hypothesis import strategies as st
+from dsp_props.generators import extension_modes, rate_pairs, windows
+
+@dp.family(st.tuples(rate_pairs(8), windows(), extension_modes(linear_only=True)))
+def resample_poly(rates, window, padtype):
+    up, down = rates
+    # zero padding only is periodically time-invariant; other paddings change the ends
+    return dp.resampler(up, down, dc_gain=None, stopband=None, zero_padded=padtype == "constant",
+                        min_n=2)(
+        lambda x: signal.resample_poly(x, up, down, window=window, padtype=padtype))
+```
+
+(`min_n=2`: SciPy 1.18.1 crashes on a one-sample signal with `padtype="reflect"`,
+and gives NaN with `"line"`; the measure below found both.)
+
+On SciPy, the families of `benchmarks/automutation/dsp_tests_options/`
+reach the code of the options that the default declarations never execute;
+the measure is in [automatic mutation](automutation.md#drawn-options).
 
 ## Generated signals
 
