@@ -64,13 +64,18 @@ def lowpass_complex(x):
 
 
 def test_attenuating_operator_needs_errors_relative_to_the_input():
-    # an output much smaller than the input (a tone removed by the window): relative to the
-    # output, rounding errors of the order of eps ||x|| look like a fault
+    # a Nyquist tone, removed by the window: the output is rounding noise of the order of
+    # eps ||x||, a fault relative to the output, nothing relative to the input
+    from dsp_props.core.tolerance import ToleranceError
+    from dsp_props.relations.equivalence import EQUIVALENCE
+
+    x = np.array([1.0, -1.0, 1.0, -1.0, 1.0, -1.0])
     relative = dp.equivalent(lowpass_complex, relative_to_input=True)(lowpass)
+    EQUIVALENCE.check(relative.__dsp_props__, x)
     dp.verify(relative, max_examples=200, seed=0)
     to_output = dp.equivalent(lowpass_complex)(lowpass)
-    report = dp.verify(to_output, max_examples=200, seed=0, raise_on_failure=False)
-    assert [f.relation for f in report.failures] == ["equivalence"]
+    with pytest.raises(ToleranceError):
+        EQUIVALENCE.check(to_output.__dsp_props__, x)
 
 
 def test_relative_to_input_still_sees_a_wrong_window():

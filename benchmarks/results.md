@@ -206,6 +206,45 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `multichannel.union_released_rate` | 87 % | `automutation/multichannel.json` |
 | `multichannel.v1.dsp_survivors` | 32 | `automutation/multichannel_v1.json` |
 | `multichannel.default_axis` | 7 | `automutation/multichannel_v1.json` |
+| `options.lines` | 177 | `automutation/options.json` |
+| `options.dsp_survivors` | 177 | `automutation/options.json` |
+| `options.dsp_survivors.reached` | 283 | `automutation/options.json` |
+| `options.dsp_survivors.with_nd` | 188 | `automutation/options.json` |
+| `options.dsp_survivors.with_nd_released` | 209 | `automutation/options.json` |
+| `options.dsp_survivors.survivors` | 126 | `automutation/options.json` |
+| `options.reached_not_seen` | 45 | `automutation/options.json` |
+| `options.reached_not_seen.reached` | 64 | `automutation/options.json` |
+| `options.reached_not_seen.with_nd` | 55 | `automutation/options.json` |
+| `options.reached_not_seen.with_nd_released` | 59 | `automutation/options.json` |
+| `options.reached_not_seen.survivors` | 19 | `automutation/options.json` |
+| `options.upstream_only_not_reached` | 100 | `automutation/options.json` |
+| `options.upstream_only_not_reached.reached` | 102 | `automutation/options.json` |
+| `options.upstream_only_not_reached.with_nd` | 100 | `automutation/options.json` |
+| `options.upstream_only_not_reached.with_nd_released` | 100 | `automutation/options.json` |
+| `options.upstream_only_not_reached.survivors` | 13 | `automutation/options.json` |
+| `options.neither` | 32 | `automutation/options.json` |
+| `options.neither.reached` | 117 | `automutation/options.json` |
+| `options.neither.with_nd` | 33 | `automutation/options.json` |
+| `options.neither.with_nd_released` | 50 | `automutation/options.json` |
+| `options.neither.survivors` | 94 | `automutation/options.json` |
+| `options.upstream_only_not_reached.decimate` | 15 | `automutation/options.json` |
+| `options.upstream_only_not_reached.decimate.mutants` | 15 | `automutation/options.json` |
+| `options.upstream_only_not_reached.resample` | 61 | `automutation/options.json` |
+| `options.upstream_only_not_reached.resample.mutants` | 67 | `automutation/options.json` |
+| `options.upstream_only_not_reached.resample_poly` | 24 | `automutation/options.json` |
+| `options.upstream_only_not_reached.resample_poly.mutants` | 31 | `automutation/options.json` |
+| `options.dsp` | 575 | `automutation/options.json` |
+| `options.dsp_rate` | 82 % | `automutation/options.json` |
+| `options.union` | 607 | `automutation/options.json` |
+| `options.union_rate` | 87 % | `automutation/options.json` |
+| `options.dsp_nd` | 586 | `automutation/options.json` |
+| `options.dsp_nd_rate` | 84 % | `automutation/options.json` |
+| `options.union_nd` | 608 | `automutation/options.json` |
+| `options.union_nd_rate` | 87 % | `automutation/options.json` |
+| `options.dsp_nd_released` | 607 | `automutation/options.json` |
+| `options.dsp_nd_released_rate` | 87 % | `automutation/options.json` |
+| `options.union_nd_released` | 625 | `automutation/options.json` |
+| `options.union_nd_released_rate` | 89 % | `automutation/options.json` |
 | `gpu_fft.numpy_cpu.c128.worst` | 3.6 ε | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.worst_n` | 1094 | `gpu_fft_profile.json` |
 | `gpu_fft.numpy_cpu.c128.median` | 1.2 ε | `gpu_fft_profile.json` |

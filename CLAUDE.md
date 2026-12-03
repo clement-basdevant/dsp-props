@@ -106,6 +106,7 @@ python benchmarks/error_profile.py     # profil d'erreur FFT, N = 2..1200
 dsp-props calibrate mod.py --tolerances tolerances.json [--compare]  # calibration versionnée
 env/lock.sh                            # recompile le verrou env/requirements-py312-linux.txt (uv, hachages) ; Dockerfile à la racine
 python benchmarks/automutation/equivalent.py # relation d'équivalence sur les 303 mutants SciPy survivants (~40 min)
+python benchmarks/automutation/options.py   # familles qui tirent les options, mêmes 303 mutants (~3 h, 4 workers)
 python benchmarks/rediscovery_equivalent.py  # fht n impair avec la forme close de la doc comme référence
 python benchmarks/make_results.py      # chiffres cités (results.md/.tex, marqueurs <!-- r:clé -->) ; --check en CI
 ```
@@ -167,6 +168,14 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   les <!-- r:multichannel.default_axis -->7<!-- /r --> axes par défaut faux). dsp-props <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> → <!-- r:multichannel.dsp_rate -->62 %<!-- /r -->, <!-- r:multichannel.dsp_released_rate -->67 %<!-- /r --> avec la référence publiée ;
   union <!-- r:multichannel.union_released_rate -->87 %<!-- /r -->. Déclarations n-D écrites après la campagne, rapportées à part ; première
   version (enveloppe avec son propre axe par défaut, qui masque celui de SciPy) : <!-- r:multichannel.v1.dsp_survivors -->32<!-- /r -->.
+- Options tirées (idée 1.3, `benchmarks/automutation/options.py`) : familles qui tirent `window`,
+  `domain`, `t`, `padtype`, `cval`, `dlti`, `zero_phase` et les dtypes, chacune avec la relation de
+  sa doc ; stratégies `windows()` et `extension_modes()`, `dp.resampler(zero_padded=)`,
+  `dp.equivalent(relative_to_input=)`. Sur les <!-- r:equivalent.dsp_survivors -->303<!-- /r --> survivants : <!-- r:options.dsp_survivors -->177<!-- /r --> tués, dont <!-- r:options.upstream_only_not_reached -->100<!-- /r -->
+  des 113 non atteints ; dsp-props <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> → <!-- r:options.dsp_rate -->82 %<!-- /r --> (<!-- r:options.dsp_nd_released_rate -->87 %<!-- /r --> avec n-D et référence publiée). Écrites après
+  la campagne, rapportées à part. Deux défauts de SciPy 1.18.1 trouvés en route (SIGFPE de
+  `upfirdn` en `reflect` sur un échantillon ; `decimate` + `dlti` à pôles réels perd un retard pur) :
+  brouillons 7 et 8 de `papers/tickets-a-poster.md`.
 - Changements récents (PR #7 à #10, fusionnées) :
   - #8 : la relation « transfer function » borne la queue tronquée de la réponse
     impulsionnelle (`tail_l1_bound`, solution de Lyapunov) au lieu de supposer 1e-17 ·
