@@ -174,7 +174,8 @@ def resample_poly_background(rates, window, padtype, c):
         s = c * (np.max(np.abs(x)) or 1.0)
         return f(x + s) - s
 
-    return dp.equivalent(shifted, tolerance=RESAMPLER, axis=0, axis_arg="axis")(f)
+    # relative to the input: x + s rounds to eps |s|, that is eps max|x|, whatever the output
+    return dp.equivalent(shifted, tolerance=RESAMPLER, relative_to_input=True, axis=0, axis_arg="axis")(f)
 
 
 @dp.family(st.tuples(rate_pairs(8), poly_windows(), st.sampled_from([1.0, -0.5, 2.0, 1e3])))

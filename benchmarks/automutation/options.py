@@ -41,10 +41,14 @@ TESTS = HERE / "dsp_tests_options"
 PYTEST = [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "-p", "scipy_patch",
           "-W", "ignore", "--dsp-props-derandomize", "--dsp-props-database", "none"]
 PROFILES = (("fast", 120), ("default", 400))
+# The families that call each function: a mutant runs these only (decimate calls resample_poly for
+# an FIR filter with zero_phase=True). No family draws an option of hilbert (it has only N and axis).
+CALLERS = {"resample": "resample_window or resample_freq or resample_t",
+           "resample_poly": "resample_poly or decimate", "decimate": "decimate", "hilbert": None}
 
 
-def run_suite(profile, timeout, workdir):
-    cmd = PYTEST + [str(TESTS), "--dsp-props-profile", profile]
+def run_suite(profile, timeout, workdir, select=None):
+    cmd = PYTEST + [str(TESTS), "--dsp-props-profile", profile] + (["-k", select] if select else [])
     env = {**os.environ, "PYTHONPATH": str(workdir / "target")}
     t0 = time.perf_counter()
     try:
@@ -56,11 +60,17 @@ def run_suite(profile, timeout, workdir):
     return outcome, round(time.perf_counter() - t0, 1)
 
 
-def check(workdir):
-    """The options suite on the target in ``workdir``: fast, then default if the mutant survived."""
+def check(workdir, function=None):
+    """The options suite on the target in ``workdir``: fast, then default if the mutant survived.
+
+    With ``function``, only the families that call it (``CALLERS``); none for ``hilbert``.
+    """
+    select = CALLERS[function] if function else None
+    if function and select is None:
+        return "no family", None
     outcome = "survived"
     for profile, timeout in PROFILES:
-        outcome, _ = run_suite(profile, timeout, workdir)
+        outcome, _ = run_suite(profile, timeout, workdir, select)
         if outcome != "survived":
             return outcome, profile
     return outcome, None
@@ -167,7 +177,7 @@ def main():
         def work(mutant, workdir):
             apply(mutant, workdir)
             row = dict(mutant)
-            row["options"], row["options_profile"] = check(workdir)
+            row["options"], row["options_profile"] = check(workdir, mutant["function"])
             return row
 
         rows = []
