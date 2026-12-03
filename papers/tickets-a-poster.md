@@ -12,7 +12,7 @@ Brouillons prêts, à poster depuis le compte GitHub du projet. Une fois posté,
 | 5 | scipy/scipy : filtfilt(method="gust") imprécis avec des pôles proches de zéro | posté le 18/11/2026 : [scipy#26755](https://github.com/scipy/scipy/issues/26755) |
 | 6 | scipy/scipy : decimate avec un filtre `dlti` IIR réel passe par `lfilter(b, a)` | posté le 25/11/2026 : [scipy#26832](https://github.com/scipy/scipy/issues/26832) |
 | 7 | scipy/scipy : `upfirdn` (et `resample_poly`) tue l'interpréteur sur un signal d'un échantillon en mode `reflect` | à poster |
-| 8 | commentaire sur scipy#26832 : `decimate` avec `dlti` perd les retards purs sur le chemin `sosfilt` | à poster |
+| 8 | scipy/scipy : `decimate` avec un `dlti` strictement propre perd son retard (`zero_phase=False`) | à poster |
 
 ---
 
@@ -250,36 +250,56 @@ ss.upfirdn([1.0, 1.0], [1.0], mode="reflect")              # Floating point exce
 Correctif possible : traiter `len_x == 1` à part (l'échantillon répété, comme `numpy.pad`), ou
 refuser l'entrée par une `ValueError` avant d'entrer dans le code Cython.
 
-## 8. Commentaire sur scipy#26832 : `decimate` avec `dlti` perd les retards purs sur le chemin `sosfilt`
+## 8. scipy/scipy : `decimate` avec un `dlti` strictement propre perd son retard (`zero_phase=False`)
 
-**Pas posté.** Texte à écrire par toi. Utile pour la PR de correction annoncée par yash-8923 :
-router plus de filtres vers `sosfilt` (ce que propose #26832) étendrait le problème ci-dessous à
-tous les filtres réels.
+**Pas posté.** Texte à écrire par toi. Nouveau ticket plutôt qu'un commentaire sur #26832 : le
+défaut ne dépend pas du chemin (`lfilter` ou `sosfilt`) que #26832 discute. Recherche faite le
+03/12/2026 (« decimate dlti », « decimate dlti delay ») : rien d'autre que #26832, #7345 et
+#17845 (fermé, FIR en 1.10), qui ne couvrent pas ce cas. Au plus, une ligne sur #26832 pour que la
+PR de yash-8923 garde le degré relatif.
 
-Trouvé par les mêmes déclarations (famille `decimate_dlti`, référence documentée
-`lfilter(b, a, x)[::q]`), sur la version publiée.
+**Diagnostic corrigé le 03/12/2026** (la première version de ce brouillon disait que seul le chemin
+`zpk2sos` des pôles réels perdait le retard : c'était faux, les pôles complexes le perdent aussi).
 
-Faits vérifiés le 03/12/2026 sur SciPy 1.18.1 (code identique sur `main`) :
-- Un `dlti` à pôles réels passe par `zpk2sos`, qui supprime un retard pur (plus de pôles que de
-  zéros : c'est scipy#26417). Exemple : `decimate(x, 2, ftype=dlti([0, 1], [1, 0.5]),
-  zero_phase=False)` donne `lfilter([1], [1, 0.5], x)[::2]` au lieu de
-  `lfilter([0, 1], [1, 0.5], x)[::2]` : la sortie est avancée d'un échantillon.
-- Le même retard sur un filtre à pôles complexes passe par `lfilter(b, a)` (le test
-  `np.iscomplex(system.poles)` de #26832) et est gardé. Le résultat dépend donc de la nature des
-  pôles. Le correctif de #26832 tel que proposé (tout filtre réel vers `sosfilt`) ferait perdre le
-  retard aussi aux filtres à pôles complexes.
-- Chemin FIR : `dlti(b, [1])` retire les zéros en tête de `b` (normalisation de
-  `TransferFunction`, avertissement `BadCoefficients`, voir #7345) ; `decimate(x, q,
-  ftype=dlti([0, 1], [1]))` filtre donc par `[1]`, sans le retard.
+Trouvé par la famille `decimate_dlti` (idée 1.3), sur la version publiée.
+
+Faits vérifiés sur SciPy 1.18.1 (code identique sur `main`) :
+- Un `dlti` donne `num` et `den` en puissances décroissantes de z. `dlti([0, 1], [1, 0.5])` est
+  H(z) = 1/(z + 0.5) = z⁻¹/(1 + 0.5 z⁻¹) : un échantillon de retard. `dlti` lui-même le sait :
+  `dimpulse` donne `[0, 1, -0.5, ...]` et `dlsim` sort la réponse retardée. Retirer les zéros de tête
+  du numérateur (normalisation, avertissement `BadCoefficients`) ne change pas H(z) ; ce n'est pas
+  la cause.
+- `decimate` passe ensuite ces coefficients, de longueurs différentes, à des fonctions qui les lisent
+  en puissances de z⁻¹ : `lfilter(system.num, system.den)` (pôles complexes) ou
+  `zpk2sos(zeros, poles, gain)` puis `sosfilt` (pôles réels, voir #26417 : `zpk2sos` complète par des
+  zéros à l'origine). Dans les deux cas, le retard de deg(den) − deg(num) échantillons disparaît.
+- Donc tout `dlti` strictement propre (plus de pôles que de zéros) sort avancé de ce nombre
+  d'échantillons, pôles réels ou complexes, zéros de tête écrits ou non : `dlti([1], [1, -0.9, 0.5])`
+  perd 2 échantillons.
+- Avec `zero_phase=True` (défaut), le retard s'annule dans l'aller-retour de `filtfilt` : pas
+  d'effet visible. Seul `zero_phase=False` est touché.
+- Un `dlti` propre (deg num = deg den) passe bien. Le chemin FIR (`dlti(b, [1])`, sans pôle) n'est
+  pas concerné de la même façon : en puissances de z, `b` y est un filtre non causal que `decimate`
+  applique comme un FIR causal ; c'est un choix d'interprétation, à mentionner au plus.
+
+Référence naturelle pour le ticket : `dlsim`, la simulation du même objet par SciPy.
 
 ```python
 import numpy as np
 import scipy.signal as ss
 
 x = np.arange(1.0, 9.0)
-print(ss.decimate(x, 2, ftype=ss.dlti([0, 1], [1, 0.5]), zero_phase=False))  # [1. 2.25 3.5625 4.890625]
-print(ss.lfilter([0, 1], [1, 0.5], x)[::2])                                    # [0. 1.5 2.875 4.21875]
+for b, a in [([0, 1], [1, 0.5]),          # pôle réel
+             ([0, 0, 1], [1, 0, 0.5]),    # pôles complexes
+             ([1], [1, -0.9, 0.5])]:      # aucun zéro écrit, pôles complexes
+    sys = ss.dlti(b, a)
+    print(ss.decimate(x, 2, ftype=sys, zero_phase=False),   # [1. 2.25 ...], [1. 2.5 ...], [1. 5.11 ...]
+          ss.dlsim(sys, x)[1].ravel()[::2])                 # [0. 1.5 ...],  [0. 1. ...],  [0. 1. ...]
 ```
+
+Correctif possible : avant `lfilter` ou `zpk2sos`, compléter `num` par des zéros de tête jusqu'à la
+longueur de `den` (ou, en zpk, ajouter deg(den) − deg(num) zéros à l'infini, c'est-à-dire un retard),
+pour lire le même H(z) en puissances de z⁻¹.
 
 Remarque, plus mineure, notée dans les déclarations : `decimate` convertit un signal float16 en
 float64 pour le filtrage, mais avec `zero_phase=True` (IIR), `sosfiltfilt` prolonge le signal en

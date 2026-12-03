@@ -302,11 +302,13 @@ version of the families:
   (`scipy.signal.upfirdn([1., 1.], [1.], mode="reflect")`): a modulo by `2 * (len_x - 1)` in
   `_upfirdn_apply.pyx`, still on `main`. `"line"` gives NaN there. The families draw at least two
   samples for these modes (`tests/test_options.py` checks that the crash is still there).
-- `decimate` with a `dlti` filter loses a pure delay when the poles are real:
-  `decimate(x, 2, ftype=dlti([0, 1], [1, 0.5]), zero_phase=False)` gives
-  `lfilter([1], [1, 0.5], x)[::2]`, because `zpk2sos` drops the delay (scipy/scipy#26417), while a
-  filter with complex poles goes through `lfilter(b, a)` and keeps it. `dlti(b, [1])` also strips
-  the leading zeros of an FIR numerator. The families draw no pure delay.
+- `decimate` with a strictly proper `dlti` filter (more poles than zeros) loses its delay with
+  `zero_phase=False`: `decimate(x, 2, ftype=dlti([0, 1], [1, 0.5]), zero_phase=False)` gives
+  `lfilter([1], [1, 0.5], x)[::2]`, while `dlsim` of the same object gives the delayed output. A
+  `dlti` holds its coefficients in powers of z, and `decimate` hands them, of different lengths, to
+  `lfilter` (complex poles) or `zpk2sos` (real poles, scipy/scipy#26417), which read powers of 1/z:
+  both drop deg(den) − deg(num) samples of delay. `filtfilt` cancels it when `zero_phase=True`.
+  The families draw numerators as long as the denominators, so no delay.
 
 Smaller, and left as is: a named window of `resample` is `fftshift(get_window(window, n_x))`, which
 for an odd `n_x` peaks half a bin off zero, so a real signal taken as complex gives a complex
