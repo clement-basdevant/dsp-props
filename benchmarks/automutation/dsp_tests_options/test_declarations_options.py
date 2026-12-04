@@ -217,12 +217,12 @@ def dlti_coefficients(b, a):
     return np.pad(b, (0, n - len(b))), np.pad(a, (0, n - len(a)))
 
 
-# (**) A pure delay (leading zeros in b) is lost by decimate on two paths: dlti strips the leading
-# zeros of an FIR numerator, and zpk2sos drops the delay of a filter with more poles than zeros
-# (scipy/scipy#26417), so decimate(x, q, ftype=dlti([0, 1], [1, 0.5]), zero_phase=False) is
-# lfilter([1], [1, 0.5], x)[::q] while a filter with complex poles keeps its delay (lfilter path).
-# Found by these declarations on the unmutated copy (docs/automutation.md); the declarations draw
-# no pure delay, so that the unmutated copy passes.
+# (**) decimate loses the delay of a strictly proper dlti (more poles than zeros) with
+# zero_phase=False: it hands num and den, in powers of z and of different lengths, to lfilter
+# (complex poles) or zpk2sos (real poles), which read powers of 1/z. So
+# decimate(x, q, ftype=dlti([0, 1], [1, 0.5]), zero_phase=False) is lfilter([1], [1, 0.5], x)[::q],
+# where dlsim of the same dlti is delayed. Found by these declarations on the unmutated copy
+# (docs/automutation.md); they pad b and a to one length, so that the copy passes.
 
 
 @dp.family(st.tuples(st.integers(2, 8), iir_coefficients(max_order=4), st.booleans()))

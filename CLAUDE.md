@@ -174,7 +174,7 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   `dp.equivalent(relative_to_input=)`. Sur les <!-- r:equivalent.dsp_survivors -->303<!-- /r --> survivants : <!-- r:options.dsp_survivors -->177<!-- /r --> tués, dont <!-- r:options.upstream_only_not_reached -->100<!-- /r -->
   des 113 non atteints ; dsp-props <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> → <!-- r:options.dsp_rate -->82 %<!-- /r --> (<!-- r:options.dsp_nd_released_rate -->87 %<!-- /r --> avec n-D et référence publiée). Écrites après
   la campagne, rapportées à part. Deux défauts de SciPy 1.18.1 trouvés en route (SIGFPE de
-  `upfirdn` en `reflect` sur un échantillon ; `decimate` + `dlti` à pôles réels perd un retard pur) :
+  `upfirdn` en `reflect` sur un échantillon ; `decimate` + `dlti` strictement propre perd son retard avec `zero_phase=False`) :
   brouillons 7 et 8 de `papers/tickets-a-poster.md`.
 - Changements récents (PR #7 à #10, fusionnées) :
   - #8 : la relation « transfer function » borne la queue tronquée de la réponse

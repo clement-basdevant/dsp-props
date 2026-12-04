@@ -15,7 +15,7 @@
   82 % (87 % with the n-D declarations and the release as reference). Written after the campaign,
   with its survivors known, and reported apart. On the way, two faults of SciPy 1.18.1: `upfirdn`
   (and `resample_poly`) kills the interpreter on a one-sample signal with `mode="reflect"`, and
-  `decimate` with a `dlti` of real poles loses a pure delay (drafts in `papers/tickets-a-poster.md`).
+  `decimate` with a strictly proper `dlti` loses its delay with `zero_phase=False` (drafts in `papers/tickets-a-poster.md`).
 
 - Multichannel inputs and `axis` (idea 1.2): every declaration takes `axis=` (the axis the operator
   works along when called without one) and `axis_arg=` (the name of its axis keyword). The
