@@ -120,6 +120,22 @@ default when the implementation is unknown. `scipy.signal.lfilter` and
 `sosfilt` compute other structures, and the tests check this bound against
 them (`tests/test_iir.py`, against `longdouble_lfilter`) without a proof.
 
+### Complex coefficients
+
+For a complex `transfer=(b, a)`, both bounds keep their form, with moduli for
+absolute values and the ℓ1 norms of the complex impulse responses. What
+changes is the rounding of one operation: a complex product is within
+√2 γ_2 of the exact one (Higham 2002, lemma 3.5), under three units of
+roundoff, and a complex sum rounds its real and imaginary parts once each. A
+sum of m complex products is then within γ_{m+2} of the exact sum, where real
+arithmetic gives γ_m. So k becomes len(a) + len(b) + 1 in the direct form I
+bound, and the 2 and 3 of the df2t bound become 4 and 5; ν becomes 6 when a_0
+is not real (a complex division, √2 γ_4). This extension is on paper only,
+the Coq proof covers real coefficients. A real filter on a complex input needs
+none of it: it filters the real and imaginary parts separately.
+`tests/test_complex_filters.py` checks both bounds against
+`longdouble_lfilter` (in `clongdouble`) on random complex filters.
+
 ### The structure of `lfilter`: `structure="df2t"`
 
 `scipy.signal.lfilter` computes a transposed direct form II. Its states are

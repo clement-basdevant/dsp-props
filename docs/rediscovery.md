@@ -110,7 +110,12 @@ error is above the declared bound only for filters of some length.
   finds it (see [below](#with-a-reference)).
 - **`decimate` with complex zeros.** The fault needs a `dlti` filter with real poles and complex
   zeros. The family draws real filters only. A family over complex filters would find it, but such
-  a family would be written after reading the bug.
+  a family would be written after reading the bug. Since idea 1.4, the parameter strategies draw
+  complex filters in general (`iir_coefficients(complex_coefficients=True)`, with `output="zpk"`
+  for `dlti`): any mix of real and complex poles and zeros, not this case alone. The declaration of
+  `corpus.py` is unchanged (it uses two fixed filters, `firwin` and `cheby1`), so this score stands;
+  a `decimate` declaration that draws its `dlti` from these strategies in the next run (idea 1.6)
+  will still be one written after reading the bug, and reported apart.
 - **`ShortTimeFFT` padding.** The fault shows only with `p0`/`p1` slices whose padded part is longer
   than the signal part. SciPy's own regression test checks a consistency between slices, a
   metamorphic relation that dsp-props does not have yet ("slicing a transform commutes with slicing

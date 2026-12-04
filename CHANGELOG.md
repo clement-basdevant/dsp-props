@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Complex filters (idea 1.4): `iir_coefficients(complex_coefficients=True)` and
+  `fir_taps(complex_coefficients=True)` draw filters with complex coefficients (each pole real,
+  complex alone or in a conjugate pair, complex taps, `a[0]` possibly imaginary; real members too,
+  towards which failures shrink), and `iir_coefficients(output="zpk")` returns `(z, p, k)` with the
+  zeros drawn as roots (inside, on and outside the unit circle), so that real poles come with complex
+  zeros and complex poles with real zeros, in either form. The draws of the existing calls are
+  unchanged. `dp.lti_filter` accepts a complex `transfer`: `IIRTolerance` (both structures) accounts
+  for complex arithmetic (γ_{m+2} for a sum of m products, on paper, checked against
+  `longdouble_lfilter` in `clongdouble`), `tail_l1_bound` solves the complex Lyapunov equation, and
+  `bounded gain` uses conj(h)/|h|. New `complex_input=` (default: `True` for a complex `transfer`):
+  the relations draw complex signals and linearity complex scalars. Written to be general, not for
+  the `decimate` miss of the rediscovery campaign, whose declaration is unchanged.
+
 - Drawn options (idea 1.3): new parameter strategies `dp.generators.windows()` (specifications for
   `get_window`, `"boxcar"` first) and `extension_modes()` (`padtype`/`mode`, zero padding first);
   `dp.resampler(zero_padded=False)` for a resampler that extends the signal with something other
