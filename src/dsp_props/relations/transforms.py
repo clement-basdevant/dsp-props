@@ -148,6 +148,9 @@ class ConvolutionTheorem(Relation):
     def applies(self, spec):
         return spec.is_fourier and spec.inverse is not None
 
+    def long_max_n(self, spec, ceiling):
+        return None  # the direct circular convolution is O(N^2): lengths stay capped at 256
+
     def inputs(self, spec):
         return signal_pairs(max(spec.min_n, min(spec.max_n, 256)), complex=_accepts_complex(spec),
                             dtype=spec.precision, min_n=spec.min_n)

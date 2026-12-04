@@ -34,12 +34,15 @@ class Reference:
     ``func`` may return an array (of any floating dtype, ``long double`` included) or a
     ``DoubleDouble`` pair, like the references of ``dp.calibrate``. ``tolerance`` replaces the
     declaration's tolerance model for this relation only (``None``: the declaration's, which a
-    tolerance file may have replaced by a calibration).
+    tolerance file may have replaced by a calibration). ``max_n`` is the longest input the
+    reference computes in reasonable time (``None``: no limit); the long inputs of the
+    ``nightly`` profile stay below it (the double-double DFT, O(N^2), is capped at 4096).
     """
 
     func: Callable
     tolerance: ToleranceModel | None = None
     name: str = ""
+    max_n: int | None = None
 
     @property
     def label(self) -> str:
@@ -96,6 +99,10 @@ class Equivalence(Relation):
 
     def applies(self, spec):
         return getattr(spec, "reference", None) is not None
+
+    def long_max_n(self, spec, ceiling):
+        cap = spec.reference.max_n
+        return ceiling if cap is None else min(ceiling, cap)
 
     def inputs(self, spec):
         return _signal(spec.max_n, _complex_input(spec), spec.precision, min_n=spec.min_n)

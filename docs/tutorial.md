@@ -96,7 +96,8 @@ dsp-props report for lowpass
 
 Other arguments of `lti_filter`: `tolerance=` (any
 [`ToleranceModel`](api/core.md)) and `max_n=` (the longest generated signal,
-512 by default).
+512 by default; the `nightly` profile adds a few inputs up to 2^16 unless
+`max_n` is given, see [cost profiles](pytest.md#long-inputs-nightly)).
 
 ## 3. Read a counterexample
 

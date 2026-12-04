@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Long inputs in the `nightly` profile (idea 1.5): after its 2000 inputs per relation, the
+  profile draws 20 more of lengths beyond `max_n`, up to 2^16 (2^k ± 1 up to 65536, the largest
+  primes below 2^13 and 2^16, uniform values), shrunk to the shortest long length that fails.
+  Only declarations that leave `max_n` at its default get them: `max_n` now defaults to `None`
+  (512, and long inputs in `nightly`), and an explicit `max_n` stays a ceiling in every profile.
+  `dp.Profile` takes `long_max_n` and `long_examples`, and `verify(profile=)` takes a `Profile`.
+  Relations without long inputs: the convolution theorem (O(N²) direct convolution) and the
+  transfer function; the equivalence relation against the double-double DFT stops at 4096
+  (`Reference.max_n`). White noise longer than 512 samples comes from a drawn seed (Hypothesis
+  filled most of a long array with one value). Reports mark the relations that ran on long inputs.
+
 - Drawn options (idea 1.3): new parameter strategies `dp.generators.windows()` (specifications for
   `get_window`, `"boxcar"` first) and `extension_modes()` (`padtype`/`mode`, zero padding first);
   `dp.resampler(zero_padded=False)` for a resampler that extends the signal with something other

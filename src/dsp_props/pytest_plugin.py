@@ -54,7 +54,7 @@ REGISTRY_NAME = "dsp_props_operators"
 def pytest_addoption(parser):
     group = parser.getgroup("dsp-props", "property-based checks of declared DSP operators")
     group.addoption("--dsp-props-profile", default=None, choices=["fast", "default", "nightly"],
-                    help="inputs per relation: fast 30, default 200, nightly 2000")
+                    help="inputs per relation: fast 30, default 200, nightly 2000 (then 20 up to N = 2^16)")
     group.addoption("--dsp-props-derandomize", action="store_true", default=None,
                     help="draw the same inputs on every run")
     group.addoption("--dsp-props-database", default=None, metavar="DIR",
