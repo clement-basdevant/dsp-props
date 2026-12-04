@@ -53,11 +53,22 @@ norm of the *input*, which is what filter error models bound.
 
 | Relation | Checked property | Applies when |
 | --- | --- | --- |
-| `linearity` | H(αx + βy) = αHx + βHy, real α, β | always |
+| `linearity` | H(αx + βy) = αHx + βHy, real α, β (complex too with complex inputs) | always |
 | `time invariance` | H(D_s x) = D_s(Hx), s in [1, 32]; for a non-causal filter, the first s output samples are dropped before comparing | always |
 | `causality` | changing x[n] for n ≥ k leaves y[n] unchanged for n < k | `causal=True` (default) |
 | `transfer function` | the DFT of the impulse response, measured over L samples (enough to decay, but at most 2^16), equals B(e^{iθ})/A(e^{iθ}) on the DFT grid, within the tolerance plus a bound on the truncated tail | `transfer=(b, a)` (needs SciPy) |
 | `bounded gain` | for each generated length N ≤ `max_n`, the worst-case input with \|x[n]\| ≤ 1 gives \|y[n]\| ≤ G (a bounded gain on N ≤ `max_n`, not BIBO stability) | `max_gain=G` |
+
+**Complex coefficients.** `transfer=(b, a)` may be complex (an analytic-signal
+filter, a filter shifted in frequency): the transfer function is compared on
+the whole circle, the tail bound and `IIRTolerance` account for complex
+arithmetic (see [the tolerances](tolerances.md#complex-coefficients)), and the
+worst-case input of `bounded gain` is conj(h)/|h| reversed. With
+`complex_input=True` the relations draw complex signals too (real ones
+first) and linearity uses complex scalars, so an operator that drops or
+conjugates the imaginary part of its input fails. The default,
+`complex_input=None`, is `True` for a complex `transfer` and `False`
+otherwise (a real filter applied to complex data can declare it).
 
 ## Rational resamplers: `dp.resampler(up, down)`
 
@@ -273,8 +284,10 @@ The parameter strategies shrink towards the degenerate cases:
 
 | Strategy | Draws |
 | --- | --- |
-| `iir_coefficients(max_order=6)` | stable `(b, a)`: denominators of order 0 to `max_order` (real poles and conjugate pairs of radius 0 to 0.99), numerators of 1 to `max_order + 2` coefficients (shorter than, as long as or longer than the denominator), `a[0]` not always 1 |
-| `fir_taps(max_taps=16)` | 1 to `max_taps` coefficients, not all zero |
+| `iir_coefficients(max_order=6)` | stable `(b, a)`: denominators of order 0 to `max_order` (real poles and conjugate pairs of radius 0 to 0.99), numerators of 1 to `max_order + 2` coefficients (shorter than, as long as or longer than the denominator, with real or complex zeros), `a[0]` not always 1 |
+| `iir_coefficients(..., complex_coefficients=True)` | filters with complex coefficients: each pole real, complex alone or in a conjugate pair, complex taps, `a[0]` possibly imaginary; real poles with complex zeros, complex poles with real zeros; real filters too, towards which failures shrink |
+| `iir_coefficients(..., output="zpk")` | `(z, p, k)` as `dlti` or `zpk2tf` take them, the zeros drawn as roots too (0 to `max_order + 1`, inside, on and outside the unit circle): real or conjugate pairs, alone too with `complex_coefficients=True` |
+| `fir_taps(max_taps=16, complex_coefficients=False)` | 1 to `max_taps` coefficients, not all zero; complex ones with `complex_coefficients=True` (imaginary parts shrink to 0) |
 | `rate_pairs(max_rate=8)` | coprime `(up, down)`, `(1, 1)` included |
 | `windows(parametric=True)` | window specifications for `scipy.signal.get_window` (the `window` option of `resample`, `resample_poly`, `firwin`, `stft`...): `"boxcar"` first, 13 other names, then `("kaiser", beta)`, `("tukey", alpha)`, `("gaussian", std)` |
 | `extension_modes(linear_only=False)` | how a signal is extended beyond its ends (`padtype`, `mode`): `"constant"` (zeros) first, the linear modes of `upfirdn` (`edge`, `reflect`, `symmetric`, `wrap`, `line`, `smooth`, `antireflect`, `antisymmetric`), then the statistics of `numpy.pad` (`mean`, `median`, `minimum`, `maximum`), of which only `mean` keeps the operator linear |
@@ -328,7 +341,7 @@ Every relation draws its signals from
 | two tones less than one bin apart | resolution, accumulated rounding |
 | sparse (up to four impulses) | superposition |
 | white noise | generic coverage |
-| complex exponential (any frequency in [-0.5, 0.5]), x + iy from two real signals, complex noise | code that drops or mixes up the imaginary part; transforms only, unless declared `real_input_only` |
+| complex exponential (any frequency in [-0.5, 0.5]), x + iy from two real signals, complex noise | code that drops or mixes up the imaginary part; transforms (unless declared `real_input_only`), filters with `complex_input` (the default for complex coefficients) |
 
 Amplitudes are drawn from {1, 1e-3, 1e3, 1e-100, 1e100}, to reach underflow
 and overflow paths ({1, 1e-3, 1e3} for an operator declared with
