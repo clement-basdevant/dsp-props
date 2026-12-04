@@ -198,7 +198,7 @@ def main(argv=None):
     check.add_argument("--examples", type=int, default=None,
                        help="inputs per relation (default: set by the profile, 200)")
     check.add_argument("--profile", choices=sorted(PROFILES), default=None,
-                       help="cost profile: fast (30 inputs), default (200), nightly (2000); "
+                       help="cost profile: fast (30 inputs), default (200), nightly (2000, then 20 up to N = 2^16); "
                             "default from DSP_PROPS_PROFILE")
     check.add_argument("--database", metavar="DIR",
                        help="Hypothesis example database: save failing inputs there, replay them first")

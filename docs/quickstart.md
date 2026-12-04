@@ -92,7 +92,8 @@ FAILED tests/test_filters.py::smoother::transfer-function - smoother violates tr
 3 failed, 5 passed in 2.86s
 ```
 
-`fast` runs 30 inputs per relation, `default` 200 and `nightly` 2000. Details:
+`fast` runs 30 inputs per relation, `default` 200 and `nightly` 2000, then 20
+long inputs (up to 2^16 samples) per relation. Details:
 [running with pytest](pytest.md).
 
 ## Keep a counterexample as a regression test

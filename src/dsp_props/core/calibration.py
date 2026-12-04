@@ -58,6 +58,15 @@ def extended_dft(x):
     return longdouble_dft(x) if longdouble_fft_is_extended() else doubledouble_dft(x)
 
 
+# The double-double DFT is O(N^2): about 4 s at N = 4096, 17 s at 8192.
+DOUBLEDOUBLE_MAX_N = 4096
+
+
+def extended_dft_max_n():
+    """Longest input ``extended_dft`` handles in seconds: no limit in long double, 4096 in double-double."""
+    return None if longdouble_fft_is_extended() else DOUBLEDOUBLE_MAX_N
+
+
 def _eps(dtype):
     return float(np.finfo(np.result_type(dtype, np.float32)).eps)
 
