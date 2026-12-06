@@ -11,8 +11,9 @@ Brouillons prêts, à poster depuis le compte GitHub du projet. Une fois posté,
 | 4 | scipy/scipy : filtfilt(method="gust") et zéros en fin de `a` ou `b` | posté le 04/11/2026 : [scipy#26610](https://github.com/scipy/scipy/issues/26610), correctif proposé dans [scipy#26624](https://github.com/scipy/scipy/pull/26624) (ouverte le 05/11/2026, en attente de revue) |
 | 5 | scipy/scipy : filtfilt(method="gust") imprécis avec des pôles proches de zéro | posté le 18/11/2026 : [scipy#26755](https://github.com/scipy/scipy/issues/26755) |
 | 6 | scipy/scipy : decimate avec un filtre `dlti` IIR réel passe par `lfilter(b, a)` | posté le 25/11/2026 : [scipy#26832](https://github.com/scipy/scipy/issues/26832) |
-| 7 | scipy/scipy : `upfirdn` (et `resample_poly`) tue l'interpréteur sur un signal d'un échantillon en mode `reflect` | à poster |
-| 8 | scipy/scipy : `decimate` avec un `dlti` strictement propre perd son retard (`zero_phase=False`) | à poster |
+| 7 | scipy/scipy : `upfirdn` (et `resample_poly`) tue l'interpréteur sur un signal d'un échantillon en mode `reflect` | posté le 03/12/2026 : [scipy#26968](https://github.com/scipy/scipy/issues/26968), corrigé par [scipy#26969](https://github.com/scipy/scipy/pull/26969) (fusionnée le 04/12/2026, SciPy 2.0.0) ; le cas de l'entrée vide reste ouvert (brouillon 9) |
+| 8 | scipy/scipy : `decimate` avec un `dlti` strictement propre perd son retard (`zero_phase=False`) | posté : [scipy#26980](https://github.com/scipy/scipy/issues/26980) |
+| 9 | scipy/scipy : `upfirdn` (et `resample_poly`) sur une entrée vide : plantage ou mémoire lue hors du tableau | à poster |
 
 ---
 
@@ -304,4 +305,67 @@ pour lire le même H(z) en puissances de z⁻¹.
 Remarque, plus mineure, notée dans les déclarations : `decimate` convertit un signal float16 en
 float64 pour le filtrage, mais avec `zero_phase=True` (IIR), `sosfiltfilt` prolonge le signal en
 float16 avant : la sortie diffère d'environ 5e-5 (relatif) de celle des mêmes valeurs en float64.
+
+## 9. scipy/scipy : `upfirdn` sur une entrée vide : plantage ou lecture hors du tableau
+
+**Pas posté.** Texte à écrire par toi (politique IA de SciPy). Suite de #26968 : nickodell (membre)
+y a signalé le cas `len(x) == 0` avec `mode="symmetric"` ; tu as confirmé sous Windows et demandé
+une `ValueError`, sans réponse. #26969 ne traite que `len(x) == 1`. Recherche faite le 06/12/2026
+(« upfirdn empty », « upfirdn symmetric », « upfirdn crash », « resample_poly empty », PR
+« upfirdn ») : rien d'autre que #26968/#26969 ; seule PR ouverte sur ce code, #26272 (`restrict`),
+sans rapport.
+
+Faits vérifiés le 06/12/2026 sur la nightly SciPy 2.0.0.dev0+git20261201.9542bb9 (NumPy 2.5.5,
+Python 3.13, Linux x86-64). Cette nightly précède #26969, mais `main` (9707c90, 06/12) n'a toujours
+aucune garde pour `len_x == 0` : `_single_sample_mode` ne teste que `len_x == 1`, et
+`_upfirdn.py` est identique à la nightly.
+
+Entrée `x = np.array([])`, `upfirdn(h, x, mode=...)` (up = down = 1) :
+
+| `len(h)` | `symmetric`, `wrap`, `antisymmetric` | `reflect`, `edge`, `smooth`, `antireflect`, `line` | `constant` |
+| --- | --- | --- | --- |
+| 1 | `[]` | `[]` | `[]` |
+| ≥ 2 | SIGFPE (code 136), pas d'exception | `len(h) - 1` valeurs **non initialisées**, différentes à chaque exécution (1e+161, 6.9e-310…) | `len(h) - 1` zéros |
+
+- Le plus grave n'est pas le plantage signalé par nickodell mais le second groupe : pas d'erreur,
+  des valeurs lues hors du tableau vide (`x[0]`, `x[len_x - 1]`), donc une lecture mémoire hors
+  limites (`boundscheck(False)`). Même chose en n-D : `upfirdn([1., 1.], np.zeros((3, 0)),
+  mode="edge")` renvoie un tableau (3, 1) de valeurs arbitraires.
+- Cause : `idx % len_x` (`wrap`) et `idx % (2 * len_x)` (`symmetric`, `antisymmetric`) font un
+  modulo par zéro ; les autres modes calculent avec `len_x - 1 = -1` et lisent hors du tableau.
+- `resample_poly(x, 2, 1, padtype=...)` sur `x` vide : SIGFPE pour `symmetric`, `wrap`,
+  `antisymmetric` ; `[]` pour les autres ; `minimum`/`maximum` lèvent déjà une `ValueError` de
+  NumPy (réduction vide).
+- Précédent naturel pour la `ValueError` : `np.pad(np.array([]), 2, mode="symmetric")` lève
+  « can't extend empty axis 0 using modes other than 'constant' or 'empty' », et
+  `np.convolve([], [1, 1])` lève « a cannot be empty ».
+- Mineur, à mentionner au plus : avec `up=2` et `len(h) == 1`, l'entrée vide donne
+  « ValueError: negative dimensions are not allowed » (`_output_len` vaut -1), un message peu clair.
+
+Notes pour le ticket (en anglais, à réécrire avec tes mots) :
+
+- Title idea: `BUG: signal.upfirdn: empty input crashes or returns uninitialized values with
+  non-constant modes`
+- Follow-up to #26968 (fixed by #26969 for one-sample input); empty input was pointed out there by
+  @nickodell (credit him), not covered by the fix.
+- Observed (len(h) >= 2): `symmetric`, `wrap`, `antisymmetric` kill the process (SIGFPE on Linux,
+  0xC0000094 on Windows); `reflect`, `edge`, `smooth`, `antireflect`, `line` return `len(h) - 1`
+  arbitrary values that change between runs (out-of-bounds read). Same through
+  `resample_poly(..., padtype=...)` for the crashing modes.
+- Expected: `ValueError` for an empty signal axis with any mode other than `constant`, as
+  `np.pad` does.
+- Repro (run in a subprocess):
+
+```python
+import numpy as np
+from scipy.signal import upfirdn
+
+print(upfirdn([1., 1., 1.], np.array([]), mode="edge"))  # 2 arbitrary values, differ between runs
+upfirdn([1., 1., 1.], np.array([]), mode="symmetric")     # Floating point exception (core dumped)
+```
+
+- Versions: nightly 2.0.0.dev0+git20261201.9542bb9 on Linux; main 9707c90 has no guard for
+  `len_x == 0`. Ajoute ta config Windows si tu la vérifies.
+- Correctif possible : dans `upfirdn` (Python), lever `ValueError` si `x.shape[axis] == 0` et
+  `mode != "constant"` ; ou une garde `len_x == 0` dans `_extend_left`/`_extend_right`.
 
