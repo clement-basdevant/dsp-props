@@ -13,7 +13,7 @@ from typing import Any
 import numpy as np
 from hypothesis import HealthCheck, given, settings
 from hypothesis import seed as _seed
-from hypothesis.errors import FlakyFailure, HypothesisException
+from hypothesis.errors import FlakyFailure, HypothesisException, Unsatisfiable
 
 from .core.tolerance import FFTTolerance, ToleranceModel
 from .relations import (
@@ -35,6 +35,18 @@ def _precision(dtype):
     if dt.kind not in "fc":
         raise ValueError(f"precision must be a floating dtype such as np.float32 or np.float64, got {dt}")
     return np.finfo(np.result_type(dt, np.float32)).dtype  # float16 is checked as float32, like the bounds
+
+
+DEFAULT_MAX_N = 512
+
+
+def _max_n(max_n):
+    """``(max_n, declared)``: the declared longest input, or the default 512 when ``None``."""
+    if max_n is None:
+        return DEFAULT_MAX_N, False
+    if int(max_n) < 1:
+        raise ValueError(f"max_n must be a positive length, got {max_n}")
+    return int(max_n), True
 
 
 def _min_n(min_n, max_n):
@@ -96,6 +108,7 @@ class TransformSpec:
     tolerance: ToleranceModel = field(default_factory=FFTTolerance)
     max_n: int = 512
     min_n: int = 1  # shortest input the operator accepts (the relations draw no shorter one)
+    max_n_declared: bool = False  # an explicit max_n is a ceiling in every profile (no long inputs)
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
@@ -140,6 +153,7 @@ class StreamingSpec:
     tolerance: ToleranceModel = field(default_factory=lambda: FFTTolerance(c=1000.0))
     max_n: int = 512
     min_n: int = 1  # shortest input the operator accepts (the relations draw no shorter one)
+    max_n_declared: bool = False  # an explicit max_n is a ceiling in every profile (no long inputs)
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
@@ -170,6 +184,7 @@ class LTISpec:
     tolerance: ToleranceModel = field(default_factory=lambda: FFTTolerance(c=1000.0))
     max_n: int = 512
     min_n: int = 1  # shortest input the operator accepts (the relations draw no shorter one)
+    max_n_declared: bool = False  # an explicit max_n is a ceiling in every profile (no long inputs)
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
@@ -183,7 +198,7 @@ class LTISpec:
         return [r for r in LTI_RELATIONS if r.applies(self)]
 
 
-def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max_n=512,
+def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max_n=None,
                precision=np.float64, float32=False, min_n=1, reference=None, axis=None, axis_arg=None,
                complex_input=None):
     """Declare a linear time-invariant filter applied with zero initial state.
@@ -242,6 +257,7 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     keep drawing 1-D signals.
     """
     precision = _precision(precision)
+    max_n, max_n_declared = _max_n(max_n)
     min_n = _min_n(min_n, max_n)
     axis, axis_arg = _axis(axis, axis_arg)
     declared = tolerance is not None
@@ -262,7 +278,7 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     def decorate(func):
         return _declare(func, LTISpec(func=func, causal=causal, transfer=transfer, max_gain=max_gain,
                                       tolerance=tolerance, max_n=max_n, precision=precision,
-                                      tolerance_declared=declared, float32=float32,
+                                      max_n_declared=max_n_declared, tolerance_declared=declared, float32=float32,
                                       min_n=min_n, reference=_reference(reference), axis=axis,
                                       axis_arg=axis_arg, complex_input=bool(complex_input)))
 
@@ -288,6 +304,7 @@ class MultirateSpec:
     tolerance: ToleranceModel = field(default_factory=lambda: FFTTolerance(c=1000.0))
     max_n: int = 512
     min_n: int = 1  # shortest input the operator accepts (the relations draw no shorter one)
+    max_n_declared: bool = False  # an explicit max_n is a ceiling in every profile (no long inputs)
     precision: np.dtype = np.dtype(np.float64)
     tolerance_declared: bool = False  # a tolerance given in the declaration wins over a tolerance file
     float32: bool = False  # the operator also runs in single precision (float32 consistency relation)
@@ -306,7 +323,7 @@ class MultirateSpec:
 
 
 def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=1e-2,
-              stopband=0.1, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1,
+              stopband=0.1, tolerance=None, max_n=None, precision=np.float64, float32=False, min_n=1,
               reference=None, axis=None, axis_arg=None, zero_padded=True):
     """Declare a rational resampler (up by ``up``, down by ``down``), like ``resample_poly``.
 
@@ -326,6 +343,7 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     relations are.
     """
     precision = _precision(precision)
+    max_n, max_n_declared = _max_n(max_n)
     min_n = _min_n(min_n, max_n)
     axis, axis_arg = _axis(axis, axis_arg)
     if up < 1 or down < 1:
@@ -341,6 +359,7 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
         return _declare(func, MultirateSpec(func=func, up=up, down=down, causal=causal, length=rule,
                                             dc_gain=dc_gain, ripple=ripple, stopband=stopband,
                                             tolerance=tolerance or FFTTolerance(c=1000.0), max_n=max_n,
+                                            max_n_declared=max_n_declared,
                                             precision=precision, tolerance_declared=tolerance is not None,
                                             float32=float32, min_n=min_n, reference=_reference(reference),
                                             axis=axis, axis_arg=axis_arg, zero_padded=zero_padded))
@@ -348,7 +367,7 @@ def resampler(up=1, down=1, *, causal=False, length="ceil", dc_gain=1.0, ripple=
     return decorate
 
 
-def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None,
+def streaming(*, tolerance=None, max_n=None, precision=np.float64, float32=False, min_n=1, reference=None,
               axis=None):
     """Declare a block processor: a class (or factory) whose instances have ``process(block)``.
 
@@ -367,12 +386,13 @@ def streaming(*, tolerance=None, max_n=512, precision=np.float64, float32=False,
     channel alone in one call.
     """
     precision = _precision(precision)
+    max_n, max_n_declared = _max_n(max_n)
     min_n = _min_n(min_n, max_n)
     axis, _ = _axis(axis, None, streaming=True)
 
     def decorate(make):
         return _declare(make, StreamingSpec(make=make, tolerance=tolerance or FFTTolerance(c=1000.0),
-                                            max_n=max_n, precision=precision,
+                                            max_n=max_n, max_n_declared=max_n_declared, precision=precision,
                                             tolerance_declared=tolerance is not None, float32=float32,
                                             min_n=min_n, reference=_reference(reference), axis=axis))
 
@@ -417,7 +437,7 @@ def stateful(func, init_state, **kwargs):
 
 def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval_scale=None,
               real_input_hermitian=False, real_input_only=None, inverse_takes_length=None,
-              tolerance=None, max_n=512, precision=np.float64, float32=False, min_n=1, reference=None,
+              tolerance=None, max_n=None, precision=np.float64, float32=False, min_n=1, reference=None,
               axis=None, axis_arg=None):
     """Declare a function as a transform; ``dp.verify`` then checks it.
 
@@ -431,6 +451,7 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
     raw outputs (``N // 2 + 1`` bins for ``rdft``).
     """
     precision = _precision(precision)
+    max_n, max_n_declared = _max_n(max_n)
     min_n = _min_n(min_n, max_n)
     axis, axis_arg = _axis(axis, axis_arg)
     if kind not in KINDS:
@@ -453,6 +474,7 @@ def transform(inverse=None, *, kind="dft", linear=True, parseval=False, parseval
             inverse_takes_length=inverse_takes_length,
             tolerance=tolerance or FFTTolerance(),
             max_n=max_n,
+            max_n_declared=max_n_declared,
             precision=precision,
             tolerance_declared=tolerance is not None,
             float32=float32,
@@ -495,6 +517,7 @@ class ReferenceSpec:
     tolerance: ToleranceModel = field(default_factory=FFTTolerance)
     max_n: int = 512
     min_n: int = 1
+    max_n_declared: bool = False
     precision: np.dtype = np.dtype(np.float64)
     complex_input: bool = False
     tolerance_declared: bool = False
@@ -565,11 +588,11 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
                 raise TypeError("dp.equivalent() without a reference takes the declaration's extended "
                                 "reference: put it above the other decorator, or give a reference function")
             opts = {k: v for k, v in standalone.items() if v is not _UNSET}
-            n_max = opts.get("max_n", 512)
+            n_max, n_declared = _max_n(opts.get("max_n"))
             ax, ax_arg = _axis(opts.get("axis"), opts.get("axis_arg"))
             obj.__dsp_props__ = ReferenceSpec(
                 func=obj, reference=_reference(reference, None, name),
-                tolerance=tolerance or FFTTolerance(), max_n=n_max,
+                tolerance=tolerance or FFTTolerance(), max_n=n_max, max_n_declared=n_declared,
                 min_n=_min_n(opts.get("min_n", 1), n_max),
                 precision=_precision(opts.get("precision", np.float64)),
                 complex_input=bool(opts.get("complex_input", False)),
@@ -581,10 +604,12 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
             raise TypeError(f"dp.equivalent on a declared operator takes its input options from the "
                             f"declaration; set {given_opts} there")
         if reference is None:
+            from .core.calibration import extended_dft_max_n
             from .tolerances import default_reference
 
             label, func = default_reference(spec)
-            ref = Reference(func, tolerance, name or label)
+            cap = extended_dft_max_n() if label.startswith("extended_dft") else None
+            ref = Reference(func, tolerance, name or label, max_n=cap)
         else:
             ref = _reference(reference, tolerance, name)
         obj.__dsp_props__ = dataclasses.replace(spec, reference=ref)
@@ -595,17 +620,28 @@ def equivalent(reference=None, *, tolerance=None, name="", max_n=_UNSET, min_n=_
 
 @dataclass(frozen=True)
 class Profile:
-    """A cost profile: how hard ``verify`` searches when no ``max_examples`` is given."""
+    """A cost profile: how hard ``verify`` searches when no ``max_examples`` is given.
+
+    ``max_examples`` inputs per relation, of lengths up to the declaration's ``max_n``. With
+    ``long_max_n``, a second, long phase then draws ``long_examples`` more inputs per relation
+    with lengths in ``(max_n, long_max_n]``, for the declarations that leave ``max_n`` at its
+    default (an explicit ``max_n`` is a ceiling in every profile). It reaches the code paths of
+    long signals (FFT plans, block sizes, overflowing indices) at the cost of a few inputs.
+    """
 
     name: str
     max_examples: int
     description: str = ""
+    long_max_n: int | None = None
+    long_examples: int = 0
 
 
+LONG_MAX_N = 1 << 16
 PROFILES = {
     "fast": Profile("fast", 30, "a few seconds per operator, for every commit"),
     "default": Profile("default", 200, "the default search"),
-    "nightly": Profile("nightly", 2000, "bug hunting, for scheduled runs"),
+    "nightly": Profile("nightly", 2000, "bug hunting, for scheduled runs; then 20 inputs up to N = 2^16",
+                       long_max_n=LONG_MAX_N, long_examples=20),
 }
 PROFILE_ENV = "DSP_PROPS_PROFILE"
 _active_profile: str | None = None
@@ -623,10 +659,13 @@ def set_profile(name: str | None) -> None:
     _active_profile = name
 
 
-def get_profile(name: str | None = None) -> Profile:
-    """The profile named ``name``, or the active one (``set_profile``, ``DSP_PROPS_PROFILE``, ``"default"``)."""
-    import os
+def get_profile(name: str | Profile | None = None) -> Profile:
+    """The profile named ``name``, or the active one (``set_profile``, ``DSP_PROPS_PROFILE``, ``"default"``).
 
+    A ``Profile`` is returned as it is, so that ``verify(profile=Profile(...))`` takes a custom one.
+    """
+    if isinstance(name, Profile):
+        return name
     name = name or _active_profile or os.environ.get(PROFILE_ENV) or "default"
     try:
         return PROFILES[name]
@@ -668,6 +707,39 @@ def _hypothesis_test(rel, spec, max_examples, derandomize, seed=None, database=N
     return run, trace
 
 
+def lengthened(rel, spec, ceiling: int):
+    """The declaration ``spec`` with lengths in ``(max_n, top]`` for ``rel``, or ``None``.
+
+    ``top`` is ``rel.long_max_n(spec, ceiling)``. ``None`` when ``max_n`` was declared (a
+    ceiling then), when the relation has no long inputs, or when ``top`` is not beyond ``max_n``.
+    A family keeps its parameters and lengthens each member it builds.
+    """
+    from .family import FamilySpec
+
+    if isinstance(spec, FamilySpec):
+        return spec.with_long_inputs(ceiling)
+    if getattr(spec, "max_n_declared", True):
+        return None
+    top = rel.long_max_n(spec, ceiling)
+    if top is None or top <= spec.max_n:
+        return None
+    return dataclasses.replace(spec, max_n=top, min_n=max(spec.min_n, spec.max_n + 1))
+
+
+def _run(rel, run) -> BaseException | None:
+    """Run one Hypothesis test and return the failure it raised, if any."""
+    try:
+        run()
+    except FlakyFailure as exc:
+        # the operator gave different results for the same input: hidden state
+        return AssertionError(f"{rel.name}: non-deterministic operator (same input, different result): {exc}")
+    except HypothesisException:
+        raise  # misuse of the framework, not a property violation
+    except Exception as exc:  # noqa: BLE001 - every failure is reported
+        return exc
+    return None
+
+
 def _operator_key(func):
     module = getattr(func, "__module__", "") or ""
     name = getattr(func, "__qualname__", None) or getattr(func, "__name__", None) or repr(func)
@@ -679,9 +751,12 @@ def verify(func, *, max_examples=None, raise_on_failure=True, derandomize=False,
     """Run every relation declared for ``func`` and return a report.
 
     ``max_examples`` is the number of inputs per relation; without it, the
-    cost profile decides (``profile``, else ``set_profile``, else the
-    ``DSP_PROPS_PROFILE`` environment variable): ``"fast"`` 30, ``"default"``
-    200, ``"nightly"`` 2000.
+    cost profile decides (``profile``, a name or a ``Profile``, else
+    ``set_profile``, else the ``DSP_PROPS_PROFILE`` environment variable):
+    ``"fast"`` 30, ``"default"`` 200, ``"nightly"`` 2000, then 20 long inputs
+    per relation, of lengths beyond ``max_n`` up to 2^16, for declarations
+    that leave ``max_n`` at its default. An explicit ``max_examples``
+    replaces the profile, long inputs included.
     ``seed`` makes the run reproducible (the same inputs are drawn), which
     the benchmarks use to repeat experiments over independent seeds.
     ``relations`` restricts the run to the relations with these names.
@@ -701,8 +776,11 @@ def verify(func, *, max_examples=None, raise_on_failure=True, derandomize=False,
     from .tolerances import apply
 
     spec, tolerance_source = apply(spec, func, tolerances)
+    long_max_n, long_examples = None, 0
     if max_examples is None:
-        max_examples = get_profile(profile).max_examples
+        chosen = get_profile(profile)
+        max_examples = chosen.max_examples
+        long_max_n, long_examples = chosen.long_max_n, chosen.long_examples
     selected = spec.relations
     if relations is not None:
         wanted = [relations] if isinstance(relations, str) else list(relations)
@@ -713,28 +791,32 @@ def verify(func, *, max_examples=None, raise_on_failure=True, derandomize=False,
         selected = [r for r in selected if r.name in wanted]
     database = _database(database)
     key = _operator_key(func)
-    failures, checked, seconds = [], [], {}
+    failures, checked, long_checked, seconds = [], [], [], {}
     for rel in selected:
         checked.append(rel.name)
         run, trace = _hypothesis_test(rel, spec, max_examples, derandomize, seed, database, key)
         t0 = time.perf_counter()
-        error: BaseException | None = None
-        try:
-            run()
-        except FlakyFailure as exc:
-            # the operator gave different results for the same input: hidden state
-            error = AssertionError(f"{rel.name}: non-deterministic operator (same input, different result): {exc}")
-        except HypothesisException:
-            raise  # misuse of the framework, not a property violation
-        except Exception as exc:  # noqa: BLE001 - every failure is reported
-            error = exc
+        error = _run(rel, run)
+        long_spec = None if error is not None or not (long_max_n and long_examples) else \
+            lengthened(rel, spec, long_max_n)
+        if long_spec is not None:
+            # Long phase: a few inputs beyond max_n, with their own key in the example database.
+            run, trace = _hypothesis_test(rel, long_spec, long_examples, derandomize, seed, database,
+                                          key + b"\0long")
+            try:
+                error = _run(rel, run)
+                long_checked.append(rel.name)
+            except Unsatisfiable:
+                pass  # a family whose members all declare max_n: no long input to draw
         seconds[rel.name] = time.perf_counter() - t0
         if error is not None:
             failures.append(Failure(rel.name, error, trace["example"], trace["first_failure"],
                                     has_example=trace["has_example"]))
     report = Report(getattr(func, "__name__", repr(func)), checked, failures,
                     kind=type(spec).__name__.replace("Spec", "").lower(),
-                    examples_per_relation=max_examples, seconds=seconds, tolerance=tolerance_source)
+                    examples_per_relation=max_examples, seconds=seconds, tolerance=tolerance_source,
+                    long_checked=long_checked, long_examples=long_examples if long_checked else 0,
+                    long_max_n=long_max_n if long_checked else None)
     if failures and raise_on_failure:
         raise PropertyViolation(report)
     return report

@@ -116,6 +116,9 @@ class TransferConsistency(Relation):
     def applies(self, spec):
         return spec.transfer is not None
 
+    def long_max_n(self, spec, ceiling):
+        return None  # one impulse response, of a length set by the poles (up to 2^16) and not by max_n
+
     def inputs(self, spec):
         return st.just(None)
 

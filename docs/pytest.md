@@ -70,7 +70,7 @@ How many inputs each relation sees is set by a profile:
 | --- | --- | --- |
 | `fast` | 30 | every commit; a few seconds per operator |
 | `default` | 200 | the default of `dp.verify` and `dsp-props check` |
-| `nightly` | 2000 | scheduled bug hunts |
+| `nightly` | 2000, then 20 long inputs (N up to 2^16) | scheduled bug hunts |
 
 Choose it with `--dsp-props-profile` (pytest), `--profile` (`dsp-props check`),
 `profile=` (`dp.verify`), `dp.set_profile`, or the `DSP_PROPS_PROFILE`
@@ -79,6 +79,32 @@ the profile. Most of the hand-written mutants of the repository fail within
 the first three inputs, so `fast` catches structural faults; faults that
 need a particular length or a long signal (DC gain, aliasing) need `default`
 or more.
+
+### Long inputs (`nightly`)
+
+After its 2000 inputs per relation, the `nightly` profile draws 20 more, of
+lengths beyond the declaration's `max_n` and up to 2^16: 2^k ± 1 from 1023
+to 65537, the largest primes below 2^13 and 2^16, and uniform values. They
+reach the code paths of long signals (FFT plans, block sizes, indices that
+overflow at 2^15) that 512 samples never do, for a few seconds per operator
+on NumPy and SciPy code. A failure shrinks to the shortest long length that
+fails, and the report marks the relations that also ran on long inputs:
+
+```text
+  FAIL parseval (+20 inputs up to N=65536)
+       parseval: ||f(x)||/sqrt(32768) = 9.999847e-01 but ||x|| = 1.000000e+00 (N=32768)
+       minimal input: signal(N=32768, max|x|=1, 1 non-zero)
+```
+
+Only declarations that leave `max_n` at its default get long inputs: an
+explicit `max_n` is the longest input the operator accepts, in every
+profile. Long white noise comes from a drawn seed, so a long counterexample
+is replayed exactly but not read sample by sample. The convolution theorem
+and the transfer function have no long inputs; see
+[known blind spots](blind-spots.md). A custom profile sets the ceiling and
+the count: `dp.verify(op, profile=dp.Profile("long", 200, long_max_n=2**18,
+long_examples=50))`. An explicit `max_examples` replaces the profile, long
+inputs included.
 
 ## Replaying past counterexamples
 

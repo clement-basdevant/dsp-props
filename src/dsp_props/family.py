@@ -79,18 +79,31 @@ class FamilyRelation(Relation):
     def applies(self, spec) -> bool:
         return True
 
+    def long_max_n(self, spec, ceiling):
+        return ceiling  # decided member by member (FamilySpec.with_long_inputs)
+
+    def _member(self, spec, p):
+        """The member with parameters ``p``, lengthened in the long phase (``None``: no long inputs)."""
+        member = spec.build(p)
+        if spec.long_ceiling is None or not _applies(self.base, member):
+            return member
+        from .api import lengthened
+
+        return lengthened(self.base, member, spec.long_ceiling)
+
     def inputs(self, spec):
         def for_parameters(p):
-            member = spec.build(p)
-            inner = self.base.inputs(member) if _applies(self.base, member) else st.just(None)
+            member = self._member(spec, p)
+            ok = member is not None and _applies(self.base, member)
+            inner = self.base.inputs(member) if ok else st.just(None)
             return st.tuples(st.just(p), inner)
 
         return spec.params.flatmap(for_parameters)
 
     def check(self, spec, inputs):
         p, x = inputs
-        member = spec.build(p)
-        if not _applies(self.base, member):  # e.g. alias rejection needs a decimating pair
+        member = self._member(spec, p)
+        if member is None or not _applies(self.base, member):  # e.g. alias rejection needs a decimating pair
             if currently_in_test_context():
                 assume(False)
             return  # replayed outside Hypothesis: nothing to check for this member
@@ -106,6 +119,17 @@ class FamilySpec:
     max_tries: int = 100
     tolerance_declared: bool = True  # each member has its own tolerance; tolerance files do not apply
     precision: np.dtype = field(default_factory=lambda: np.dtype(np.float64))
+    long_ceiling: int | None = None  # long phase of the nightly profile: members lengthened up to this
+
+    def with_long_inputs(self, ceiling: int) -> FamilySpec:
+        """This family for the long phase: each member drawn gets lengths beyond its ``max_n``.
+
+        A member that declares ``max_n`` (or a relation without long inputs) skips the draw.
+        """
+        long = FamilySpec(self.factory, self.params, self.max_tries, self.tolerance_declared,
+                          self.precision, long_ceiling=ceiling)
+        long.__dict__["relations"] = self.relations  # the cached search, not run again
+        return long
 
     def build(self, p):
         """The declaration of the member with parameters ``p`` (a tuple or dict is unpacked)."""

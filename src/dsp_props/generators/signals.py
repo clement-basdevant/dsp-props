@@ -13,6 +13,16 @@ from hypothesis.extra import numpy as hnp
 
 # Lengths that historically break DSP code: tiny, odd, prime, 2^k +/- 1.
 PATHOLOGICAL_LENGTHS = [1, 2, 3, 5, 7, 8, 15, 16, 17, 31, 32, 33, 97, 127, 128, 129, 255, 256, 257]
+# The same beyond the default max_n of 512, for the long inputs of the nightly profile and for
+# declarations with a larger max_n: 2^k +/- 1 where code paths switch (FFT plans, block sizes,
+# int16 indices at 2^15), and the largest primes below 2^13 and 2^16 (Bluestein's algorithm).
+LONG_PATHOLOGICAL_LENGTHS = [1023, 1024, 1025, 4095, 4096, 4097, 8191, 16383, 16384, 16385,
+                             32767, 32768, 32769, 65521, 65535, 65536]
+
+# Above this length, white noise comes from a drawn seed: Hypothesis cannot draw every sample of
+# a long array (it fills most of it with one repeated value), and a long counterexample is not
+# read sample by sample anyway.
+DRAWN_NOISE_MAX = 512
 
 AMPLITUDES = [1.0, 1e-3, 1e3, 1e-100, 1e100]
 
@@ -23,8 +33,10 @@ def lengths(max_n: int = 512, min_n: int = 1) -> st.SearchStrategy[int]:
     Half the branches of the strategy are the pathological values, but
     Hypothesis does not draw the branches evenly: in runs of 200 examples
     with ``max_n = 512``, about 15 % of the drawn lengths are pathological.
+    Beyond 512, ``LONG_PATHOLOGICAL_LENGTHS`` (2^k +/- 1 up to 2^16, large
+    primes) join them.
     """
-    patho = [n for n in PATHOLOGICAL_LENGTHS if min_n <= n <= max_n]
+    patho = [n for n in PATHOLOGICAL_LENGTHS + LONG_PATHOLOGICAL_LENGTHS if min_n <= n <= max_n]
     if not patho:
         return st.integers(min_n, max_n)
     return st.one_of(st.sampled_from(patho), st.integers(min_n, max_n))
@@ -103,12 +115,21 @@ def close_tones(n: int, dtype=np.float64):
     ))
 
 
+def _uniform(n: int) -> st.SearchStrategy[np.ndarray]:
+    """``n`` samples uniform in [-1, 1]: drawn one by one up to ``DRAWN_NOISE_MAX``, from a seed beyond."""
+    if n <= DRAWN_NOISE_MAX:
+        elems = st.floats(-1.0, 1.0, allow_nan=False, allow_infinity=False, width=64)
+        return hnp.arrays(np.float64, n, elements=elems)
+    return st.integers(0, 2**32 - 1).map(lambda seed: np.random.default_rng(seed).uniform(-1.0, 1.0, n))
+
+
 def white_noise(n: int, dtype=np.float64):
-    """Noise with independent samples in [-1, 1], scaled by one of the test amplitudes."""
-    elems = st.floats(-1.0, 1.0, allow_nan=False, allow_infinity=False, width=64)
-    return _cast(dtype, st.builds(
-        lambda x, a: a * x, hnp.arrays(np.float64, n, elements=elems), _amplitude(dtype)
-    ))
+    """Noise with independent samples in [-1, 1], scaled by one of the test amplitudes.
+
+    Beyond ``DRAWN_NOISE_MAX`` samples the noise comes from a drawn seed (NumPy's default
+    generator), so that a long signal is noise and not mostly one repeated value.
+    """
+    return _cast(dtype, st.builds(lambda x, a: a * x, _uniform(n), _amplitude(dtype)))
 
 
 def sparse(n: int, dtype=np.float64):
@@ -146,8 +167,7 @@ def complex_exponential(n: int, dtype=np.float64):
 
 def complex_noise(n: int, dtype=np.float64):
     """Noise with independent real and imaginary parts in [-1, 1], scaled by a test amplitude."""
-    elems = st.floats(-1.0, 1.0, allow_nan=False, allow_infinity=False, width=64)
-    part = hnp.arrays(np.float64, n, elements=elems)
+    part = _uniform(n)
     return _cast(dtype, st.builds(lambda re, im, a: a * (re + 1j * im), part, part, _amplitude(dtype)))
 
 

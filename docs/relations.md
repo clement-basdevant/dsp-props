@@ -348,7 +348,10 @@ and overflow paths ({1, 1e-3, 1e3} for an operator declared with
 `precision=np.float32`). Lengths mix uniform values up to `max_n` with
 1, 2, 3, 5, 7, 8, 15, 16, 17, 31, 32, 33, 97, 127, 128, 129, 255, 256 and 257;
 in runs of 200 examples with `max_n = 512`, about 15 % of the lengths drawn are
-in that list.
+in that list. Beyond 512 (the long inputs of the `nightly` profile, or a larger
+`max_n`), 1023, 1024, 1025, 4095, 4096, 4097, 8191, 16383, 16384, 16385, 32767,
+32768, 32769, 65521, 65535 and 65536 join them, and white noise longer than
+512 samples comes from a drawn seed.
 The families are ordered so that shrinking converges to short impulses of unit
 amplitude, which is why counterexamples are usually one to three samples long.
 
