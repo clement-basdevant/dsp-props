@@ -6,8 +6,9 @@
 Reads the JSON and CSV files the benchmark scripts write (``mutant_results.json``,
 ``precision_mutants.json``, ``precision_oracles.json``, ``calibrated_tolerance.json``,
 ``validation.json``, ``error_profile.csv``, ``rediscovery.json``, ``automutation/summary.json``,
-``automutation/equivalent.json``, ``automutation/multichannel.json``, ``automutation/options.json``,
-``rediscovery_equivalent.json``, ``gpu_fft_profile.json``) and derives one value per key, such as
+``automutation/equivalent.json``, ``automutation/multichannel.json``, ``automutation/options.json``, ``automutation/rerun.json``,
+``rediscovery_equivalent.json``, ``rediscovery_nightly.json``, ``rediscovery_complex.json``,
+``gpu_fft_profile.json``) and derives one value per key, such as
 ``precision.fft_twiddles.default`` = ``90 ε``. It then
 
 - writes ``benchmarks/results.md`` (one table: key, value, source file) and
@@ -211,6 +212,17 @@ def rediscovery(r: Results):
     r.add("rediscovery.counterexample_median", f"{statistics.median(sizes):g}", src)
     r.add("rediscovery.found_seeds", len(sizes), src)
     r.add("rediscovery.small_counterexamples", sum(n <= 2 for n in sizes), src)
+    # idea 1.6: the same declarations with the nightly profile (long inputs), on the misses only
+    src = "rediscovery_nightly.json"
+    d = load(src)
+    r.add("rediscovery.nightly.bugs", len(d["bugs"]), src)
+    r.add("rediscovery.nightly.found", sum(b["rediscovered_seeds"] > 0 for b in d["bugs"]), src)
+    # idea 1.6: decimate with complex dlti filters drawn (idea 1.4), written after reading the bug
+    src = "rediscovery_complex.json"
+    (dec,) = [b for b in load(src)["bugs"] if b["key"] == "scipy-decimate-complex-zeros"]
+    r.add("rediscovery.complex.found", dec["rediscovered_seeds"], src)
+    firsts = [min(e["examples_tried"] for e in s["faulty_only"]) for s in dec["seeds"] if s["rediscovered"]]
+    r.add("rediscovery.complex.first_inputs", ", ".join(str(n) for n in firsts), src)
 
 
 def automutation(r: Results):
@@ -234,6 +246,11 @@ def automutation(r: Results):
     r.add("automutation.dsp_fast", o["dsp_fast"], src)
     r.add("automutation.lines_upstream", d["lines"]["upstream"], src)
     r.add("automutation.lines_dsp", d["lines"]["dsp_default"], src)
+    # idea 1.6: the dsp-props side rerun on the library after ideas 1.1 to 1.5
+    src = "automutation/rerun.json"
+    d = load(src)
+    r.add("automutation.rerun.mutants", sum(bool(m["function"]) for m in d["mutants"]), src)  # as analyse.py
+    r.add("automutation.rerun.changed", len(d["changed"]), src)
 
 
 def equivalence(r: Results):

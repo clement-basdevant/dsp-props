@@ -29,6 +29,14 @@ SciPy's tests are stronger overall, and the two sets are complementary rather th
 Some SciPy defects come from code that no test executes. A property-based declaration reaches the
 code its declaration covers, and no more: its strength is on the paths it draws.
 
+**Rerun (idea 1.6).** After ideas 1.1 to 1.5, `python benchmarks/automutation/rerun.py` checked the
+<!-- r:automutation.rerun.mutants -->701<!-- /r --> stored mutants again with the declarations of
+`dsp_tests/`, unchanged, on the current library (the outcome of SciPy's tests does not depend on
+dsp-props and is kept). <!-- r:automutation.rerun.changed -->0<!-- /r --> outcomes changed: the
+new relations and generators reach a mutant only through a declaration that asks for them, which
+the later sections measure apart ([reference](#with-a-reference), [`axis`](#multichannel-inputs-and-axis),
+[options](#drawn-options)). Results in `benchmarks/automutation/rerun.json`.
+
 ## Protocol
 
 - **Target.** `benchmarks/automutation/extract.py` copies `resample`, `resample_poly`, `decimate`

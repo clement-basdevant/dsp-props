@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Both campaigns rerun after ideas 1.1 to 1.5 (idea 1.6), with the campaign declarations unchanged.
+  Mutation: `benchmarks/automutation/rerun.py` reruns the dsp-props side of the 701 stored mutants
+  without cosmic-ray; no outcome changed. Rediscovery: 7 of 12, unchanged; `rediscovery.py --profile
+  nightly` (long inputs) on the five misses finds none. Apart, written after reading the bug:
+  `bugcorpus/complex_filters.py` draws `decimate`'s `dlti` among complex filters (idea 1.4) and finds
+  scipy#17881 on 3 of 3 seeds (`benchmarks/rediscovery_complex.py`). `make_results.py` reads the
+  three new result files.
+
 - Complex filters (idea 1.4): `iir_coefficients(complex_coefficients=True)` and
   `fir_taps(complex_coefficients=True)` draw filters with complex coefficients (each pole real,
   complex alone or in a conjugate pair, complex taps, `a[0]` possibly imaginary; real members too,

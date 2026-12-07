@@ -1,0 +1,855 @@
+{
+ "profile": "nightly",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bugs": [
+  {
+   "key": "scipy-decimate-iir-stability",
+   "library": "scipy",
+   "function": "decimate",
+   "title": "decimate's IIR filter in (b, a) form is unstable",
+   "refs": [
+    "scipy/scipy#16096"
+   ],
+   "fix_commit": "010196647b",
+   "ours": false,
+   "trigger": "default ftype='iir' (Chebyshev order 8) applied as a transfer function: inaccurate for large q",
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.23.5",
+    "scipy": "1.9.3"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.23.5",
+    "scipy": "1.10.0"
+   },
+   "fixed_label": "1.10.0",
+   "rediscovered_seeds": 0,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [
+      {
+       "operator": "decimate",
+       "relation": "linearity",
+       "message": "linearity: L2 error 3.077e-12 exceeds tolerance 2.527e-12 (N=4, ref norm 5.690e+00)"
+      }
+     ]
+    },
+    {
+     "seed": 1,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [
+      {
+       "operator": "decimate",
+       "relation": "linearity",
+       "message": "linearity: L2 error 3.077e-12 exceeds tolerance 2.527e-12 (N=4, ref norm 5.690e+00)"
+      }
+     ]
+    },
+    {
+     "seed": 2,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [
+      {
+       "operator": "decimate",
+       "relation": "linearity",
+       "message": "linearity: L2 error 4.123e-12 exceeds tolerance 3.386e-12 (N=5, ref norm 6.568e+00)"
+      }
+     ]
+    }
+   ],
+   "inputs_before_first_failure": [],
+   "counterexample_lengths": [],
+   "seconds": 227.1,
+   "faulty_runs": [
+    {
+     "decimate": {
+      "seconds": 47.1,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 43.6,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 38.7,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "decimate": {
+      "seconds": 35.1,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {
+       "linearity": {
+        "message": "linearity: L2 error 3.077e-12 exceeds tolerance 2.527e-12 (N=4, ref norm 5.690e+00)",
+        "examples_tried": 99,
+        "counterexample_length": 22,
+        "counterexample": [
+         [
+          7,
+          "'dlti-fir'"
+         ],
+         [
+          [
+           {
+            "N": 22,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1
+           },
+           {
+            "N": 22,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 22
+           }
+          ],
+          1.0,
+          -1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 30.6,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {
+       "linearity": {
+        "message": "linearity: L2 error 3.077e-12 exceeds tolerance 2.527e-12 (N=4, ref norm 5.690e+00)",
+        "examples_tried": 7,
+        "counterexample_length": 22,
+        "counterexample": [
+         [
+          7,
+          "'dlti-fir'"
+         ],
+         [
+          [
+           {
+            "N": 22,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1
+           },
+           {
+            "N": 22,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 22
+           }
+          ],
+          1.0,
+          -1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 31.2,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {
+       "linearity": {
+        "message": "linearity: L2 error 4.123e-12 exceeds tolerance 3.386e-12 (N=5, ref norm 6.568e+00)",
+        "examples_tried": 58,
+        "counterexample_length": 31,
+        "counterexample": [
+         [
+          7,
+          "'dlti-fir'"
+         ],
+         [
+          [
+           {
+            "N": 31,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1
+           },
+           {
+            "N": 31,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 31
+           }
+          ],
+          1.0,
+          -1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-fht-odd",
+   "library": "scipy",
+   "function": "fht",
+   "title": "fht zeroes an imaginary part that exists for odd n",
+   "refs": [
+    "scipy/scipy#21668"
+   ],
+   "fix_commit": "170f9e69a5",
+   "ours": false,
+   "trigger": "fht with an odd number of points",
+   "faulty_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1"
+   },
+   "fixed_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.0"
+   },
+   "fixed_label": "1.15.0",
+   "rediscovered_seeds": 0,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "inputs_before_first_failure": [],
+   "counterexample_lengths": [],
+   "seconds": 161.0,
+   "faulty_runs": [
+    {
+     "fht": {
+      "seconds": 29.4,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 29.6,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 25.2,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "fht": {
+      "seconds": 25.6,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 26.0,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "fht": {
+      "seconds": 23.9,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-decimate-complex-zeros",
+   "library": "scipy",
+   "function": "decimate",
+   "title": "decimate checks the poles twice, not the zeros",
+   "refs": [
+    "scipy/scipy#17881"
+   ],
+   "fix_commit": "8e2ddfdfe3",
+   "ours": false,
+   "trigger": "a dlti filter with real poles and complex zeros",
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
+   },
+   "fixed_label": "nightly",
+   "rediscovered_seeds": 0,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "inputs_before_first_failure": [],
+   "counterexample_lengths": [],
+   "seconds": 266.1,
+   "faulty_runs": [
+    {
+     "decimate": {
+      "seconds": 48.8,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 46.5,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 41.3,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "decimate": {
+      "seconds": 41.8,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 43.6,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 42.3,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "long_checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-shorttimefft-padding",
+   "library": "scipy",
+   "function": "ShortTimeFFT",
+   "title": "ShortTimeFFT pads short signal slices wrongly",
+   "refs": [
+    "scipy/scipy#26418"
+   ],
+   "fix_commit": "a11c360740",
+   "ours": false,
+   "trigger": "a slice whose padded part is longer than the signal part (short signals or slices)",
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
+   },
+   "fixed_label": "nightly",
+   "rediscovered_seeds": 0,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "inputs_before_first_failure": [],
+   "counterexample_lengths": [],
+   "seconds": 271.5,
+   "faulty_runs": [
+    {
+     "ShortTimeFFT": {
+      "seconds": 49.6,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "ShortTimeFFT": {
+      "seconds": 46.5,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "ShortTimeFFT": {
+      "seconds": 38.5,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "ShortTimeFFT": {
+      "seconds": 48.7,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "ShortTimeFFT": {
+      "seconds": 46.3,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "ShortTimeFFT": {
+      "seconds": 39.9,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "librosa-stft-large-window",
+   "library": "librosa",
+   "function": "librosa.stft",
+   "title": "stft fails for large window sizes",
+   "refs": [
+    "librosa/librosa#1094"
+   ],
+   "fix_commit": "a391b30",
+   "ours": false,
+   "trigger": "n_fft so large that one frame exceeds librosa's memory block (n_fft above about 2^15)",
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.7.2"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.8.0"
+   },
+   "fixed_label": "0.8.0",
+   "rediscovered_seeds": 0,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": false,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "inputs_before_first_failure": [],
+   "counterexample_lengths": [],
+   "seconds": 209.4,
+   "faulty_runs": [
+    {
+     "stft": {
+      "seconds": 36.5,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "stft": {
+      "seconds": 36.6,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "stft": {
+      "seconds": 35.2,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "stft": {
+      "seconds": 36.4,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "stft": {
+      "seconds": 31.1,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "stft": {
+      "seconds": 32.2,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "long_checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  }
+ ]
+}

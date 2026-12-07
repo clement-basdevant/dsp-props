@@ -1,0 +1,948 @@
+{
+ "examples": 200,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bugs": [
+  {
+   "key": "scipy-decimate-complex-zeros",
+   "refs": [
+    "scipy/scipy#17881"
+   ],
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
+   },
+   "rediscovered_seeds": 3,
+   "seeds": [
+    {
+     "seed": 0,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "linearity",
+       "examples_tried": 5,
+       "counterexample_length": 15,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "output length",
+       "examples_tried": 34,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "equivalence",
+       "examples_tried": 16,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "linearity",
+       "examples_tried": 5,
+       "counterexample_length": 15,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "output length",
+       "examples_tried": 34,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 1,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "output length",
+       "examples_tried": 169,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "periodic time invariance",
+       "examples_tried": 132,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "equivalence",
+       "examples_tried": 148,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "output length",
+       "examples_tried": 169,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "periodic time invariance",
+       "examples_tried": 132,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    },
+    {
+     "seed": 2,
+     "rediscovered": true,
+     "faulty_only": [
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "linearity",
+       "examples_tried": 62,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti)",
+       "relation": "output length",
+       "examples_tried": 184,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "equivalence",
+       "examples_tried": 109,
+       "counterexample_length": 17,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "linearity",
+       "examples_tried": 62,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      },
+      {
+       "operator": "decimate (complex dlti, documented reference)",
+       "relation": "output length",
+       "examples_tried": 184,
+       "counterexample_length": 1,
+       "message": "ValueError: Array contains complex value with no matching conjugate."
+      }
+     ],
+     "both": [],
+     "fixed_only": []
+    }
+   ],
+   "seconds": 137.4,
+   "faulty_runs": [
+    {
+     "decimate (complex dlti)": {
+      "seconds": 14.2,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "linearity": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 5,
+        "counterexample_length": 15,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          [
+           {
+            "N": 15,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 15
+           },
+           {
+            "N": 15,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 15
+           }
+          ],
+          1.0,
+          1.0
+         ]
+        ]
+       },
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 34,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       }
+      }
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 20.2,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 16,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 2,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 2,
+            "samples": [
+             0.5,
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         {
+          "N": 1,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 1,
+          "samples": [
+           1.0
+          ]
+         }
+        ]
+       },
+       "linearity": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 5,
+        "counterexample_length": 15,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          [
+           {
+            "N": 15,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 15
+           },
+           {
+            "N": 15,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 15
+           }
+          ],
+          1.0,
+          1.0
+         ]
+        ]
+       },
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 34,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       }
+      }
+     }
+    },
+    {
+     "decimate (complex dlti)": {
+      "seconds": 9.4,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 169,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 2,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 2,
+            "samples": [
+             0.5,
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       },
+       "periodic time invariance": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 132,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          {
+           "N": 1,
+           "dtype": "float64",
+           "max_abs": 1.0,
+           "nonzero": 1,
+           "samples": [
+            1.0
+           ]
+          },
+          4
+         ]
+        ]
+       }
+      }
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 15.6,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 148,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         {
+          "N": 1,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 1,
+          "samples": [
+           1.0
+          ]
+         }
+        ]
+       },
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 169,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 2,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 2,
+            "samples": [
+             0.5,
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       },
+       "periodic time invariance": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 132,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          {
+           "N": 1,
+           "dtype": "float64",
+           "max_abs": 1.0,
+           "nonzero": 1,
+           "samples": [
+            1.0
+           ]
+          },
+          4
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "decimate (complex dlti)": {
+      "seconds": 11.8,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "linearity": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 62,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          [
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1,
+            "samples": [
+             1.0
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1,
+            "samples": [
+             1.0
+            ]
+           }
+          ],
+          1.0,
+          2.0
+         ]
+        ]
+       },
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 184,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 2,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 2,
+            "samples": [
+             0.5,
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       }
+      }
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 16.6,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {
+       "equivalence": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 109,
+        "counterexample_length": 17,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         {
+          "N": 17,
+          "dtype": "float64",
+          "max_abs": 1.0,
+          "nonzero": 17
+         }
+        ]
+       },
+       "linearity": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 62,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         [
+          [
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1,
+            "samples": [
+             1.0
+            ]
+           },
+           {
+            "N": 1,
+            "dtype": "float64",
+            "max_abs": 1.0,
+            "nonzero": 1,
+            "samples": [
+             1.0
+            ]
+           }
+          ],
+          1.0,
+          2.0
+         ]
+        ]
+       },
+       "output length": {
+        "message": "ValueError: Array contains complex value with no matching conjugate.",
+        "examples_tried": 184,
+        "counterexample_length": 1,
+        "counterexample": [
+         [
+          2,
+          [
+           {
+            "N": 1,
+            "dtype": "complex128",
+            "max_abs": 0.5,
+            "nonzero": 1,
+            "samples": [
+             {
+              "re": 0.2701511529340699,
+              "im": 0.42073549240394825
+             }
+            ]
+           },
+           {
+            "N": 2,
+            "dtype": "float64",
+            "max_abs": 0.5,
+            "nonzero": 2,
+            "samples": [
+             0.5,
+             0.5
+            ]
+           },
+           1.0
+          ]
+         ],
+         1
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "decimate (complex dlti)": {
+      "seconds": 12.7,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 13.8,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate (complex dlti)": {
+      "seconds": 4.7,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 6.4,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate (complex dlti)": {
+      "seconds": 4.4,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     },
+     "decimate (complex dlti, documented reference)": {
+      "seconds": 5.7,
+      "checked": [
+       "equivalence",
+       "linearity",
+       "output length",
+       "periodic time invariance"
+      ],
+      "failures": {}
+     }
+    }
+   ]
+  }
+ ]
+}
