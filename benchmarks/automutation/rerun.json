@@ -1,0 +1,5749 @@
+{
+ "scipy": "1.18.1",
+ "summary": {
+  "null": {
+   "mutants": 1,
+   "upstream": 1,
+   "dsp_fast": 1,
+   "dsp_default": 1,
+   "both": 1,
+   "upstream_only": 0,
+   "dsp_only": 0,
+   "neither": 0
+  },
+  "all": {
+   "mutants": 702,
+   "upstream": 551,
+   "dsp_fast": 398,
+   "dsp_default": 399,
+   "both": 374,
+   "upstream_only": 177,
+   "dsp_only": 25,
+   "neither": 126
+  },
+  "decimate": {
+   "mutants": 121,
+   "upstream": 95,
+   "dsp_fast": 71,
+   "dsp_default": 71,
+   "both": 69,
+   "upstream_only": 26,
+   "dsp_only": 2,
+   "neither": 24
+  },
+  "hilbert": {
+   "mutants": 93,
+   "upstream": 60,
+   "dsp_fast": 77,
+   "dsp_default": 77,
+   "both": 54,
+   "upstream_only": 6,
+   "dsp_only": 23,
+   "neither": 10
+  },
+  "resample": {
+   "mutants": 281,
+   "upstream": 240,
+   "dsp_fast": 157,
+   "dsp_default": 157,
+   "both": 157,
+   "upstream_only": 83,
+   "dsp_only": 0,
+   "neither": 41
+  },
+  "resample_poly": {
+   "mutants": 206,
+   "upstream": 155,
+   "dsp_fast": 92,
+   "dsp_default": 93,
+   "both": 93,
+   "upstream_only": 62,
+   "dsp_only": 0,
+   "neither": 51
+  }
+ },
+ "previous_summary": {
+  "null": {
+   "mutants": 1,
+   "upstream": 1,
+   "dsp_fast": 1,
+   "dsp_default": 1,
+   "both": 1,
+   "upstream_only": 0,
+   "dsp_only": 0,
+   "neither": 0
+  },
+  "all": {
+   "mutants": 702,
+   "upstream": 551,
+   "dsp_fast": 398,
+   "dsp_default": 399,
+   "both": 374,
+   "upstream_only": 177,
+   "dsp_only": 25,
+   "neither": 126
+  },
+  "decimate": {
+   "mutants": 121,
+   "upstream": 95,
+   "dsp_fast": 71,
+   "dsp_default": 71,
+   "both": 69,
+   "upstream_only": 26,
+   "dsp_only": 2,
+   "neither": 24
+  },
+  "hilbert": {
+   "mutants": 93,
+   "upstream": 60,
+   "dsp_fast": 77,
+   "dsp_default": 77,
+   "both": 54,
+   "upstream_only": 6,
+   "dsp_only": 23,
+   "neither": 10
+  },
+  "resample": {
+   "mutants": 281,
+   "upstream": 240,
+   "dsp_fast": 157,
+   "dsp_default": 157,
+   "both": 157,
+   "upstream_only": 83,
+   "dsp_only": 0,
+   "neither": 41
+  },
+  "resample_poly": {
+   "mutants": 206,
+   "upstream": 155,
+   "dsp_fast": 92,
+   "dsp_default": 93,
+   "both": 93,
+   "upstream_only": 62,
+   "dsp_only": 0,
+   "neither": 51
+  }
+ },
+ "changed": [],
+ "errors": 0,
+ "seconds": 3890,
+ "mutants": [
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_Not",
+   "occurrence": 0,
+   "function": null,
+   "line": 12,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 98,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 99,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 531,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 29,
+   "function": "decimate",
+   "line": 624,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 624,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 30,
+   "function": "decimate",
+   "line": 628,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_Not",
+   "occurrence": 2,
+   "function": "decimate",
+   "line": 628,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 2,
+   "function": "decimate",
+   "line": 629,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 31,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 633,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 32,
+   "function": "decimate",
+   "line": 634,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Is_IsNot",
+   "occurrence": 2,
+   "function": "decimate",
+   "line": 634,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 100,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 101,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 635,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 102,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 103,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 636,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 104,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 105,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 106,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 107,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 108,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 109,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 14,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 637,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 9,
+   "function": "decimate",
+   "line": 640,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 641,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 33,
+   "function": "decimate",
+   "line": 642,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Is_IsNot",
+   "occurrence": 3,
+   "function": "decimate",
+   "line": 642,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 110,
+   "function": "decimate",
+   "line": 643,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 111,
+   "function": "decimate",
+   "line": 643,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 112,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 113,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 114,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 115,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 5,
+   "function": "decimate",
+   "line": 644,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 34,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 116,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 117,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 118,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 119,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 648,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 3,
+   "function": "decimate",
+   "line": 654,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 4,
+   "function": "decimate",
+   "line": 655,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceFalseWithTrue",
+   "occurrence": 0,
+   "function": "decimate",
+   "line": 657,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 8,
+   "function": "decimate",
+   "line": 661,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 667,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 667,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 667,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 667,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 35,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 7,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 11,
+   "function": "decimate",
+   "line": 669,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 670,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 670,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 670,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 6,
+   "function": "decimate",
+   "line": 670,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 36,
+   "function": "decimate",
+   "line": 671,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 120,
+   "function": "decimate",
+   "line": 672,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 121,
+   "function": "decimate",
+   "line": 672,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 15,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 15,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 15,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 15,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 10,
+   "function": "decimate",
+   "line": 676,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 122,
+   "function": "decimate",
+   "line": 677,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 123,
+   "function": "decimate",
+   "line": 677,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 37,
+   "function": "decimate",
+   "line": 681,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 38,
+   "function": "decimate",
+   "line": 682,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 39,
+   "function": "decimate",
+   "line": 687,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 124,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 125,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 9,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 9,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 9,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 9,
+   "function": "hilbert",
+   "line": 697,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 40,
+   "function": "hilbert",
+   "line": 798,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 41,
+   "function": "hilbert",
+   "line": 801,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Is_IsNot",
+   "occurrence": 4,
+   "function": "hilbert",
+   "line": 801,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 42,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 126,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 127,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_LtE_Eq",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_LtE_Gt",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_LtE_GtE",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_LtE_Lt",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_LtE_NotEq",
+   "occurrence": 0,
+   "function": "hilbert",
+   "line": 803,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 128,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 129,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 10,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 10,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 10,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 10,
+   "function": "hilbert",
+   "line": 807,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 43,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 130,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 131,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 132,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 133,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 808,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 134,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 135,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 136,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 137,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 138,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 139,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 809,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 140,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 141,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 142,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 143,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 144,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 145,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 16,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 16,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 16,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 16,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 12,
+   "function": "hilbert",
+   "line": 810,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 146,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 147,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 148,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 149,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 150,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 151,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 152,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 153,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 17,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 17,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 17,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 17,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 13,
+   "function": "hilbert",
+   "line": 812,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 154,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 155,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 156,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 157,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 158,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 159,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 18,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 18,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 18,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 18,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 14,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 14,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 14,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 14,
+   "function": "hilbert",
+   "line": 813,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 160,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 161,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 11,
+   "function": "hilbert",
+   "line": 815,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 14,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 14,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 253,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 258,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 259,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 260,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 261,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 261,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 261,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 261,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 8,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 9,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 10,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 11,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 263,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 265,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Is_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 265,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 270,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 271,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 273,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceAndWithOr",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_Not",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 278,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 280,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 280,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 12,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 13,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 281,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 14,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 15,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 16,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 17,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 282,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 18,
+   "function": "resample",
+   "line": 283,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 19,
+   "function": "resample",
+   "line": 283,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 20,
+   "function": "resample",
+   "line": 283,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 21,
+   "function": "resample",
+   "line": 283,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 22,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 23,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 24,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 25,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceAndWithOr",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 286,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 26,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 27,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 28,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 29,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 30,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 31,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 287,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 288,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 8,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 290,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 9,
+   "function": "resample",
+   "line": 291,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 291,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 292,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 32,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 33,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 293,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 10,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 295,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 0,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 296,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 11,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 34,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 35,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 36,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 37,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 297,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 12,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 298,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 38,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 39,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 40,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 41,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 299,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 300,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 42,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 43,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 44,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 45,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 301,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 46,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 47,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 48,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 49,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 5,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 6,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 302,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 303,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 13,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 50,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 51,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 305,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 52,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 53,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_Delete_USub",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Invert",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_Not",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceUnaryOperator_USub_UAdd",
+   "occurrence": 7,
+   "function": "resample",
+   "line": 306,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 14,
+   "function": "resample",
+   "line": 307,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 307,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 54,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 55,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 56,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 57,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 58,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 59,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 4,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 1,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 2,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 3,
+   "function": "resample",
+   "line": 308,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 60,
+   "function": "resample_poly",
+   "line": 312,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 61,
+   "function": "resample_poly",
+   "line": 312,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 62,
+   "function": "resample_poly",
+   "line": 312,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 63,
+   "function": "resample_poly",
+   "line": 312,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 15,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 439,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 16,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 441,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 17,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 64,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 65,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 66,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 67,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 0,
+   "function": "resample_poly",
+   "line": 445,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 18,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceAndWithOr",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_IsNot_Is",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Eq",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Gt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_GtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Is",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_IsNot",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_Lt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_NotEq_LtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 447,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 19,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 68,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 69,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 456,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 457,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 459,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 459,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 459,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 459,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 460,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 20,
+   "function": "resample_poly",
+   "line": 462,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceOrWithAnd",
+   "occurrence": 1,
+   "function": "resample_poly",
+   "line": 462,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 463,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 21,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 70,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 71,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Eq",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_GtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_Lt",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_LtE",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+   "occurrence": 2,
+   "function": "resample_poly",
+   "line": 464,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 72,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 73,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 74,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 75,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 466,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 76,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 77,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Add",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_FloorDiv",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Mul",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Div_Sub",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 471,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 78,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 79,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 472,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 22,
+   "function": "resample_poly",
+   "line": 473,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 80,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 81,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 82,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 83,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 474,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 84,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 85,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 86,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 87,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 477,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 483,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 88,
+   "function": "resample_poly",
+   "line": 484,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 89,
+   "function": "resample_poly",
+   "line": 484,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 8,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Add",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Div",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Mul",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_FloorDiv_Sub",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 485,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 23,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "timeout",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 90,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 91,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 9,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 10,
+   "function": "resample_poly",
+   "line": 487,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 11,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Eq",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Gt",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "timeout",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_GtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "timeout",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_Is",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_IsNot",
+   "occurrence": 4,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "timeout",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_LtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Lt_NotEq",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 488,
+   "dsp_fast": "timeout",
+   "dsp_default": "timeout"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 92,
+   "function": "resample_poly",
+   "line": 489,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 93,
+   "function": "resample_poly",
+   "line": 489,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 12,
+   "function": "resample_poly",
+   "line": 492,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 12,
+   "function": "resample_poly",
+   "line": 492,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 12,
+   "function": "resample_poly",
+   "line": 492,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 12,
+   "function": "resample_poly",
+   "line": 492,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 94,
+   "function": "resample_poly",
+   "line": 501,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 95,
+   "function": "resample_poly",
+   "line": 501,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 24,
+   "function": "resample_poly",
+   "line": 502,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceTrueWithFalse",
+   "occurrence": 5,
+   "function": "resample_poly",
+   "line": 503,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 25,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Gt",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_GtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Is",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_IsNot",
+   "occurrence": 3,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_Lt",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_LtE",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Eq_NotEq",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 506,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 26,
+   "function": "resample_poly",
+   "line": 507,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceComparisonOperator_Is_IsNot",
+   "occurrence": 1,
+   "function": "resample_poly",
+   "line": 507,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 96,
+   "function": "resample_poly",
+   "line": 508,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/NumberReplacer",
+   "occurrence": 97,
+   "function": "resample_poly",
+   "line": 508,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Div",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_FloorDiv",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Mul",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Add_Sub",
+   "occurrence": 13,
+   "function": "resample_poly",
+   "line": 512,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 27,
+   "function": "resample_poly",
+   "line": 515,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Add",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Div",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_FloorDiv",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Sub_Mul",
+   "occurrence": 6,
+   "function": "resample_poly",
+   "line": 516,
+   "dsp_fast": "survived",
+   "dsp_default": "survived"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Add",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 520,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Div",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 520,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_FloorDiv",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 520,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/ReplaceBinaryOperator_Mul_Sub",
+   "occurrence": 7,
+   "function": "resample_poly",
+   "line": 520,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  },
+  {
+   "operator": "core/AddNot",
+   "occurrence": 28,
+   "function": "resample_poly",
+   "line": 525,
+   "dsp_fast": "killed",
+   "dsp_default": "killed"
+  }
+ ],
+ "note": "dsp-props outcomes rerun on main after ideas 1.1-1.5 (PRs #39-#44); upstream outcomes from results.json"
+}

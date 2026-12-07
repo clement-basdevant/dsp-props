@@ -86,11 +86,11 @@
     1,
     1
    ],
-   "seconds": 32.1,
+   "seconds": 29.2,
    "faulty_runs": [
     {
      "upfirdn": {
-      "seconds": 7.3,
+      "seconds": 5.8,
       "checked": [
        "linearity",
        "output length",
@@ -125,7 +125,7 @@
     },
     {
      "upfirdn": {
-      "seconds": 4.0,
+      "seconds": 3.1,
       "checked": [
        "linearity",
        "output length",
@@ -160,7 +160,7 @@
     },
     {
      "upfirdn": {
-      "seconds": 4.1,
+      "seconds": 3.0,
       "checked": [
        "linearity",
        "output length",
@@ -197,7 +197,7 @@
    "fixed_runs": [
     {
      "upfirdn": {
-      "seconds": 7.8,
+      "seconds": 6.4,
       "checked": [
        "linearity",
        "output length",
@@ -208,7 +208,7 @@
     },
     {
      "upfirdn": {
-      "seconds": 4.2,
+      "seconds": 2.9,
       "checked": [
        "linearity",
        "output length",
@@ -219,7 +219,7 @@
     },
     {
      "upfirdn": {
-      "seconds": 4.2,
+      "seconds": 3.0,
       "checked": [
        "linearity",
        "output length",
@@ -296,11 +296,11 @@
    ],
    "inputs_before_first_failure": [],
    "counterexample_lengths": [],
-   "seconds": 43.9,
+   "seconds": 41.1,
    "faulty_runs": [
     {
      "decimate": {
-      "seconds": 6.3,
+      "seconds": 5.1,
       "checked": [
        "linearity",
        "output length",
@@ -312,7 +312,7 @@
     },
     {
      "decimate": {
-      "seconds": 5.2,
+      "seconds": 3.8,
       "checked": [
        "linearity",
        "output length",
@@ -324,7 +324,7 @@
     },
     {
      "decimate": {
-      "seconds": 5.5,
+      "seconds": 3.8,
       "checked": [
        "linearity",
        "output length",
@@ -338,7 +338,7 @@
    "fixed_runs": [
     {
      "decimate": {
-      "seconds": 9.6,
+      "seconds": 9.5,
       "checked": [
        "linearity",
        "output length",
@@ -380,7 +380,7 @@
     },
     {
      "decimate": {
-      "seconds": 7.8,
+      "seconds": 7.2,
       "checked": [
        "linearity",
        "output length",
@@ -422,7 +422,7 @@
     },
     {
      "decimate": {
-      "seconds": 8.8,
+      "seconds": 7.9,
       "checked": [
        "linearity",
        "output length",
@@ -527,8 +527,8 @@
        "operator": "decimate",
        "relation": "linearity",
        "examples_tried": 52,
-       "counterexample_length": 31,
-       "message": "linearity: L2 error 3.456e-12 exceeds tolerance 2.917e-12 (N=4, ref norm 6.568e+00)"
+       "counterexample_length": 97,
+       "message": "linearity: L2 error 5.107e-11 exceeds tolerance 9.172e-12 (N=14, ref norm 1.085e+01)"
       }
      ],
      "both": [],
@@ -543,13 +543,13 @@
    "counterexample_lengths": [
     97,
     36,
-    31
+    97
    ],
-   "seconds": 46.0,
+   "seconds": 43.8,
    "faulty_runs": [
     {
      "decimate": {
-      "seconds": 10.0,
+      "seconds": 8.9,
       "checked": [
        "linearity",
        "output length",
@@ -591,7 +591,7 @@
     },
     {
      "decimate": {
-      "seconds": 8.0,
+      "seconds": 6.8,
       "checked": [
        "linearity",
        "output length",
@@ -633,7 +633,7 @@
     },
     {
      "decimate": {
-      "seconds": 8.9,
+      "seconds": 8.1,
       "checked": [
        "linearity",
        "output length",
@@ -642,27 +642,27 @@
       ],
       "failures": {
        "linearity": {
-        "message": "linearity: L2 error 3.456e-12 exceeds tolerance 2.917e-12 (N=4, ref norm 6.568e+00)",
+        "message": "linearity: L2 error 5.107e-11 exceeds tolerance 9.172e-12 (N=14, ref norm 1.085e+01)",
         "examples_tried": 52,
-        "counterexample_length": 31,
+        "counterexample_length": 97,
         "counterexample": [
          [
-          8,
+          7,
           "'dlti-fir'"
          ],
          [
           [
            {
-            "N": 31,
+            "N": 97,
             "dtype": "float64",
             "max_abs": 1.0,
             "nonzero": 1
            },
            {
-            "N": 31,
+            "N": 97,
             "dtype": "float64",
             "max_abs": 1.0,
-            "nonzero": 31
+            "nonzero": 97
            }
           ],
           1.0,
@@ -677,7 +677,7 @@
    "fixed_runs": [
     {
      "decimate": {
-      "seconds": 6.7,
+      "seconds": 5.7,
       "checked": [
        "linearity",
        "output length",
@@ -689,7 +689,7 @@
     },
     {
      "decimate": {
-      "seconds": 5.6,
+      "seconds": 4.5,
       "checked": [
        "linearity",
        "output length",
@@ -701,7 +701,7 @@
     },
     {
      "decimate": {
-      "seconds": 6.0,
+      "seconds": 4.3,
       "checked": [
        "linearity",
        "output length",
@@ -794,11 +794,11 @@
     2,
     2
    ],
-   "seconds": 56.8,
+   "seconds": 50.8,
    "faulty_runs": [
     {
      "dst": {
-      "seconds": 8.7,
+      "seconds": 6.7,
       "checked": [
        "linearity",
        "parseval",
@@ -831,7 +831,7 @@
     },
     {
      "dst": {
-      "seconds": 8.4,
+      "seconds": 6.6,
       "checked": [
        "linearity",
        "parseval",
@@ -864,7 +864,7 @@
     },
     {
      "dst": {
-      "seconds": 8.5,
+      "seconds": 7.5,
       "checked": [
        "linearity",
        "parseval",
@@ -899,7 +899,7 @@
    "fixed_runs": [
     {
      "dst": {
-      "seconds": 10.4,
+      "seconds": 8.1,
       "checked": [
        "linearity",
        "parseval",
@@ -910,7 +910,7 @@
     },
     {
      "dst": {
-      "seconds": 10.0,
+      "seconds": 8.2,
       "checked": [
        "linearity",
        "parseval",
@@ -921,7 +921,7 @@
     },
     {
      "dst": {
-      "seconds": 10.1,
+      "seconds": 7.9,
       "checked": [
        "linearity",
        "parseval",
@@ -980,11 +980,11 @@
    ],
    "inputs_before_first_failure": [],
    "counterexample_lengths": [],
-   "seconds": 21.1,
+   "seconds": 21.6,
    "faulty_runs": [
     {
      "fht": {
-      "seconds": 3.6,
+      "seconds": 3.0,
       "checked": [
        "linearity",
        "inversibility"
@@ -994,7 +994,7 @@
     },
     {
      "fht": {
-      "seconds": 3.2,
+      "seconds": 2.4,
       "checked": [
        "linearity",
        "inversibility"
@@ -1004,7 +1004,7 @@
     },
     {
      "fht": {
-      "seconds": 3.4,
+      "seconds": 2.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -1016,7 +1016,7 @@
    "fixed_runs": [
     {
      "fht": {
-      "seconds": 3.7,
+      "seconds": 3.5,
       "checked": [
        "linearity",
        "inversibility"
@@ -1026,7 +1026,7 @@
     },
     {
      "fht": {
-      "seconds": 3.2,
+      "seconds": 2.8,
       "checked": [
        "linearity",
        "inversibility"
@@ -1036,7 +1036,7 @@
     },
     {
      "fht": {
-      "seconds": 3.1,
+      "seconds": 3.0,
       "checked": [
        "linearity",
        "inversibility"
@@ -1117,11 +1117,11 @@
     2,
     2
    ],
-   "seconds": 54.1,
+   "seconds": 51.1,
    "faulty_runs": [
     {
      "resample": {
-      "seconds": 11.2,
+      "seconds": 10.5,
       "checked": [
        "linearity",
        "inversibility"
@@ -1156,7 +1156,7 @@
     },
     {
      "resample": {
-      "seconds": 10.3,
+      "seconds": 9.7,
       "checked": [
        "linearity",
        "inversibility"
@@ -1191,7 +1191,7 @@
     },
     {
      "resample": {
-      "seconds": 8.2,
+      "seconds": 6.8,
       "checked": [
        "linearity",
        "inversibility"
@@ -1203,7 +1203,7 @@
    "fixed_runs": [
     {
      "resample": {
-      "seconds": 8.3,
+      "seconds": 6.2,
       "checked": [
        "linearity",
        "inversibility"
@@ -1213,7 +1213,7 @@
     },
     {
      "resample": {
-      "seconds": 7.6,
+      "seconds": 5.9,
       "checked": [
        "linearity",
        "inversibility"
@@ -1223,7 +1223,7 @@
     },
     {
      "resample": {
-      "seconds": 6.9,
+      "seconds": 5.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -1252,7 +1252,7 @@
    "fixed_versions": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "2.0.0.dev0+git20261116.287d3f4"
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
    },
    "fixed_label": "nightly",
    "rediscovered_seeds": 3,
@@ -1313,11 +1313,11 @@
     1,
     1
    ],
-   "seconds": 22.1,
+   "seconds": 31.8,
    "faulty_runs": [
     {
      "lfilter (streaming)": {
-      "seconds": 6.1,
+      "seconds": 5.6,
       "checked": [
        "block invariance"
       ],
@@ -1368,7 +1368,7 @@
     },
     {
      "lfilter (streaming)": {
-      "seconds": 1.6,
+      "seconds": 1.1,
       "checked": [
        "block invariance"
       ],
@@ -1419,7 +1419,7 @@
     },
     {
      "lfilter (streaming)": {
-      "seconds": 0.7,
+      "seconds": 0.5,
       "checked": [
        "block invariance"
       ],
@@ -1472,7 +1472,7 @@
    "fixed_runs": [
     {
      "lfilter (streaming)": {
-      "seconds": 7.3,
+      "seconds": 6.3,
       "checked": [
        "block invariance"
       ],
@@ -1481,7 +1481,7 @@
     },
     {
      "lfilter (streaming)": {
-      "seconds": 2.2,
+      "seconds": 1.4,
       "checked": [
        "block invariance"
       ],
@@ -1490,7 +1490,7 @@
     },
     {
      "lfilter (streaming)": {
-      "seconds": 2.0,
+      "seconds": 1.9,
       "checked": [
        "block invariance"
       ],
@@ -1519,7 +1519,7 @@
    "fixed_versions": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "2.0.0.dev0+git20261116.287d3f4"
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
    },
    "fixed_label": "nightly",
    "rediscovered_seeds": 3,
@@ -1580,11 +1580,11 @@
     1,
     1
    ],
-   "seconds": 26.3,
+   "seconds": 24.2,
    "faulty_runs": [
     {
      "sosfilt (streaming)": {
-      "seconds": 9.3,
+      "seconds": 7.8,
       "checked": [
        "block invariance"
       ],
@@ -1597,6 +1597,10 @@
          {
           "N": 6,
           "dtype": "float64",
+          "shape": [
+           1,
+           6
+          ],
           "max_abs": 1.0,
           "nonzero": 2,
           "samples": [
@@ -1642,6 +1646,10 @@
          {
           "N": 6,
           "dtype": "float64",
+          "shape": [
+           1,
+           6
+          ],
           "max_abs": 1.0,
           "nonzero": 2,
           "samples": [
@@ -1674,7 +1682,7 @@
     },
     {
      "sosfilt (streaming)": {
-      "seconds": 0.4,
+      "seconds": 0.3,
       "checked": [
        "block invariance"
       ],
@@ -1687,6 +1695,10 @@
          {
           "N": 6,
           "dtype": "float64",
+          "shape": [
+           1,
+           6
+          ],
           "max_abs": 1.0,
           "nonzero": 2,
           "samples": [
@@ -1721,7 +1733,7 @@
    "fixed_runs": [
     {
      "sosfilt (streaming)": {
-      "seconds": 9.9,
+      "seconds": 10.3,
       "checked": [
        "block invariance"
       ],
@@ -1730,7 +1742,7 @@
     },
     {
      "sosfilt (streaming)": {
-      "seconds": 2.2,
+      "seconds": 1.8,
       "checked": [
        "block invariance"
       ],
@@ -1739,7 +1751,7 @@
     },
     {
      "sosfilt (streaming)": {
-      "seconds": 2.0,
+      "seconds": 1.9,
       "checked": [
        "block invariance"
       ],
@@ -1767,7 +1779,7 @@
    "fixed_versions": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "2.0.0.dev0+git20261116.287d3f4"
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
    },
    "fixed_label": "nightly",
    "rediscovered_seeds": 0,
@@ -1796,58 +1808,8 @@
    ],
    "inputs_before_first_failure": [],
    "counterexample_lengths": [],
-   "seconds": 36.9,
+   "seconds": 30.1,
    "faulty_runs": [
-    {
-     "decimate": {
-      "seconds": 6.4,
-      "checked": [
-       "linearity",
-       "output length",
-       "periodic time invariance",
-       "DC gain"
-      ],
-      "failures": {}
-     }
-    },
-    {
-     "decimate": {
-      "seconds": 5.4,
-      "checked": [
-       "linearity",
-       "output length",
-       "periodic time invariance",
-       "DC gain"
-      ],
-      "failures": {}
-     }
-    },
-    {
-     "decimate": {
-      "seconds": 5.7,
-      "checked": [
-       "linearity",
-       "output length",
-       "periodic time invariance",
-       "DC gain"
-      ],
-      "failures": {}
-     }
-    }
-   ],
-   "fixed_runs": [
-    {
-     "decimate": {
-      "seconds": 6.4,
-      "checked": [
-       "linearity",
-       "output length",
-       "periodic time invariance",
-       "DC gain"
-      ],
-      "failures": {}
-     }
-    },
     {
      "decimate": {
       "seconds": 5.3,
@@ -1862,7 +1824,57 @@
     },
     {
      "decimate": {
-      "seconds": 5.2,
+      "seconds": 3.7,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 4.8,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    }
+   ],
+   "fixed_runs": [
+    {
+     "decimate": {
+      "seconds": 5.1,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 4.6,
+      "checked": [
+       "linearity",
+       "output length",
+       "periodic time invariance",
+       "DC gain"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "decimate": {
+      "seconds": 4.6,
       "checked": [
        "linearity",
        "output length",
@@ -1893,7 +1905,7 @@
    "fixed_versions": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "2.0.0.dev0+git20261116.287d3f4"
+    "scipy": "2.0.0.dev0+git20261201.9542bb9"
    },
    "fixed_label": "nightly",
    "rediscovered_seeds": 0,
@@ -1922,11 +1934,11 @@
    ],
    "inputs_before_first_failure": [],
    "counterexample_lengths": [],
-   "seconds": 32.2,
+   "seconds": 29.0,
    "faulty_runs": [
     {
      "ShortTimeFFT": {
-      "seconds": 6.6,
+      "seconds": 6.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -1936,7 +1948,7 @@
     },
     {
      "ShortTimeFFT": {
-      "seconds": 4.4,
+      "seconds": 4.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -1946,7 +1958,7 @@
     },
     {
      "ShortTimeFFT": {
-      "seconds": 4.2,
+      "seconds": 3.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -1958,7 +1970,7 @@
    "fixed_runs": [
     {
      "ShortTimeFFT": {
-      "seconds": 6.5,
+      "seconds": 6.1,
       "checked": [
        "linearity",
        "inversibility"
@@ -1968,7 +1980,7 @@
     },
     {
      "ShortTimeFFT": {
-      "seconds": 4.2,
+      "seconds": 3.5,
       "checked": [
        "linearity",
        "inversibility"
@@ -1978,7 +1990,7 @@
     },
     {
      "ShortTimeFFT": {
-      "seconds": 4.0,
+      "seconds": 3.6,
       "checked": [
        "linearity",
        "inversibility"
@@ -2155,11 +2167,11 @@
     127,
     2
    ],
-   "seconds": 20.0,
+   "seconds": 24.2,
    "faulty_runs": [
     {
      "preemphasis": {
-      "seconds": 2.6,
+      "seconds": 2.7,
       "checked": [
        "linearity",
        "time invariance",
@@ -2234,7 +2246,7 @@
       }
      },
      "preemphasis (streaming)": {
-      "seconds": 0.4,
+      "seconds": 0.5,
       "checked": [
        "block invariance"
       ],
@@ -2266,7 +2278,7 @@
     },
     {
      "preemphasis": {
-      "seconds": 2.5,
+      "seconds": 2.1,
       "checked": [
        "linearity",
        "time invariance",
@@ -2337,7 +2349,7 @@
       }
      },
      "preemphasis (streaming)": {
-      "seconds": 0.6,
+      "seconds": 0.4,
       "checked": [
        "block invariance"
       ],
@@ -2369,7 +2381,7 @@
     },
     {
      "preemphasis": {
-      "seconds": 3.0,
+      "seconds": 2.5,
       "checked": [
        "linearity",
        "time invariance",
@@ -2445,7 +2457,7 @@
       }
      },
      "preemphasis (streaming)": {
-      "seconds": 0.5,
+      "seconds": 0.6,
       "checked": [
        "block invariance"
       ],
@@ -2479,7 +2491,7 @@
    "fixed_runs": [
     {
      "preemphasis": {
-      "seconds": 2.4,
+      "seconds": 2.1,
       "checked": [
        "linearity",
        "time invariance",
@@ -2574,7 +2586,7 @@
     },
     {
      "preemphasis": {
-      "seconds": 2.3,
+      "seconds": 2.0,
       "checked": [
        "linearity",
        "time invariance",
@@ -2637,7 +2649,7 @@
       }
      },
      "preemphasis (streaming)": {
-      "seconds": 0.5,
+      "seconds": 0.9,
       "checked": [
        "block invariance"
       ],
@@ -2669,7 +2681,7 @@
     },
     {
      "preemphasis": {
-      "seconds": 2.9,
+      "seconds": 2.6,
       "checked": [
        "linearity",
        "time invariance",
@@ -2734,7 +2746,7 @@
       }
      },
      "preemphasis (streaming)": {
-      "seconds": 0.5,
+      "seconds": 0.4,
       "checked": [
        "block invariance"
       ],
@@ -2816,11 +2828,11 @@
    ],
    "inputs_before_first_failure": [],
    "counterexample_lengths": [],
-   "seconds": 27.1,
+   "seconds": 26.1,
    "faulty_runs": [
     {
      "stft": {
-      "seconds": 6.4,
+      "seconds": 5.7,
       "checked": [
        "linearity",
        "inversibility"
@@ -2830,7 +2842,7 @@
     },
     {
      "stft": {
-      "seconds": 3.4,
+      "seconds": 4.0,
       "checked": [
        "linearity",
        "inversibility"
@@ -2840,7 +2852,7 @@
     },
     {
      "stft": {
-      "seconds": 3.5,
+      "seconds": 3.2,
       "checked": [
        "linearity",
        "inversibility"
@@ -2852,7 +2864,7 @@
    "fixed_runs": [
     {
      "stft": {
-      "seconds": 5.5,
+      "seconds": 4.8,
       "checked": [
        "linearity",
        "inversibility"
@@ -2862,7 +2874,7 @@
     },
     {
      "stft": {
-      "seconds": 3.5,
+      "seconds": 3.7,
       "checked": [
        "linearity",
        "inversibility"
@@ -2872,7 +2884,7 @@
     },
     {
      "stft": {
-      "seconds": 2.9,
+      "seconds": 3.0,
       "checked": [
        "linearity",
        "inversibility"
@@ -2985,11 +2997,11 @@
     5,
     2
    ],
-   "seconds": 12.9,
+   "seconds": 18.1,
    "faulty_runs": [
     {
      "deemphasis": {
-      "seconds": 1.0,
+      "seconds": 1.1,
       "checked": [
        "linearity",
        "inversibility"
@@ -3052,7 +3064,7 @@
     },
     {
      "deemphasis": {
-      "seconds": 1.5,
+      "seconds": 1.6,
       "checked": [
        "linearity",
        "inversibility"
@@ -3110,7 +3122,7 @@
     },
     {
      "deemphasis": {
-      "seconds": 1.1,
+      "seconds": 1.5,
       "checked": [
        "linearity",
        "inversibility"
@@ -3167,7 +3179,17 @@
    "fixed_runs": [
     {
      "deemphasis": {
-      "seconds": 2.7,
+      "seconds": 2.5,
+      "checked": [
+       "linearity",
+       "inversibility"
+      ],
+      "failures": {}
+     }
+    },
+    {
+     "deemphasis": {
+      "seconds": 2.3,
       "checked": [
        "linearity",
        "inversibility"
@@ -3178,16 +3200,6 @@
     {
      "deemphasis": {
       "seconds": 2.6,
-      "checked": [
-       "linearity",
-       "inversibility"
-      ],
-      "failures": {}
-     }
-    },
-    {
-     "deemphasis": {
-      "seconds": 2.5,
       "checked": [
        "linearity",
        "inversibility"

@@ -118,6 +118,10 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `rediscovery.counterexample_median` | 2 | `rediscovery.json` |
 | `rediscovery.found_seeds` | 20 | `rediscovery.json` |
 | `rediscovery.small_counterexamples` | 15 | `rediscovery.json` |
+| `rediscovery.nightly.bugs` | 5 | `rediscovery_nightly.json` |
+| `rediscovery.nightly.found` | 0 | `rediscovery_nightly.json` |
+| `rediscovery.complex.found` | 3 | `rediscovery_complex.json` |
+| `rediscovery.complex.first_inputs` | 5, 132, 62 | `rediscovery_complex.json` |
 | `automutation.mutants` | 701 | `automutation/summary.json` |
 | `automutation.upstream` | 550 | `automutation/summary.json` |
 | `automutation.dsp_default` | 398 | `automutation/summary.json` |
@@ -139,6 +143,8 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `automutation.dsp_fast` | 397 | `automutation/summary.json` |
 | `automutation.lines_upstream` | 185 | `automutation/summary.json` |
 | `automutation.lines_dsp` | 132 | `automutation/summary.json` |
+| `automutation.rerun.mutants` | 701 | `automutation/rerun.json` |
+| `automutation.rerun.changed` | 0 | `automutation/rerun.json` |
 | `equivalent.dsp_survivors` | 303 | `automutation/equivalent.json` |
 | `equivalent.dsp_survivors.documented` | 16 | `automutation/equivalent.json` |
 | `equivalent.dsp_survivors.documented_applicable` | 190 | `automutation/equivalent.json` |

@@ -1,6 +1,7 @@
 """Rediscovery campaign: do the relations find real bugs of past releases of DSP libraries?
 
 Usage: python benchmarks/rediscovery.py [--examples 200] [--seeds 0 1 2] [--only KEY] [--json out.json]
+       python benchmarks/rediscovery.py --profile nightly --json benchmarks/rediscovery_nightly.json
 
 For every bug of ``benchmarks/bugcorpus/corpus.py``, the declaration of the function is checked
 on the last release that has the bug and on the first one that fixes it (each installed with
@@ -49,7 +50,7 @@ def signal_length(example):
     return None
 
 
-def run_version(bug, env, examples, seeds, declarations=DECLARATIONS):
+def run_version(bug, env, examples, seeds, declarations=DECLARATIONS, profile=None):
     """Verify every declaration of the bug's function on one release; one entry per seed."""
     with Remote(env, SETUP[bug.library]) as remote:
         operators = declarations[bug.function](remote)
@@ -58,10 +59,13 @@ def run_version(bug, env, examples, seeds, declarations=DECLARATIONS):
             per_seed = {}
             for name, op in operators.items():
                 t0 = time.perf_counter()
-                report = dp.verify(op, max_examples=examples, seed=seed, raise_on_failure=False)
+                # a profile (idea 1.5: "nightly" adds long inputs) replaces the number of inputs
+                budget = {"profile": profile} if profile else {"max_examples": examples}
+                report = dp.verify(op, seed=seed, raise_on_failure=False, **budget)
                 per_seed[name] = {
                     "seconds": round(time.perf_counter() - t0, 1),
                     "checked": list(report.checked),
+                    "long_checked": list(report.long_checked),  # relations also run on long inputs
                     "failures": {f.relation: {"message": f.message[:300], "examples_tried": f.examples_tried,
                                               "counterexample_length": signal_length(f.example),
                                               "counterexample": dp.report.describe(f.example)}
@@ -94,6 +98,8 @@ def main():
     parser.add_argument("--examples", type=int, default=200)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--only", help="run the bugs whose key contains this text")
+    parser.add_argument("--profile", help="a cost profile instead of --examples (nightly: 2000 inputs "
+                        "then long ones); its results go apart, the campaign's score is the 200-input run")
     parser.add_argument("--json", type=pathlib.Path, default=ROOT / "benchmarks" / "rediscovery.json")
     args = parser.parse_args()
 
@@ -104,8 +110,8 @@ def main():
         t0 = time.perf_counter()
         print(f"{bug.key}: {bug.title}", flush=True)
         try:
-            v_bad, bad = run_version(bug, bug.faulty, args.examples, args.seeds)
-            v_good, good = run_version(bug, bug.fixed, args.examples, args.seeds)
+            v_bad, bad = run_version(bug, bug.faulty, args.examples, args.seeds, profile=args.profile)
+            v_good, good = run_version(bug, bug.fixed, args.examples, args.seeds, profile=args.profile)
         except Exception as exc:  # an environment that cannot be built is reported, not hidden
             print(f"  ERROR {type(exc).__name__}: {exc}", flush=True)
             rows[bug.key] = {"key": bug.key, "error": f"{type(exc).__name__}: {exc}"}
@@ -136,7 +142,8 @@ def main():
             for e in s["fixed_only"]:
                 print(f"    seed {s['seed']} fixed only: {e['operator']} / {e['relation']}: {e['message'][:120]}")
     ordered = [rows[b.key] for b in BUGS if b.key in rows]
-    args.json.write_text(json.dumps({"examples": args.examples, "seeds": args.seeds, "bugs": ordered},
+    budget = {"profile": args.profile} if args.profile else {"examples": args.examples}
+    args.json.write_text(json.dumps({**budget, "seeds": args.seeds, "bugs": ordered},
                                     indent=1, default=str) + "\n")
     done = [r for r in ordered if "error" not in r and not r["ours"]]
     print(f"\nRediscovered (at least one seed, our own reports excluded): "

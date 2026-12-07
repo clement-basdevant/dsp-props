@@ -113,15 +113,18 @@ error is above the declared bound only for filters of some length.
   a family would be written after reading the bug. Since idea 1.4, the parameter strategies draw
   complex filters in general (`iir_coefficients(complex_coefficients=True)`, with `output="zpk"`
   for `dlti`): any mix of real and complex poles and zeros, not this case alone. The declaration of
-  `corpus.py` is unchanged (it uses two fixed filters, `firwin` and `cheby1`), so this score stands;
-  a `decimate` declaration that draws its `dlti` from these strategies in the next run (idea 1.6)
-  will still be one written after reading the bug, and reported apart.
+  `corpus.py` is unchanged (it uses two fixed filters, `firwin` and `cheby1`), so this score stands.
+  A `decimate` declaration that draws its `dlti` from these strategies, written after reading the
+  bug, finds it on <!-- r:rediscovery.complex.found -->3<!-- /r -->/3 seeds (see
+  [the rerun](#rerun-after-ideas-11-to-15)).
 - **`ShortTimeFFT` padding.** The fault shows only with `p0`/`p1` slices whose padded part is longer
   than the signal part. SciPy's own regression test checks a consistency between slices, a
   metamorphic relation that dsp-props does not have yet ("slicing a transform commutes with slicing
   its input").
 - **`stft` with a large window.** The fault needs `n_fft` above about 2^15, where one frame exceeds
-  librosa's memory block. The declaration draws at most `max_n = 512` samples.
+  librosa's memory block. The declaration draws at most `max_n = 512` samples. The long inputs of
+  the `nightly` profile (idea 1.5) do not change this: they lengthen the signal, up to 2^16, but
+  `n_fft` is a parameter of the family, drawn up to 64 (see [the rerun](#rerun-after-ideas-11-to-15)).
 
 ## With a reference
 
@@ -165,6 +168,46 @@ The other misses are not faults of value that a reference would see with today's
 the `decimate` (b, a) miss is a loss of accuracy within the bound of the filter (`dp.calibrate`
 measures it), and the three others need inputs the declarations do not draw (complex zeros,
 `p0`/`p1` slices, windows above 2^15).
+
+## Rerun after ideas 1.1 to 1.5
+
+Idea 1.6 reran the campaign on the library after the equivalence relation (1.1), multichannel
+inputs (1.2), drawn options (1.3), complex filters (1.4) and long inputs in `nightly` (1.5), with the
+declarations of `corpus.py` unchanged. Three runs, each with the releases, seeds and criterion
+above:
+
+| Run | Declarations | Inputs per relation | Bugs found |
+| --- | --- | --- | --- |
+| The campaign, rerun | `corpus.py`, unchanged | 200 | <!-- r:rediscovery.found -->7<!-- /r --> of <!-- r:rediscovery.bugs -->12<!-- /r --> |
+| `nightly` profile, on the misses | `corpus.py`, unchanged | 2000, then 20 long inputs up to 2^16 | <!-- r:rediscovery.nightly.found -->0<!-- /r --> of <!-- r:rediscovery.nightly.bugs -->5<!-- /r --> |
+| Complex `dlti` filters (apart) | `bugcorpus/complex_filters.py`, written after reading the bug | 200 | `decimate` complex zeros, <!-- r:rediscovery.complex.found -->3<!-- /r -->/3 seeds |
+
+**The campaign.** Same score, same bugs, same relations, same first failing inputs. One shrunk
+counterexample differs (`decimate` `dlti`, seed 2: 97 samples instead of 31), which leaves the
+medians unchanged. Ideas 1.1 to 1.5 add relations and generators that a declaration must ask for
+(`reference=`, `axis=`, families over options, `complex_coefficients=True`); the frozen
+declarations ask for none of them, and the default draws did not change.
+
+**Long inputs.** `python benchmarks/rediscovery.py --profile nightly` on the five misses
+(`benchmarks/rediscovery_nightly.json`): every relation also ran on long inputs, and none of the
+misses is found. None of them depends on the signal length: the `decimate` (b, a) miss is within the
+filter's bound at any length, `fht` and `ShortTimeFFT` need a reference or a slicing relation, the
+complex zeros a complex filter, and `stft` a large `n_fft`, a parameter and not a length. The 1.10.0
+side of the `decimate` (b, a) pair fails linearity on the FIR `dlti` member, as at 200 inputs (the
+`dlti` bug, below), so there is no new false alarm.
+
+**Complex filters, apart.** `benchmarks/rediscovery_complex.py` runs two declarations of
+`decimate` whose `dlti` filter is drawn by `iir_coefficients(complex_coefficients=True, output="zpk")`,
+the general strategy of idea 1.4, with `q` from 2 to 8: one with the structural relations of
+`corpus.py` (minus the DC gain and the stopband, which a drawn filter does not have), one with the
+documented definition as reference too (`lfilter(b, a, x)[::q]`, since `zero_phase=False` filters with
+`lfilter`). On 1.18.1, every relation fails on the first input with real poles and a lone complex
+zero: `zpk2sos` raises "complex value with no matching conjugate", after
+<!-- r:rediscovery.complex.first_inputs -->5, 132, 62<!-- /r --> inputs. The shrunk filter is one pole
+at 0.5 and one complex zero, with `q = 2`. The nightly wheel passes every relation on the three
+seeds, so the declarations raise no false alarm. The fault is a crash, not a wrong value, so the
+structural relations are enough once the filter is drawn; the reference adds nothing here. Written
+after reading the bug, this does not change the campaign's score.
 
 ## Failures that are not the bug
 

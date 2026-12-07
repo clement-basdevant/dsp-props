@@ -180,6 +180,12 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   la campagne, rapportées à part. Deux défauts de SciPy 1.18.1 trouvés en route (SIGFPE de
   `upfirdn` en `reflect` sur un échantillon ; `decimate` + `dlti` strictement propre perd son retard avec `zero_phase=False`) :
   brouillons 7 et 8 de `papers/tickets-a-poster.md`.
+- Relance des deux campagnes (idée 1.6, après 1.1 à 1.5) : déclarations figées inchangées.
+  Mutation (`benchmarks/automutation/rerun.py`, côté dsp-props seul) : <!-- r:automutation.rerun.changed -->0<!-- /r --> résultat changé sur
+  <!-- r:automutation.rerun.mutants -->701<!-- /r -->, <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> ; les gains de 1.1 à 1.3 passent par des déclarations écrites après (rapportés à part).
+  Redécouverte : <!-- r:rediscovery.found -->7<!-- /r -->/<!-- r:rediscovery.bugs -->12<!-- /r -->, inchangé ; profil nightly sur les ratés : <!-- r:rediscovery.nightly.found -->0<!-- /r -->/<!-- r:rediscovery.nightly.bugs -->5<!-- /r --> (aucun raté ne dépend de N ;
+  `stft` demande un grand `n_fft`, un paramètre). À part, écrit après lecture du bug : `decimate` avec `dlti`
+  complexe tiré par la stratégie de 1.4 (`bugcorpus/complex_filters.py`) retrouve scipy#17881 <!-- r:rediscovery.complex.found -->3<!-- /r -->/3.
 - Changements récents (PR #7 à #10, fusionnées) :
   - #8 : la relation « transfer function » borne la queue tronquée de la réponse
     impulsionnelle (`tail_l1_bound`, solution de Lyapunov) au lieu de supposer 1e-17 ·
