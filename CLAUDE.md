@@ -29,7 +29,7 @@ Version 0.1.5 publiée sur PyPI (procédure : `RELEASING.md`). Plan de développ
 2. **Générateurs de signaux** (stratégies Hypothesis) : impulsions, constantes, sinusoïdes
    hors grille et quasi-Nyquist, paires de tons proches, signaux parcimonieux, bruit blanc ;
    longueurs pathologiques (1, 2, premiers, 2^k ± 1 : environ 15 % des longueurs tirées sur
-   200 exemples) ; amplitudes de 1e-100 à 1e100 (1, 1e-3, 1e3 en float32) ;
+   200 exemples ; au-delà de 512, 2^k ± 1 jusqu'à 65536 et grands premiers) ; amplitudes de 1e-100 à 1e100 (1, 1e-3, 1e3 en float32) ;
    découpages en blocs avec blocs vides et d'un échantillon.
 3. **Moteur de tolérance** : FFT en c · ε · log2 N, forme de la borne pire cas de Higham
    (2002, théorème 24.2 ; Schatzman 1996 montre une erreur quadratique moyenne en
@@ -69,7 +69,8 @@ ctypes.
 Plugin pytest (`dsp_props/pytest_plugin.py`, point d'entrée `pytest11`) : un opérateur déclaré
 dans un module de test (ou listé dans `dsp_props_operators`) devient un test par relation
 (`test_x.py::my_fft::parseval`). Profils de coût : `fast` (30 entrées), `default` (200),
-`nightly` (2000), par `--dsp-props-profile`, `--profile`, `profile=` ou `DSP_PROPS_PROFILE` ;
+`nightly` (2000, puis 20 entrées longues par relation, N de max_n à 2^16, pour les déclarations
+sans `max_n` explicite ; idée 1.5), par `--dsp-props-profile`, `--profile`, `profile=` ou `DSP_PROPS_PROFILE` ;
 un `max_examples` explicite l'emporte. Base d'exemples Hypothesis `.hypothesis/examples`
 rejouée en premier (inactive avec `seed=` ou `derandomize`). Tests de non-régression générés
 (`dsp_props/regression.py`) : `--dsp-props-regressions [DIR]`, `dsp-props check --regressions DIR`

@@ -110,6 +110,9 @@ class Report:
     examples_per_relation: int = 0
     seconds: dict = field(default_factory=dict)
     tolerance: str = ""  # "default", "declared" or "calibrated (tolerances.json)"
+    long_checked: list = field(default_factory=list)  # relations also run on long inputs (nightly)
+    long_examples: int = 0  # long inputs per relation
+    long_max_n: int | None = None  # longest input of the long phase
 
     @property
     def ok(self):
@@ -119,7 +122,8 @@ class Report:
         lines = [f"dsp-props report for {self.func_name}"]
         for name in self.checked:
             bad = [f for f in self.failures if f.relation == name]
-            lines.append(f"  {'FAIL' if bad else 'ok  '} {name}")
+            long = f" (+{self.long_examples} inputs up to N={self.long_max_n})" if name in self.long_checked else ""
+            lines.append(f"  {'FAIL' if bad else 'ok  '} {name}{long}")
             for f in bad:
                 lines.append(f"       {f.message}")
                 if f.example is not None:
@@ -138,9 +142,12 @@ class Report:
                     "name": name,
                     "ok": not any(f.relation == name for f in self.failures),
                     "seconds": round(self.seconds.get(name, 0.0), 3),
+                    **({"long_inputs": True} if name in self.long_checked else {}),
                 }
                 for name in self.checked
             ],
+            **({"long_inputs": {"examples_per_relation": self.long_examples, "max_n": self.long_max_n}}
+               if self.long_checked else {}),
             "failures": [f.to_dict() for f in self.failures],
         }
 

@@ -152,8 +152,18 @@ cover everything:
   channel. Channel dimensions have 1 to 3 entries and at most 3 dimensions in
   all: no empty channel dimension, no large batch.
 - **Length.** Lengths go up to `max_n` (512 by default; the convolution theorem
-  caps at 256). A bug that appears only for longer signals, such as a code path
-  for large N, is missed unless you raise `max_n` in the declaration.
+  caps at 256). The `nightly` profile then draws 20 more inputs per relation
+  with lengths beyond 512, up to 2^16 (2^k ± 1, the largest primes below 2^13
+  and 2^16, uniform values), for declarations that leave `max_n` at its
+  default ([cost profiles](pytest.md#cost-profiles)); the `fast` and `default`
+  profiles miss a code path for large N unless you raise `max_n` in the
+  declaration. Twenty long inputs is a sample, not a sweep: a fault at one
+  length only (N = 40 000 exactly) is still left to chance. Two relations
+  have no long inputs: the convolution theorem (direct O(N²) convolution) and
+  the transfer function (one impulse response, whose length the poles set);
+  the equivalence relation against the double-double DFT (`extended_dft` where
+  long double is not extended, Windows and macOS arm64) stops at 4096, its
+  O(N²) cost.
 - **Random search.** Each relation sees `max_examples` inputs (200 by default).
   A fault that needs a very specific input can escape in some runs. Raise
   `max_examples` (or `--examples` on the command line) for a deeper search;
