@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Complex filters (idea 1.4): `iir_coefficients(complex_coefficients=True)` and
+  `fir_taps(complex_coefficients=True)` draw filters with complex coefficients (each pole real,
+  complex alone or in a conjugate pair, complex taps, `a[0]` possibly imaginary; real members too,
+  towards which failures shrink), and `iir_coefficients(output="zpk")` returns `(z, p, k)` with the
+  zeros drawn as roots (inside, on and outside the unit circle), so that real poles come with complex
+  zeros and complex poles with real zeros, in either form. The draws of the existing calls are
+  unchanged. `dp.lti_filter` accepts a complex `transfer`: `IIRTolerance` (both structures) accounts
+  for complex arithmetic (γ_{m+2} for a sum of m products, on paper, checked against
+  `longdouble_lfilter` in `clongdouble`), `tail_l1_bound` solves the complex Lyapunov equation, and
+  `bounded gain` uses conj(h)/|h|. New `complex_input=` (default: `True` for a complex `transfer`):
+  the relations draw complex signals and linearity complex scalars. Written to be general, not for
+  the `decimate` miss of the rediscovery campaign, whose declaration is unchanged.
+
 - Long inputs in the `nightly` profile (idea 1.5): after its 2000 inputs per relation, the
   profile draws 20 more of lengths beyond `max_n`, up to 2^16 (2^k ± 1 up to 65536, the largest
   primes below 2^13 and 2^16, uniform values), shrunk to the shortest long length that fails.

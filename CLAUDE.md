@@ -60,6 +60,9 @@ dp.verify(my_fft)   # lève PropertyViolation avec un contre-exemple minimal
 Familles d'opérateurs (`dp.family`, action 2.4) : une fabrique décorée reçoit des paramètres
 tirés (`dp.generators.iir_coefficients`, `fir_taps`, `rate_pairs`, ou toute stratégie) et
 renvoie un opérateur déclaré ; contre-exemple `(paramètres, entrée)`, rétrécis ensemble.
+Filtres complexes (idée 1.4) : `iir_coefficients(complex_coefficients=True)`, `fir_taps(complex_coefficients=True)`,
+`iir_coefficients(output="zpk")` (zéros tirés comme racines) ; `lti_filter` accepte un `transfer` complexe
+(`IIRTolerance` en arithmétique complexe, γ_{m+2}, sur papier) et `complex_input=` (défaut : vrai si `transfer` complexe).
 
 Déclarations disponibles : transformées (complexe, entrée réelle, linéaire générique comme
 la DCT), filtres LTI (fonction de transfert et borne de gain optionnelles), rééchantillonneurs

@@ -63,7 +63,7 @@ def _complex_input(spec) -> bool:
         return not spec.real_input_only
     if isinstance(spec, ReferenceSpec):
         return spec.complex_input
-    return False
+    return bool(getattr(spec, "complex_input", False))
 
 
 def _output(spec, x):

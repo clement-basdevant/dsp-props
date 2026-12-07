@@ -46,6 +46,19 @@ p + q + 1 of the direct form I, so this bound is 1 to 3 times smaller on
 typical filters (``benchmarks/iir_structure.py``). It is a derivation on
 paper (``docs/tolerances.md``), not formalised in Coq, and it holds for the
 transposed direct form II only.
+
+Complex coefficients. The same bounds hold with moduli in place of
+absolute values, the norms of complex impulse responses, and the rounding
+of complex arithmetic: a complex product is within sqrt(2) gamma_2 of the
+exact one (Higham 2002, lemma 3.5), under 3 units of roundoff, and a
+complex sum rounds its real and imaginary parts once each. A sum of m
+complex products is then within gamma_{m+2} of the exact sum, where real
+arithmetic gives gamma_m: the direct form I bound takes p + q + 3 for
+p + q + 1, and the transposed direct form II one 4 and 5 for 2 and 3, and
+6 for nu when a[0] is not real (a complex division, sqrt(2) gamma_4).
+This extension is on paper only; the Coq proof covers real coefficients.
+Real coefficients on a complex input need none of it: they filter the real
+and imaginary parts separately.
 """
 
 from __future__ import annotations
@@ -57,9 +70,20 @@ import numpy as np
 from .tolerance import ToleranceModel
 
 
+def coefficients(c) -> np.ndarray:
+    """Filter coefficients as a 1-D float64 array, or complex128 when they are complex."""
+    c = np.atleast_1d(np.asarray(c))
+    return c.astype(np.complex128 if np.iscomplexobj(c) else np.float64)
+
+
+def is_complex(b, a) -> bool:
+    """True when B(z)/A(z) has a coefficient with a non-zero imaginary part."""
+    return any(np.iscomplexobj(c) and bool(np.any(coefficients(c).imag)) for c in (b, a))
+
+
 def pole_radius(a):
     """Largest pole modulus of 1/A(z) (0 for a pure FIR filter)."""
-    a = np.atleast_1d(np.asarray(a, dtype=float))
+    a = coefficients(a)
     if len(a) < 2:
         return 0.0
     return float(np.max(np.abs(np.roots(a / a[0]))))
@@ -72,7 +96,7 @@ def check_stable(b, a):
     response is not the DFT of its impulse response, so every check against
     such a declaration would pass whatever the filter computes.
     """
-    a = np.atleast_1d(np.asarray(a, dtype=float))
+    a = coefficients(a)
     if a[0] == 0:
         raise ValueError("transfer function: a[0] must be non-zero")
     r = pole_radius(a)
@@ -88,10 +112,11 @@ def recursion_gain(a, b=(1.0,), tol=1e-12, max_len=1_000_000):
     """||h||_1 for h the impulse response of B(z)/A(z), truncated once it has decayed."""
     from scipy.signal import lfilter
 
-    a = np.asarray(a, dtype=float)
+    a = coefficients(a)
+    b = coefficients(b)
     p = len(a) - 1
     if p == 0:
-        return float(np.sum(np.abs(np.asarray(b, dtype=float)))) / abs(a[0])
+        return float(np.sum(np.abs(b))) / abs(a[0])
     r = float(np.max(np.abs(np.roots(a / a[0]))))
     if r >= 1.0:
         return np.inf
@@ -123,8 +148,7 @@ def tail_l1_bound(b, a, n):
     from scipy.linalg import LinAlgError, LinAlgWarning, cholesky, solve_discrete_lyapunov
     from scipy.signal import lfilter
 
-    b = np.atleast_1d(np.asarray(b, dtype=float))
-    a = np.atleast_1d(np.asarray(a, dtype=float))
+    b, a = coefficients(b), coefficients(a)
     b, a = b / a[0], a / a[0]
     p = len(a) - 1
     if n < len(b) + p:
@@ -139,7 +163,7 @@ def tail_l1_bound(b, a, n):
         return 0.0
     s = s / scale  # the response may be ~1e-200 by then: keep s^T P s from underflowing
     c = -a[1:]
-    F = np.zeros((p, p))
+    F = np.zeros((p, p), dtype=np.result_type(a.dtype, s.dtype))
     F[0] = c
     F[1:, :-1] = np.eye(p - 1)
     r = pole_radius(a)
@@ -151,12 +175,13 @@ def tail_l1_bound(b, a, n):
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("error", LinAlgWarning)
-                P = solve_discrete_lyapunov(F.T / rho, np.eye(p) / rho**2)
-                P = (P + P.T) / 2
-                Rt = cholesky(P)  # P = Rt^T Rt; fails if P is not positive definite
+                P = solve_discrete_lyapunov(F.conj().T / rho, np.eye(p) / rho**2)
+                P = (P + P.conj().T) / 2
+                Rt = cholesky(P)  # P = Rt^H Rt; fails if P is not positive definite
         except (LinAlgError, LinAlgWarning, ValueError):
             continue  # too ill-conditioned for this rho to give a trustworthy P
-        norm_c = np.linalg.norm(np.linalg.solve(Rt.T, c))  # ||c||_{P^-1}
+        # h[k] = c^T s_k = <conj(c), s_k>, so |h[k]| <= ||conj(c)||_{P^-1} ||s_k||_P
+        norm_c = np.linalg.norm(np.linalg.solve(Rt.conj().T, c.conj()))  # ||conj(c)||_{P^-1}
         norm_s = np.linalg.norm(Rt @ s)  # ||s_n||_P
         best = min(best, norm_c * norm_s / (1 - rho))
     if not np.isfinite(best):
@@ -170,9 +195,11 @@ STRUCTURES = ("df1", "df2t")
 
 def df2t_gain(b, a):
     """Bracket of the transposed direct form II bound (module docstring), times ||h_A||_1."""
-    b = np.atleast_1d(np.asarray(b, dtype=float))
-    a = np.atleast_1d(np.asarray(a, dtype=float))
-    rounded_norm = a[0] != 1.0
+    b, a = coefficients(b), coefficients(a)
+    # complex arithmetic (module docstring): a sum of m products is a gamma_{m+2}, a division by
+    # a complex a[0] a sqrt(2) gamma_4 (6 rounding units); by a real a[0] it rounds once
+    extra = 2 if is_complex(b, a) else 0
+    rounded_norm = (6 if a[0].imag != 0 else 1) if a[0] != 1.0 else 0
     b, a = b / a[0], a / a[0]
     p = max(len(a), len(b)) - 1
     b = np.pad(b, (0, p + 1 - len(b)))
@@ -181,10 +208,10 @@ def df2t_gain(b, a):
     h_ba = recursion_gain(a, b)
     # ||s_k||_1 for the states z_1..z_p, and 0 for z_{p+1}
     s = [recursion_gain(a, np.convolve(b[k:], a) - np.convolve(a[k:], b)) for k in range(1, p + 1)] + [0.0]
-    total = 2 * (abs(b[0]) + s[0])
-    total += sum(3 * (abs(b[k]) + abs(a[k]) * h_ba + s[k]) for k in range(1, p + 1))
+    total = (2 + extra) * (abs(b[0]) + s[0])
+    total += sum((3 + extra) * (abs(b[k]) + abs(a[k]) * h_ba + s[k]) for k in range(1, p + 1))
     if rounded_norm:
-        total += float(np.sum(np.abs(b))) + float(np.sum(np.abs(a[1:]))) * h_ba
+        total += rounded_norm * (float(np.sum(np.abs(b))) + float(np.sum(np.abs(a[1:]))) * h_ba)
     return h_a * total
 
 
@@ -215,8 +242,8 @@ class IIRTolerance(ToleranceModel):
         check_stable(self.b, self.a)
         if self.structure not in STRUCTURES:
             raise ValueError(f"structure must be one of {STRUCTURES}, got {self.structure!r}")
-        self.b = tuple(np.atleast_1d(np.asarray(self.b, dtype=float)))
-        self.a = tuple(np.atleast_1d(np.asarray(self.a, dtype=float)))
+        self.b = tuple(coefficients(self.b))
+        self.a = tuple(coefficients(self.a))
         # the bounds are stated for a[0] = 1: normalise first (up to 0.1.4, h_a was the gain of
         # 1/A(z) unnormalised, so the bound was |a[0]| times too small, or too large for |a[0]| < 1)
         b, a = np.asarray(self.b) / self.a[0], np.asarray(self.a) / self.a[0]
@@ -225,7 +252,8 @@ class IIRTolerance(ToleranceModel):
         self.h_a = recursion_gain(a)
         self.h_ba = recursion_gain(a, b)
         self.gain = self.h_a * (norm_b + norm_a_tail * self.h_ba)
-        self.order = len(self.a) + len(self.b) - 1
+        # complex coefficients: each sum of products is a gamma_{m+2} instead of gamma_m (docstring)
+        self.order = len(self.a) + len(self.b) - 1 + (2 if is_complex(self.b, self.a) else 0)
         # the bound is c * eps * factor * ||x||
         self.factor = self.order * self.gain if self.structure == "df1" else df2t_gain(self.b, self.a)
 
@@ -243,13 +271,13 @@ def longdouble_lfilter(b, a, x):
     than the filter it checks. Unlike the DFT reference of ``dp.calibrate``,
     it has no double-double fallback.
     """
-    b = np.asarray(b, dtype=np.longdouble)
-    a = np.asarray(a, dtype=np.longdouble)
+    b, a, x = (np.asarray(v) for v in (b, a, x))
+    dtype = np.clongdouble if any(np.iscomplexobj(v) for v in (b, a, x)) else np.longdouble
+    b, a, x = (v.astype(dtype) for v in (b, a, x))
     b, a = b / a[0], a / a[0]
-    x = np.asarray(x, dtype=np.longdouble)
-    y = np.zeros(len(x), dtype=np.longdouble)
+    y = np.zeros(len(x), dtype=dtype)
     for n in range(len(x)):
-        acc = np.longdouble(0)
+        acc = dtype(0)
         for k in range(min(len(b), n + 1)):
             acc += b[k] * x[n - k]
         for k in range(1, min(len(a), n + 1)):

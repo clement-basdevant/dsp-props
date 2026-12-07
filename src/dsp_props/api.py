@@ -191,6 +191,7 @@ class LTISpec:
     reference: Reference | None = None  # compared with it by the equivalence relation
     axis: int | None = None  # n-D inputs: the time axis when called without one (channels relation)
     axis_arg: str | None = None  # name of the axis keyword (axis relation)
+    complex_input: bool = False  # the relations draw complex inputs (and complex scalars) too
 
     @property
     def relations(self):
@@ -198,7 +199,8 @@ class LTISpec:
 
 
 def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max_n=None,
-               precision=np.float64, float32=False, min_n=1, reference=None, axis=None, axis_arg=None):
+               precision=np.float64, float32=False, min_n=1, reference=None, axis=None, axis_arg=None,
+               complex_input=None):
     """Declare a linear time-invariant filter applied with zero initial state.
 
     Checks linearity, time invariance and (if ``causal``) causality. With
@@ -210,6 +212,14 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     stability, since longer inputs are not tried).
     An unstable ``transfer`` (a pole on or outside the unit circle) raises
     ``ValueError``: no relation could fail against it.
+
+    ``transfer`` may have complex coefficients (an analytic-signal or
+    frequency-shifted filter); ``IIRTolerance`` then accounts for complex
+    arithmetic. ``complex_input=True`` makes the relations draw complex
+    signals too (real ones first), and complex scalars for linearity, so an
+    operator that drops or conjugates the imaginary part of its input fails.
+    The default, ``None``, is ``True`` for a complex ``transfer`` and
+    ``False`` otherwise.
 
     ``precision`` (every declaration takes it) is the dtype of the generated
     inputs, ``np.float64`` by default. The tolerance uses its epsilon, and an
@@ -252,9 +262,11 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
     axis, axis_arg = _axis(axis, axis_arg)
     declared = tolerance is not None
     if transfer is not None:
-        from .core.iir import check_stable
+        from .core.iir import check_stable, is_complex
 
         check_stable(*transfer)
+        if complex_input is None:
+            complex_input = is_complex(*transfer)
     if tolerance is None:
         if transfer is not None:
             from .core.iir import IIRTolerance
@@ -268,7 +280,7 @@ def lti_filter(*, causal=True, transfer=None, max_gain=None, tolerance=None, max
                                       tolerance=tolerance, max_n=max_n, precision=precision,
                                       max_n_declared=max_n_declared, tolerance_declared=declared, float32=float32,
                                       min_n=min_n, reference=_reference(reference), axis=axis,
-                                      axis_arg=axis_arg))
+                                      axis_arg=axis_arg, complex_input=bool(complex_input)))
 
     return decorate
 

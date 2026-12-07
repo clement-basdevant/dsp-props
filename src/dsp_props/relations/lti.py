@@ -10,19 +10,27 @@ import numpy as np
 from hypothesis import strategies as st
 
 from ..core.tolerance import assert_close, check_precision, norm
-from ..generators import lengths, signal_pairs, signals
+from ..generators import complex_signals, lengths, signal_pairs, signals
 from .base import Relation
 from .channels import AXIS, CHANNELS
 from .equivalence import EQUIVALENCE
 from .precision import Float32Consistency
 
 REAL_COEFFS = [1.0, -1.0, 2.0, 0.5, -0.75, 3.0]
+# Complex scalars after the real ones: an operator that is linear over the reals only (one that
+# conjugates, or mixes real and imaginary parts) fails with them.
+COMPLEX_COEFFS = REAL_COEFFS + [1j, -0.5j, 1.0 + 1.0j, -2.0 + 0.5j]
+
+
+def _complex(spec) -> bool:
+    """Whether the relations draw complex inputs (``complex_input``; resamplers share linearity)."""
+    return bool(getattr(spec, "complex_input", False))
 
 
 @st.composite
-def _signal(draw, max_n, dtype=np.float64, min_n=1):
+def _signal(draw, max_n, dtype=np.float64, min_n=1, complex=False):
     n = draw(lengths(max_n, min_n))
-    return draw(signals(n, dtype))
+    return draw(complex_signals(n, dtype) if complex else signals(n, dtype))
 
 
 class LTILinearity(Relation):
@@ -31,8 +39,9 @@ class LTILinearity(Relation):
     name = "linearity"
 
     def inputs(self, spec):
-        c = st.sampled_from(REAL_COEFFS)
-        return st.tuples(signal_pairs(spec.max_n, dtype=spec.precision, min_n=spec.min_n), c, c)
+        c = st.sampled_from(COMPLEX_COEFFS if _complex(spec) else REAL_COEFFS)
+        return st.tuples(signal_pairs(spec.max_n, complex=_complex(spec), dtype=spec.precision,
+                                      min_n=spec.min_n), c, c)
 
     def check(self, spec, inputs):
         (x, y), a, b = inputs
@@ -48,7 +57,8 @@ class TimeInvariance(Relation):
     name = "time invariance"
 
     def inputs(self, spec):
-        return st.tuples(_signal(spec.max_n, spec.precision, min_n=spec.min_n), st.integers(1, 32))
+        return st.tuples(_signal(spec.max_n, spec.precision, min_n=spec.min_n, complex=_complex(spec)),
+                         st.integers(1, 32))
 
     def check(self, spec, inputs):
         x, s = inputs
@@ -72,15 +82,15 @@ class Causality(Relation):
 
     @staticmethod
     @st.composite
-    def _case(draw, max_n, dtype=np.float64, min_n=1):
+    def _case(draw, max_n, dtype=np.float64, min_n=1, complex=False):
         n = draw(lengths(max_n, max(2, min_n)))
-        x = draw(signals(n, dtype))
+        x = draw(complex_signals(n, dtype) if complex else signals(n, dtype))
         k = draw(st.integers(1, n - 1))
         bump = draw(st.sampled_from([1.0, -1e3, 1e-3]))
         return x, k, bump
 
     def inputs(self, spec):
-        return self._case(spec.max_n, spec.precision, min_n=spec.min_n)
+        return self._case(spec.max_n, spec.precision, min_n=spec.min_n, complex=_complex(spec))
 
     def check(self, spec, inputs):
         x, k, bump = inputs
@@ -115,9 +125,9 @@ class TransferConsistency(Relation):
     def check(self, spec, _):
         from scipy.signal import freqz
 
-        from ..core.iir import tail_l1_bound
+        from ..core.iir import coefficients, tail_l1_bound
 
-        b, a = (np.asarray(c, dtype=float) for c in spec.transfer)
+        b, a = (coefficients(c) for c in spec.transfer)
         poles = np.roots(a / a[0]) if len(a) > 1 else np.array([])
         r = float(np.max(np.abs(poles))) if poles.size else 0.0
         L = int(min(1 << 16, (np.log(1e-17) / np.log(r) if r > 0 else 1) * len(a) + len(b) + 16))
@@ -167,7 +177,14 @@ class BoundedGain(Relation):
         impulse = np.zeros(n, spec.precision)
         impulse[0] = 1.0
         h = np.asarray(spec.func(impulse))[:n]
-        x = np.sign(h[::-1]).astype(spec.precision)
+        if np.iscomplexobj(h) and _complex(spec):
+            # conj(h) / |h| reversed: y[N-1] = sum |h[:N]|, as sign(h) for a real response
+            mag = np.abs(h[::-1])
+            x = np.divide(h[::-1].conj(), mag, out=np.zeros(n, complex), where=mag > 0)
+            x = x.astype(np.result_type(spec.precision, np.complex64))
+        else:
+            # a complex response on real inputs: sign(Re h) is bounded by 1, if not the worst case
+            x = np.sign(h[::-1].real).astype(spec.precision)
         y = np.asarray(spec.func(x))
         check_precision(y, spec.precision, self.name)
         if not np.all(np.isfinite(y)):
