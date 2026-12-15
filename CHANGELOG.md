@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `dp.verify` no longer runs Hypothesis's `explain` phase, whose output dsp-props never shows. In
+  Hypothesis 6.173.0 to 6.173.3 (11 to 14 December 2026) that phase changed the failure finally
+  replayed, so a counterexample could be reported unshrunk: 127 samples instead of 1 in
+  `test_equivalence.py`, which made the nightly CI fail under Python 3.13 and 3.12 from 11 December.
+  Fixed upstream in 6.173.4; without the phase, every version gives the shrunk counterexample, and a
+  failing relation takes fewer calls. No tolerance changed.
+
 ## 0.1.6 (2026-12-15)
 
 - Both campaigns rerun after ideas 1.1 to 1.5 (idea 1.6), with the campaign declarations unchanged.
