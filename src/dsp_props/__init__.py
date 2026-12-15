@@ -27,7 +27,7 @@ from .family import FamilySpec, family
 from .regression import write_regression_tests
 from .tolerances import PrecisionComparison, ToleranceFile
 
-__version__ = "0.1.5"
+__version__ = "0.1.6"
 
 __all__ = [
     "core",

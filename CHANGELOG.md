@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 (2026-12-15)
 
 - Both campaigns rerun after ideas 1.1 to 1.5 (idea 1.6), with the campaign declarations unchanged.
   Mutation: `benchmarks/automutation/rerun.py` reruns the dsp-props side of the 701 stored mutants
