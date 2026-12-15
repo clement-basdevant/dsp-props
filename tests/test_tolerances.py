@@ -71,6 +71,7 @@ def test_verify_uses_the_file_unless_the_declaration_sets_a_tolerance(tmp_path, 
     assert dp.verify(explicit, max_examples=20, seed=0).tolerance == "declared"
 
 
+@pytest.mark.full_examples  # the 6-bit loss needs its 100 inputs; 30 can all pass
 def test_a_less_accurate_version_fails_against_the_old_calibration(tmp_path):
     # the same operator name, a new implementation that lost about 6 bits in its twiddles:
     # it passes the default tolerance, not the calibration of the accurate version
