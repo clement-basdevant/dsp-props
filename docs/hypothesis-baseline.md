@@ -45,3 +45,26 @@ of the input" as a statement about values was removed (it is about the time grid
 in 3 × 2000 inputs per test afterwards.
 
 Results: to be filled in by the run.
+
+## The 31 mutants of `mutants/`
+
+Tests: `benchmarks/hypothesis_baseline/hand_tests.py`, one function per operator family, fed with
+what the dsp-props declaration states and nothing else: the inverse of a transform, the transfer
+function and causality of a filter, the rates of a resampler with its DC gain and antialiasing,
+the `process` method of a block processor. Properties: linearity; round trip, energy, Hermitian
+symmetry and the DFT of an impulse for transforms; `lfilter(b, a, x)` and causality for filters;
+output length, shift by `down` samples, DC gain within 1 % and attenuation of a tone above the
+output Nyquist frequency for resamplers; the same output whatever the cut into blocks
+(`np.split` on a sorted `st.lists` of cut points) for block processors. Run with
+`python benchmarks/hypothesis_baseline/hand_mutants.py` (a few minutes); results in
+`benchmarks/hypothesis_baseline/hand_mutants.json`.
+
+Unlike the SciPy campaign, the writer knew the names of these mutants before writing the tests,
+because they are listed in the repository's notes. This makes the result an upper estimate.
+
+Calibration changes, before any mutant: the resampler's DC test started at 32 samples, where the
+default filter of `resample_poly` does not settle within 1 % (1.4 %): it now starts at 64; the
+antialiasing tone started at the output Nyquist frequency, inside the transition band (0.38
+amplitude at 0.34 cycles per sample for 2/3): it now starts 20 % above it. A filter declared
+without a transfer function (the documented blind spot) gets linearity and causality only.
+No false alarm in 3 × 2000 inputs per test on the six references and the blind spot afterwards.
