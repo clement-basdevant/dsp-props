@@ -187,7 +187,9 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   complexes, qui atteignent une branche de `resample`). dsp-props seul contre les deux autres
   suites : <!-- r:baseline.dsp_only_vs_both -->2<!-- /r --> mutants. Précision : FFT attrapée à <!-- r:baseline.precision.fft_twiddles -->5.2e6 ε<!-- /r --> au lieu de <!-- r:baseline.precision.fft_twiddles.dsp -->90 ε<!-- /r -->,
   rééchantillonneur et streaming jamais. L'apport est la tolérance, savoir quoi tirer et vérifier,
-  et l'outillage, pas la détection des fautes de structure. Non mesuré : les 12 bugs de la redécouverte.
+  et l'outillage, pas la détection des fautes de structure. Redécouverte (mêmes paramètres tirés que
+  les déclarations, bugs connus de l'auteur des tests) : Hypothesis seul <!-- r:baseline.rediscovery.found -->5<!-- /r -->/12, dsp-props <!-- r:baseline.rediscovery.dsp_found -->7<!-- /r -->/12
+  (`decimate` + `dlti` FIR par la tolérance, `resample` complexe par les entrées).
 - Relance des deux campagnes (idée 1.6, après 1.1 à 1.5) : déclarations figées inchangées.
   Mutation (`benchmarks/automutation/rerun.py`, côté dsp-props seul) : <!-- r:automutation.rerun.changed -->0<!-- /r --> résultat changé sur
   <!-- r:automutation.rerun.mutants -->701<!-- /r -->, <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> ; les gains de 1.1 à 1.3 passent par des déclarations écrites après (rapportés à part).

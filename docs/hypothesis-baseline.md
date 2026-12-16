@@ -15,6 +15,10 @@ inputs never enter. On the hand-written mutants both kill
 <!-- r:baseline.hand.killed -->31<!-- /r -->/<!-- r:baseline.hand.total -->31<!-- /r -->, and the
 hand-written tests run faster.
 
+On the 12 historical bugs of the rediscovery campaign, Hypothesis alone finds
+<!-- r:baseline.rediscovery.found -->5<!-- /r -->, dsp-props <!-- r:baseline.rediscovery.dsp_found -->7<!-- /r -->,
+and every one of the five.
+
 What dsp-props clearly adds is precision. With its default tolerance it catches an FFT that loses
 <!-- r:baseline.precision.fft_twiddles.dsp -->90 ε<!-- /r -->, where a fixed `rtol=1e-7` needs
 <!-- r:baseline.precision.fft_twiddles -->5.2e6 ε<!-- /r -->, and it sees accuracy losses of a
@@ -225,7 +229,24 @@ its protocol committed before the run.
   minutes once the environments are built); results in
   `benchmarks/hypothesis_baseline/rediscovery.json`.
 
-Results: to be filled in by the run.
+**Results.** Hypothesis alone rediscovers
+<!-- r:baseline.rediscovery.found -->5<!-- /r -->/<!-- r:baseline.rediscovery.bugs -->12<!-- /r -->
+bugs, dsp-props <!-- r:baseline.rediscovery.dsp_found -->7<!-- /r -->/12. Every bug the baseline
+finds, dsp-props finds too (found by the baseline alone:
+<!-- r:baseline.rediscovery.hypothesis_only -->none<!-- /r -->). The two found by dsp-props alone
+(<!-- r:baseline.rediscovery.dsp_only -->scipy-decimate-dlti, scipy-resample-complex<!-- /r -->)
+are the two kinds of advantage seen above:
+
+- `decimate` with a FIR `dlti` (scipy#17845): the faulty release routes it through `zpk2sos` and
+  loses accuracy. dsp-props sees it as a linearity error of about 2e-12 against a tolerance of
+  about 8e-13; `rtol=1e-7` does not. A precision fault.
+- `resample` of complex signals (scipy#22814): dsp-props draws complex inputs for a transform; the
+  baseline, like most hand-written tests, draws real floats. A matter of inputs.
+
+Both sides find the length of `upfirdn`, the `norm="ortho"` scaling of the DST, the empty blocks of
+`lfilter` and `sosfilt` (our own report, counted apart), the warm-up of `preemphasis` and the
+in-place `deemphasis` (also caught by the round trip, not only by the in-place check). Neither
+finds the other five. Per bug and seed: `benchmarks/hypothesis_baseline/rediscovery.json`.
 
 ## What it means
 
@@ -238,6 +259,8 @@ Results: to be filled in by the run.
 - Drawing documented options is easy with Hypothesis and pays. The dsp-props declarations can
   draw them too (`dp.family`), but only if the user thinks of it; dsp-props draws complex inputs,
   extreme amplitudes and pathological lengths without being asked.
+- On the historical bugs, the same split: dsp-props finds two more of twelve, one by its
+  tolerance, one by its inputs.
 - Precision is the measurable advantage: one to five orders of magnitude on the losses caught,
   and losses of resamplers and block processors that a fixed tolerance never sees.
 - Not measured here: the readability of counterexamples, and the time a user takes to write

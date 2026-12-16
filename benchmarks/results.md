@@ -315,6 +315,11 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `baseline.hand.seconds` | 27 | `hypothesis_baseline/hand_mutants.json` |
 | `baseline.hand.dsp_seconds` | 189 | `mutant_results.json` |
 | `baseline.hand.lines` | 89 | `hypothesis_baseline/hand_tests.py` |
+| `baseline.rediscovery.found` | 5 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.dsp_found` | 7 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.bugs` | 12 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.dsp_only` | scipy-decimate-dlti, scipy-resample-complex | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.hypothesis_only` | none | `hypothesis_baseline/rediscovery.json` |
 | `baseline.precision.fft_twiddles` | 5.2e6 ε | `hypothesis_baseline/precision.json` |
 | `baseline.precision.fft_twiddles.dsp` | 90 ε | `hypothesis_baseline/precision.json` |
 | `baseline.precision.iir_coefficients` | 9.6e7 ε | `hypothesis_baseline/precision.json` |

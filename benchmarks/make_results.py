@@ -412,6 +412,17 @@ def baseline(r: Results):
     r.add("baseline.hand.dsp_seconds", f"{sum(m['seconds'] for m in load('mutant_results.json')['mutants']):.0f}",
           "mutant_results.json")
     r.add("baseline.hand.lines", code_lines(BENCH / "hypothesis_baseline/hand_tests.py"), "hypothesis_baseline/hand_tests.py")
+    src = "hypothesis_baseline/rediscovery.json"
+    d = load(src)
+    counted = [b for b in d["bugs"] if not b["ours"]]
+    r.add("baseline.rediscovery.found", sum(b["rediscovered_seeds"] > 0 for b in counted), src)
+    r.add("baseline.rediscovery.dsp_found", sum(b["dsp_rediscovered_seeds"] > 0 for b in counted), src)
+    r.add("baseline.rediscovery.bugs", len(counted), src)
+    r.add("baseline.rediscovery.dsp_only", ", ".join(b["key"] for b in counted
+                                                      if b["dsp_rediscovered_seeds"] and not b["rediscovered_seeds"]), src)
+    r.add("baseline.rediscovery.hypothesis_only", ", ".join(b["key"] for b in counted
+                                                             if b["rediscovered_seeds"] and not b["dsp_rediscovered_seeds"])
+          or "none", src)
     src = "hypothesis_baseline/precision.json"
     d = load(src)
     for fam, t in d["threshold"].items():
