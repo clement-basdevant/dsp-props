@@ -4,6 +4,28 @@ Anyone who knows Hypothesis asks: why not write the properties by hand? This pag
 same faults are checked by dsp-props and by tests written with Hypothesis alone, at a comparable
 effort.
 
+**Result.** On faults of structure, each side kills what its inputs reach, and neither is ahead
+in general. Drawing the documented options, Hypothesis alone kills
+<!-- r:baseline.rate -->64 %<!-- /r --> of the SciPy mutants, against
+<!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> for the dsp-props declarations of that
+campaign, which did not draw options. With the options those declarations use, Hypothesis alone
+kills <!-- r:baseline.options_off.rate -->42 %<!-- /r -->: dsp-props is then ahead, mostly because
+it draws complex inputs for a transform, which reach a branch of `resample` that real-valued
+inputs never enter. On the hand-written mutants both kill
+<!-- r:baseline.hand.killed -->31<!-- /r -->/<!-- r:baseline.hand.total -->31<!-- /r -->, and the
+hand-written tests run faster.
+
+What dsp-props clearly adds is precision. With its default tolerance it catches an FFT that loses
+<!-- r:baseline.precision.fft_twiddles.dsp -->90 ε<!-- /r -->, where a fixed `rtol=1e-7` needs
+<!-- r:baseline.precision.fft_twiddles -->5.2e6 ε<!-- /r -->, and it sees accuracy losses of a
+resampler or a block processor that the fixed tolerance never sees. It also costs fewer lines and
+checks what a declaration states about the frequency response (DC gain, ripple).
+
+So the answer to "why not Hypothesis alone?" is not detection power on faults of structure. It is
+the tolerance, and the knowledge of what to draw and check (complex inputs, empty blocks, the DC
+gain a resampler promises), packed into one decorator, with shrunk counterexamples and pytest
+tooling around it.
+
 ## Protocol
 
 The protocol was written and committed before the baseline was run on any mutant (git history of
@@ -16,6 +38,11 @@ this file and of `benchmarks/hypothesis_baseline/`).
   shifts for filters. The writer had not looked at the mutants, the survivors or the faults. The
   writer did know the dsp-props catalogue, so the baseline is if anything better informed than a
   newcomer's: its score is an upper estimate of what Hypothesis alone gives at this effort.
+  *Correction, written after the run:* for the SciPy campaign, the writer had read the summary of
+  `docs/automutation.md` before writing the tests. It names the kinds of code the dsp-props
+  declarations missed (argument checks, `axis`, and the options `window`, `padtype`, `domain`,
+  `t`), so the choice to draw documented options may owe something to it. The ablation with the
+  options fixed (below) measures how much of the score comes from them.
 - **Effort.** At most about 20 lines per function, in one file. The dsp-props declarations of the
   same campaign take 4 to 6 lines per function.
 - **Inputs.** 1-D float64 arrays, `st.floats(-1, 1)`, lengths from `st.integers(1, 128)` (64 to
@@ -34,7 +61,7 @@ this file and of `benchmarks/hypothesis_baseline/`).
 
 ## SciPy mutants (701 mutants of `resample`, `resample_poly`, `decimate`, `hilbert`)
 
-Tests: `benchmarks/hypothesis_baseline/automutation/test_baseline.py` (78 lines, 5 tests). Run with
+Tests: `benchmarks/hypothesis_baseline/automutation/test_baseline.py` (5 tests). Run with
 `python benchmarks/hypothesis_baseline/automutation_run.py` (SciPy 1.18.1, about 10 minutes with
 4 workers); results in `benchmarks/hypothesis_baseline/automutation.json`.
 
@@ -44,7 +71,56 @@ fixed); a line that read "the first sample of the returned vector is the same as
 of the input" as a statement about values was removed (it is about the time grid). No false alarm
 in 3 × 2000 inputs per test afterwards.
 
-Results: to be filled in by the run.
+**Results.**
+
+| Suite | Lines of code | Mutants killed | Share |
+| --- | --- | --- | --- |
+| SciPy's tests (254 tests) | | <!-- r:automutation.upstream -->550<!-- /r --> | <!-- r:automutation.upstream_rate -->78 %<!-- /r --> |
+| dsp-props, declarations of the campaign | <!-- r:baseline.dsp_lines -->23<!-- /r --> | <!-- r:automutation.dsp_default -->398<!-- /r --> | <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> |
+| Hypothesis alone | <!-- r:baseline.lines -->65<!-- /r --> | <!-- r:baseline.killed -->450<!-- /r --> | <!-- r:baseline.rate -->64 %<!-- /r --> |
+| Hypothesis alone, options fixed (ablation) | same file | <!-- r:baseline.options_off.killed -->293<!-- /r --> | <!-- r:baseline.options_off.rate -->42 %<!-- /r --> |
+
+Lines of code exclude blank lines, comments and docstrings; the baseline's count includes the two
+lines of the ablation switch. By function:
+
+| Function | Mutants | dsp-props | Hypothesis alone | options fixed |
+| --- | --- | --- | --- | --- |
+| `resample` | <!-- r:baseline.resample.mutants -->281<!-- /r --> | <!-- r:baseline.resample.dsp -->157<!-- /r --> | <!-- r:baseline.resample -->203<!-- /r --> | <!-- r:baseline.options_off.resample -->66<!-- /r --> |
+| `resample_poly` | <!-- r:baseline.resample_poly.mutants -->206<!-- /r --> | <!-- r:baseline.resample_poly.dsp -->93<!-- /r --> | <!-- r:baseline.resample_poly -->101<!-- /r --> | <!-- r:baseline.options_off.resample_poly -->85<!-- /r --> |
+| `decimate` | <!-- r:baseline.decimate.mutants -->121<!-- /r --> | <!-- r:baseline.decimate.dsp -->71<!-- /r --> | <!-- r:baseline.decimate -->69<!-- /r --> | <!-- r:baseline.options_off.decimate -->65<!-- /r --> |
+| `hilbert` | <!-- r:baseline.hilbert.mutants -->93<!-- /r --> | <!-- r:baseline.hilbert.dsp -->77<!-- /r --> | <!-- r:baseline.hilbert -->77<!-- /r --> | <!-- r:baseline.options_off.hilbert -->77<!-- /r --> |
+
+- With the options fixed at the values of the dsp-props declarations (`window=None`, no `t` or
+  `domain`; `padtype="constant"` and the default window; `zero_phase=False`; `N=None`), Hypothesis
+  alone kills <!-- r:baseline.options_off.killed -->293<!-- /r -->. dsp-props then kills
+  <!-- r:baseline.options_off.dsp_only -->110<!-- /r --> mutants that it misses, and the reverse is
+  <!-- r:baseline.options_off.hypothesis_only -->5<!-- /r -->. Most of the 110 are in the
+  two-sided FFT branch of `resample`, taken for complex input: the dsp-props declaration of a
+  transform draws complex signals unless it says `real_input_only=True`, while the baseline, like
+  most hand-written tests, draws real floats. With options drawn, the baseline reaches that branch
+  through `domain="freq"` instead.
+- Hypothesis alone kills <!-- r:baseline.hypothesis_only -->68<!-- /r --> mutants that dsp-props
+  misses, nearly all in code that only drawn options reach (`domain`, `t` and `window` of
+  `resample`, `window` and `padtype` of `resample_poly`, `zero_phase=True` of `decimate`). These
+  are the options that idea 1.3 later added to the dsp-props declarations
+  ([automutation](automutation.md#drawn-options)), which brought dsp-props to
+  <!-- r:options.dsp_rate -->82 %<!-- /r -->, but with declarations written after reading the
+  survivors.
+- dsp-props kills <!-- r:baseline.dsp_only -->16<!-- /r --> mutants that Hypothesis alone misses
+  (<!-- r:baseline.dsp_only_list -->decimate:636, decimate:637, decimate:644, decimate:670, resample:278, resample:290, resample_poly:472, resample_poly:474, resample_poly:485, resample_poly:488<!-- /r -->). Most change the design of the filter (FIR
+  order, Chebyshev ripple, normalisation of `b`, length of the default filter) or the alignment
+  of the output: the result stays linear and shift-invariant, so the baseline's properties hold,
+  while the DC gain and ripple that the dsp-props declarations state do not. A Hypothesis user who
+  thought of a DC-gain test (the baseline has one for the hand-written resamplers below) would
+  catch most of them.
+- Against SciPy's tests and the baseline together, dsp-props kills
+  <!-- r:baseline.dsp_only_vs_both -->2<!-- /r --> mutants alone. Hypothesis alone and SciPy's tests
+  together reach <!-- r:baseline.hypothesis_or_upstream_rate -->82 %<!-- /r -->, like dsp-props
+  and SciPy's tests (<!-- r:automutation.union_rate -->82 %<!-- /r -->); all three,
+  <!-- r:baseline.any_rate -->82 %<!-- /r -->.
+- Cost: median <!-- r:baseline.median_seconds -->5.3<!-- /r --> s per mutant (pytest start
+  included), against <!-- r:baseline.dsp_median_seconds -->10.6<!-- /r --> s for dsp-props (30
+  inputs, then 200 for the survivors); <!-- r:baseline.timeouts -->5<!-- /r --> timeouts.
 
 ## The 31 mutants of `mutants/`
 
@@ -68,3 +144,68 @@ antialiasing tone started at the output Nyquist frequency, inside the transition
 amplitude at 0.34 cycles per sample for 2/3): it now starts 20 % above it. A filter declared
 without a transfer function (the documented blind spot) gets linearity and causality only.
 No false alarm in 3 × 2000 inputs per test on the six references and the blind spot afterwards.
+
+**Results.** Hypothesis alone kills <!-- r:baseline.hand.killed -->31<!-- /r -->/<!-- r:baseline.hand.total -->31<!-- /r -->,
+like dsp-props, with <!-- r:baseline.hand.false_alarms -->0<!-- /r --> false alarms, in
+<!-- r:baseline.hand.seconds -->27<!-- /r --> s against <!-- r:baseline.hand.dsp_seconds -->189<!-- /r --> s
+for `mutants/run_mutants.py` (both at 200 inputs per test). It takes
+<!-- r:baseline.hand.lines -->89<!-- /r --> lines of code for the six families; dsp-props takes
+one decorator per family. The mutants were written in the vocabulary of the dsp-props relations,
+and the baseline tests the same claims, so this mostly says that those claims are easy to write
+by hand once one knows them. Empty blocks are drawn by Hypothesis without asking:
+`st.lists(st.integers(...))` repeats cut points, and `np.split` then gives empty blocks.
+
+## Precision mutants
+
+The same tests of `hand_tests.py`, with their fixed tolerance, against the precision mutants of
+`benchmarks/precision_mutants.py`: each family keeps 53 − bits significand bits somewhere, 0 to 24
+bits, and the loss of each level (in units of ε) and the dsp-props outcome with its default
+tolerance come from `benchmarks/precision_mutants.json`. Three Hypothesis seeds per level, as for
+dsp-props. Run with `python benchmarks/hypothesis_baseline/precision.py` (about 5 minutes);
+results in `benchmarks/hypothesis_baseline/precision.json`.
+
+Smallest loss from which every larger level is caught on every seed:
+
+| Family | dsp-props, default tolerance | Hypothesis alone, `rtol=1e-7` |
+| --- | --- | --- |
+| FFT, rounded twiddle factors | <!-- r:baseline.precision.fft_twiddles.dsp -->90 ε<!-- /r --> | <!-- r:baseline.precision.fft_twiddles -->5.2e6 ε<!-- /r --> |
+| IIR, rounded coefficients | <!-- r:baseline.precision.iir_coefficients.dsp -->7.1e5 ε<!-- /r --> | <!-- r:baseline.precision.iir_coefficients -->9.6e7 ε<!-- /r --> |
+| IIR, narrow arithmetic | <!-- r:baseline.precision.iir_arithmetic.dsp -->3.0e6 ε<!-- /r --> | <!-- r:baseline.precision.iir_arithmetic -->2.0e8 ε<!-- /r --> |
+| Resampler, rounded taps | <!-- r:baseline.precision.resampler_taps.dsp -->never<!-- /r --> | <!-- r:baseline.precision.resampler_taps -->never<!-- /r --> |
+| Resampler, narrow arithmetic | <!-- r:baseline.precision.resampler_arithmetic.dsp -->1.1e5 ε<!-- /r --> | <!-- r:baseline.precision.resampler_arithmetic -->never<!-- /r --> |
+| Block processor, rounded state | <!-- r:baseline.precision.streaming_state.dsp -->7.1e3 ε<!-- /r --> | <!-- r:baseline.precision.streaming_state -->never<!-- /r --> |
+
+Realistic precision mutants: a direct DFT with unreduced arguments
+(<!-- r:baseline.precision.fft_naive_dft_unreduced.loss -->800 ε<!-- /r -->) is caught by dsp-props
+on <!-- r:baseline.precision.fft_naive_dft_unreduced.dsp -->3/3<!-- /r --> seeds and by the
+baseline on <!-- r:baseline.precision.fft_naive_dft_unreduced -->0/3<!-- /r -->; Goertzel
+(<!-- r:baseline.precision.fft_goertzel.loss -->1.4e4 ε<!-- /r -->):
+<!-- r:baseline.precision.fft_goertzel.dsp -->3/3<!-- /r --> against
+<!-- r:baseline.precision.fft_goertzel -->0/3<!-- /r -->. Both catch single-precision twiddles and
+single-precision IIR coefficients; neither catches recursive twiddles
+(<!-- r:baseline.precision.fft_radix2_recursive_twiddles.loss -->19 ε<!-- /r -->).
+
+This is where dsp-props differs: a fixed `rtol=1e-7` sees an FFT only once it has lost about 7 of
+its 16 significant digits. A Hypothesis user could tighten the tolerance, but then has to find, per operator
+and length, a value that does not raise false alarms on correct code; that is what the tolerance
+models and `dp.calibrate` do. The earlier ablation of `benchmarks/comparison` points the same
+way from the other side: the dsp-props relations with uniform inputs and a fixed tolerance
+("generic-pbt") caught almost as many functional faults as with the dsp-props generators and
+tolerances.
+
+## What it means
+
+- On faults of structure, the inputs decide: options drawn give the baseline its lead, complex
+  inputs give dsp-props its lead when the options are fixed. Neither side reaches everything; all
+  three suites together reach <!-- r:baseline.any_rate -->82 %<!-- /r -->.
+- The relations are not hard to write. Someone who knows what to test writes them with Hypothesis
+  in 60 to 90 lines and runs them faster. The value of the catalogue is knowing what to test
+  (empty blocks, the DC gain and ripple a resampler promises, Hermitian bins), not writing it.
+- Drawing documented options is easy with Hypothesis and pays. The dsp-props declarations can
+  draw them too (`dp.family`), but only if the user thinks of it; dsp-props draws complex inputs,
+  extreme amplitudes and pathological lengths without being asked.
+- Precision is the measurable advantage: one to five orders of magnitude on the losses caught,
+  and losses of resamplers and block processors that a fixed tolerance never sees.
+- Not measured here: the 12 historical bugs of the rediscovery campaign (each needs its own old
+  release environment), the readability of counterexamples, and the time a user takes to write
+  either version.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Comparison with Hypothesis alone (`docs/hypothesis-baseline.md`, `benchmarks/hypothesis_baseline/`):
+  hand-written Hypothesis tests with a fixed tolerance, protocol committed before the run, against
+  the 701 SciPy mutants, the 31 mutants of `mutants/` and the precision mutants. No change to the
+  library. `make_results.py` reads the new result files.
+
 ## 0.1.6 (2026-12-15)
 
 - Both campaigns rerun after ideas 1.1 to 1.5 (idea 1.6), with the campaign declarations unchanged.

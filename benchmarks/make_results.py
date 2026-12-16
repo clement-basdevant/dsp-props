@@ -8,7 +8,7 @@ Reads the JSON and CSV files the benchmark scripts write (``mutant_results.json`
 ``validation.json``, ``error_profile.csv``, ``rediscovery.json``, ``automutation/summary.json``,
 ``automutation/equivalent.json``, ``automutation/multichannel.json``, ``automutation/options.json``, ``automutation/rerun.json``,
 ``rediscovery_equivalent.json``, ``rediscovery_nightly.json``, ``rediscovery_complex.json``,
-``gpu_fft_profile.json``) and derives one value per key, such as
+``gpu_fft_profile.json``, ``hypothesis_baseline/*.json``) and derives one value per key, such as
 ``precision.fft_twiddles.default`` = ``90 ε``. It then
 
 - writes ``benchmarks/results.md`` (one table: key, value, source file) and
@@ -351,10 +351,82 @@ def gpu_fft(r: Results):
             r.add(f"{key}.median", eps(row["median_eps"]), src)
 
 
+def code_lines(path: Path) -> int:
+    """Lines of code of a Python file: no blank line, comment or docstring."""
+    import ast
+    import io
+    import tokenize
+    src = path.read_text(encoding="utf-8")
+    doc = set()
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                doc.update(range(first.lineno, first.end_lineno + 1))
+    lines = set()
+    skip = (tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER)
+    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+        if tok.type not in skip:
+            lines.update(range(tok.start[0], tok.end[0] + 1))
+    return len(lines - doc)
+
+
+def baseline(r: Results):
+    """Hypothesis alone (docs/hypothesis-baseline.md)."""
+    killed = ("killed", "timeout")
+    for name, src in (("baseline", "hypothesis_baseline/automutation.json"),
+                      ("baseline.options_off", "hypothesis_baseline/automutation_options_off.json")):
+        d = load(src)
+        a = d["summary"]["all"]
+        total = a["mutants"]
+        r.add(f"{name}.killed", a["hypothesis"], src)
+        r.add(f"{name}.rate", f"{100 * a['hypothesis'] / total:.0f} %", src)
+        r.add(f"{name}.dsp_only", a["dsp_only_vs_hypothesis"], src)
+        r.add(f"{name}.hypothesis_only", a["hypothesis_only_vs_dsp"], src)
+        r.add(f"{name}.dsp_only_vs_both", a["dsp_only_vs_both"], src)
+        r.add(f"{name}.hypothesis_or_upstream_rate", f"{100 * a['hypothesis_or_upstream'] / total:.0f} %", src)
+        r.add(f"{name}.any_rate", f"{100 * a['any'] / total:.0f} %", src)
+        for fn in ("resample", "resample_poly", "decimate", "hilbert"):
+            g = d["summary"][fn]
+            r.add(f"{name}.{fn}", g["hypothesis"], src)
+            r.add(f"{name}.{fn}.dsp", g["dsp"], src)
+            r.add(f"{name}.{fn}.mutants", g["mutants"], src)
+        r.add(f"{name}.median_seconds", f"{statistics.median(m['hypothesis_seconds'] for m in d['mutants']):.1f}", src)
+        r.add(f"{name}.timeouts", sum(m["hypothesis"] == "timeout" for m in d["mutants"]), src)
+        if name == "baseline":
+            dsp = [m["dsp_fast_seconds"] + m.get("dsp_default_seconds", 0)
+                   for m in load("automutation/results.json")["mutants"] if m["function"]]
+            r.add("baseline.dsp_median_seconds", f"{statistics.median(dsp):.1f}", "automutation/results.json")
+            r.add("baseline.dsp_only_list", ", ".join(sorted({f"{m['function']}:{m['line']}" for m in d["mutants"]
+                                                               if m["dsp_default"] in killed and m["hypothesis"] not in killed})), src)
+    src = "hypothesis_baseline/automutation/test_baseline.py"
+    r.add("baseline.lines", code_lines(BENCH / src), src)
+    r.add("baseline.dsp_lines", code_lines(BENCH / "automutation/dsp_tests/test_declarations.py"),
+          "automutation/dsp_tests/test_declarations.py")
+    src = "hypothesis_baseline/hand_mutants.json"
+    d = load(src)
+    r.add("baseline.hand.killed", d["killed"], src)
+    r.add("baseline.hand.total", d["total"], src)
+    r.add("baseline.hand.false_alarms", len(d["false_alarms"]), src)
+    r.add("baseline.hand.seconds", f"{sum(m['seconds'] for m in d['mutants']):.0f}", src)
+    r.add("baseline.hand.dsp_seconds", f"{sum(m['seconds'] for m in load('mutant_results.json')['mutants']):.0f}",
+          "mutant_results.json")
+    r.add("baseline.hand.lines", code_lines(BENCH / "hypothesis_baseline/hand_tests.py"), "hypothesis_baseline/hand_tests.py")
+    src = "hypothesis_baseline/precision.json"
+    d = load(src)
+    for fam, t in d["threshold"].items():
+        r.add(f"baseline.precision.{fam}", eps(t["hypothesis_caught_from_loss_eps"]), src)
+        r.add(f"baseline.precision.{fam}.dsp", eps(t["dsp_caught_from_loss_eps"]), src)
+    for name, t in d["realistic"].items():
+        r.add(f"baseline.precision.{name}", f"{t['hypothesis_seeds_failing']}/{d['seeds']}", src)
+        r.add(f"baseline.precision.{name}.dsp", f"{t['dsp_seeds_failing']}/{d['seeds']}", src)
+        r.add(f"baseline.precision.{name}.loss", eps(t["loss_eps"]), src)
+
+
 def collect() -> Results:
     r = Results()
     for part in (mutants, precision, oracles, calibrated, validation, error_profile, comparison, iir_structure,
-                 rediscovery, automutation, equivalence, multichannel, options, gpu_fft):
+                 rediscovery, automutation, equivalence, multichannel, options, gpu_fft, baseline):
         part(r)
     return r
 

@@ -180,6 +180,14 @@ nuit (2 h 17 UTC) : suite au profil default et chasse au profil nightly sur les 
   la campagne, rapportées à part. Deux défauts de SciPy 1.18.1 trouvés en route (SIGFPE de
   `upfirdn` en `reflect` sur un échantillon ; `decimate` + `dlti` strictement propre perd son retard avec `zero_phase=False`) :
   brouillons 7 et 8 de `papers/tickets-a-poster.md`.
+- Comparaison à Hypothesis seul (point 2 de la revue d'utilité, `docs/hypothesis-baseline.md`,
+  `benchmarks/hypothesis_baseline/`) : tests écrits à la main avec Hypothesis, `rtol=1e-7`, protocole
+  figé avant l'exécution. Fautes de structure : <!-- r:baseline.hand.killed -->31<!-- /r -->/31 mutants maison, <!-- r:baseline.rate -->64 %<!-- /r --> des 701 mutants
+  SciPy (dsp-props <!-- r:automutation.dsp_default_rate -->57 %<!-- /r -->) en tirant les options documentées, <!-- r:baseline.options_off.rate -->42 %<!-- /r --> sans (dsp-props tire des entrées
+  complexes, qui atteignent une branche de `resample`). dsp-props seul contre les deux autres
+  suites : <!-- r:baseline.dsp_only_vs_both -->2<!-- /r --> mutants. Précision : FFT attrapée à <!-- r:baseline.precision.fft_twiddles -->5.2e6 ε<!-- /r --> au lieu de <!-- r:baseline.precision.fft_twiddles.dsp -->90 ε<!-- /r -->,
+  rééchantillonneur et streaming jamais. L'apport est la tolérance, savoir quoi tirer et vérifier,
+  et l'outillage, pas la détection des fautes de structure. Non mesuré : les 12 bugs de la redécouverte.
 - Relance des deux campagnes (idée 1.6, après 1.1 à 1.5) : déclarations figées inchangées.
   Mutation (`benchmarks/automutation/rerun.py`, côté dsp-props seul) : <!-- r:automutation.rerun.changed -->0<!-- /r --> résultat changé sur
   <!-- r:automutation.rerun.mutants -->701<!-- /r -->, <!-- r:automutation.dsp_default_rate -->57 %<!-- /r --> ; les gains de 1.1 à 1.3 passent par des déclarations écrites après (rapportés à part).
