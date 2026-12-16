@@ -193,6 +193,40 @@ way from the other side: the dsp-props relations with uniform inputs and a fixed
 ("generic-pbt") caught almost as many functional faults as with the dsp-props generators and
 tolerances.
 
+## Historical bugs (rediscovery campaign)
+
+This part was added after the first three (at clem's request, after reading their results), with
+its protocol committed before the run.
+
+- **Bugs and releases.** The 13 bugs of `benchmarks/bugcorpus/corpus.py`, each checked on the last
+  release with the bug and the first that fixes it, in the environments of
+  `benchmarks/rediscovery.py`; 12 are counted, our own `sosfilt` report apart, as in
+  [the campaign](rediscovery.md). A bug is rediscovered on a seed when a test fails on the faulty
+  release and passes on the fixed one; three Hypothesis seeds, 200 inputs per test.
+- **Tests.** `benchmarks/hypothesis_baseline/rediscovery_tests.py`, one function per library
+  function. To isolate the properties and the tolerance, each draws **the same parameters as the
+  dsp-props declaration** of the campaign (rates, filter kinds, transform types and norms, window
+  and hop, coefficients), with Hypothesis alone: no dsp-props strategy, filters from real roots in
+  (−0.9, 0.9). The properties are what the documentation states: linearity, round trip with the
+  documented inverse, `upfirdn`'s definition, the output length, causality and DC gain of
+  `decimate`, interpolation of `resample`, preemphasis as `x[n] − c x[n−1]`, the same output
+  whatever the cut into blocks (empty blocks included) for the streaming calls, and an input left
+  unchanged by `deemphasis`. Inputs are real floats in [−1, 1], `rtol=1e-7, atol=1e-9`.
+- **Knowledge.** Unlike the SciPy mutants, the writer knew every bug (its title and trigger are in
+  the corpus) before writing the tests. Taking the parameters from the dsp-props declarations
+  limits what this knowledge can change, but the choice of properties may still owe something to
+  it (for example the in-place check of `deemphasis`): the score is an upper estimate.
+- **Calibration**, on the fixed releases only: the check of `preemphasis` compared `y[0]` with a
+  zero initial state, while librosa's documentation gives a default `zi` of `2 y[0] − y[1]`; it now
+  checks `y[1:]` only. The block test of `preemphasis` still fails on the fixed release 0.8.0,
+  because SciPy 1.4's `lfilter` raises on an empty block (scipy#22571, the bug of the
+  `lfilter` entry): a real defect, kept and counted as failing on both releases, as dsp-props does.
+- Run with `python benchmarks/hypothesis_baseline/rediscovery.py` (Linux or macOS, `uv`; a few
+  minutes once the environments are built); results in
+  `benchmarks/hypothesis_baseline/rediscovery.json`.
+
+Results: to be filled in by the run.
+
 ## What it means
 
 - On faults of structure, the inputs decide: options drawn give the baseline its lead, complex
@@ -206,6 +240,5 @@ tolerances.
   extreme amplitudes and pathological lengths without being asked.
 - Precision is the measurable advantage: one to five orders of magnitude on the losses caught,
   and losses of resamplers and block processors that a fixed tolerance never sees.
-- Not measured here: the 12 historical bugs of the rediscovery campaign (each needs its own old
-  release environment), the readability of counterexamples, and the time a user takes to write
+- Not measured here: the readability of counterexamples, and the time a user takes to write
   either version.
