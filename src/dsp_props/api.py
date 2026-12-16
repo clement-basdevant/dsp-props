@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, Phase, given, settings
 from hypothesis import seed as _seed
 from hypothesis.errors import FlakyFailure, HypothesisException, Unsatisfiable
 
@@ -681,6 +681,13 @@ def _database(database):
     return DirectoryBasedExampleDatabase(os.fspath(database))
 
 
+# Every phase but ``explain``. The explain phase runs the shrunk failure again with parts of it
+# varied, only to print which parts matter; dsp-props never shows that output. In Hypothesis
+# 6.173.0 to 6.173.3 it also changed the failure that is finally replayed (and reported): the
+# equivalence counterexample of the tests came out as 127 samples instead of 1 (fixed in 6.173.4).
+_PHASES = tuple(p for p in Phase if p.name != "explain")
+
+
 def _hypothesis_test(rel, spec, max_examples, derandomize, seed=None, database=None, key=b""):
     def run_inner(inputs):
         trace["calls"] += 1
@@ -700,7 +707,7 @@ def _hypothesis_test(rel, spec, max_examples, derandomize, seed=None, database=N
     run_inner._hypothesis_internal_add_digest = key + b"\0" + rel.name.encode()  # type: ignore[attr-defined]
     run = settings(max_examples=max_examples, deadline=None, database=database,
                    derandomize=derandomize, suppress_health_check=list(HealthCheck),
-                   print_blob=False)(given(rel.inputs(spec))(run_inner))
+                   print_blob=False, phases=_PHASES)(given(rel.inputs(spec))(run_inner))
     if seed is not None:
         run = _seed(seed)(run)
     trace: dict[str, Any] = {"calls": 0, "example": None, "has_example": False, "first_failure": None}
