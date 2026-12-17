@@ -1,0 +1,636 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "examples": 200,
+ "bugs": [
+  {
+   "key": "scipy-upfirdn-length",
+   "function": "upfirdn",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.5.0"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 6.1,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_definition"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_definition": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\n(shapes (2,), (1,) mismatch)\n ACTUAL: array([0., 0.])\n DESIRED: array([0.])"
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_definition"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_definition": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\n(shapes (2,), (1,) mismatch)\n ACTUAL: array([0., 0.])\n DESIRED: array([0.])"
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_definition"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_definition": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\n(shapes (2,), (1,) mismatch)\n ACTUAL: array([0., 0.])\n DESIRED: array([0.])"
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-decimate-iir-stability",
+   "function": "decimate",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.23.5",
+    "scipy": "1.9.3"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.23.5",
+    "scipy": "1.10.0"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 0,
+   "seconds": 15.7,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "scipy-decimate-dlti",
+   "function": "decimate",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.9.25",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1"
+   },
+   "fixed_versions": {
+    "python": "3.9.25",
+    "numpy": "1.24.4",
+    "scipy": "1.11.0"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 14.0,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "scipy-dst-ortho",
+   "function": "dst",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+   },
+   "fixed_versions": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 8.0,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_orthonormal"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_orthonormal": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 1 (100%)\nMax absolute difference among violations: 0.41421356\nMax relative difference among violations: 0.29289322\n ACTUAL: array(1.)\n DESIRED: array(1.414214)"
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_orthonormal"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_orthonormal": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 1 (100%)\nMax absolute difference among violations: 0.41421356\nMax relative difference among violations: 0.29289322\n ACTUAL: array(1.)\n DESIRED: array(1.414214)"
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_orthonormal"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_orthonormal": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 1 (100%)\nMax absolute difference among violations: 0.41421356\nMax relative difference among violations: 0.29289322\n ACTUAL: array(1.)\n DESIRED: array(1.414214)"
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-fht-odd",
+   "function": "fht",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1"
+   },
+   "fixed_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.0"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 0,
+   "seconds": 7.8,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "scipy-resample-complex",
+   "function": "resample",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+   },
+   "fixed_versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.16.0"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 2,
+   "seconds": 9.0,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "scipy-lfilter-empty",
+   "function": "lfilter",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261210.3cd11a6"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 8.8,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)"
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)"
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "RemoteError: ValueError: v cannot be empty"
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-sosfilt-empty",
+   "function": "sosfilt",
+   "ours": true,
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261210.3cd11a6"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 5.3,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "RemoteError: ValueError: cannot reshape array of size 0 into shape (0)"
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "RemoteError: ValueError: cannot reshape array of size 0 into shape (0)"
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_blocks"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_blocks": "RemoteError: ValueError: cannot reshape array of size 0 into shape (0)"
+     }
+    }
+   ]
+  },
+  {
+   "key": "scipy-decimate-complex-zeros",
+   "function": "decimate",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261210.3cd11a6"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 0,
+   "seconds": 12.6,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "scipy-shorttimefft-padding",
+   "function": "ShortTimeFFT",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "fixed_versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "2.0.0.dev0+git20261210.3cd11a6"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 0,
+   "seconds": 11.3,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "librosa-preemphasis-glitch",
+   "function": "preemphasis",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.7.2"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.8.0"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 11.4,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_linear"
+     ],
+     "both": [
+      "test_blocks"
+     ],
+     "fixed_only": [],
+     "messages": {
+      "test_linear": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: -0.5 (ACTUAL), -1.0 (DESIRED)\nMax absolute difference among violations: 0.5\nMax relative difference among violations: 0.5\n ACTUAL: array([-0.5,  0. ])\n DESIRED: array([-1.,  0.])",
+      "test_blocks": "RemoteError: ValueError: v cannot be empty"
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_linear"
+     ],
+     "both": [
+      "test_blocks"
+     ],
+     "fixed_only": [],
+     "messages": {
+      "test_linear": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: -0.5 (ACTUAL), -1.0 (DESIRED)\nMax absolute difference among violations: 0.5\nMax relative difference among violations: 0.5\n ACTUAL: array([-0.5,  0. ])\n DESIRED: array([-1.,  0.])",
+      "test_blocks": "RemoteError: ValueError: v cannot be empty"
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_linear"
+     ],
+     "both": [
+      "test_blocks"
+     ],
+     "fixed_only": [],
+     "messages": {
+      "test_linear": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: -0.5 (ACTUAL), -1.0 (DESIRED)\nMax absolute difference among violations: 0.5\nMax relative difference among violations: 0.5\n ACTUAL: array([-0.5,  0. ])\n DESIRED: array([-1.,  0.])",
+      "test_blocks": "RemoteError: ValueError: v cannot be empty"
+     }
+    }
+   ]
+  },
+  {
+   "key": "librosa-stft-large-window",
+   "function": "librosa.stft",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.7.2"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.18.5",
+    "scipy": "1.4.1",
+    "librosa": "0.8.0"
+   },
+   "rediscovered_seeds": 0,
+   "dsp_rediscovered_seeds": 0,
+   "seconds": 10.4,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 1,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    },
+    {
+     "seed": 2,
+     "faulty_only": [],
+     "both": [],
+     "fixed_only": [],
+     "messages": {}
+    }
+   ]
+  },
+  {
+   "key": "librosa-deemphasis-inplace",
+   "function": "deemphasis",
+   "ours": false,
+   "faulty_versions": {
+    "python": "3.8.20",
+    "numpy": "1.20.3",
+    "scipy": "1.6.3",
+    "librosa": "0.8.1"
+   },
+   "fixed_versions": {
+    "python": "3.8.20",
+    "numpy": "1.20.3",
+    "scipy": "1.6.3",
+    "librosa": "0.9.0"
+   },
+   "rediscovered_seeds": 3,
+   "dsp_rediscovered_seeds": 3,
+   "seconds": 11.0,
+   "seeds": [
+    {
+     "seed": 0,
+     "faulty_only": [
+      "test_input_unchanged",
+      "test_round_trip"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_round_trip": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 1.0000000000000002 (ACTUAL), 0.6666666666666667 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.5\n ACTUAL: array([1., 1.])\n DESIRED: ar",
+      "test_input_unchanged": "AssertionError: \nNot equal to tolerance rtol=0, atol=0\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 0.6666666666666667 (ACTUAL), 1.0 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.33333333\n ACTUAL: array([0.666667, 1.      ])\n DESIRED: array("
+     }
+    },
+    {
+     "seed": 1,
+     "faulty_only": [
+      "test_input_unchanged",
+      "test_round_trip"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_round_trip": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 1.0000000000000002 (ACTUAL), 0.6666666666666667 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.5\n ACTUAL: array([1., 1.])\n DESIRED: ar",
+      "test_input_unchanged": "AssertionError: \nNot equal to tolerance rtol=0, atol=0\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 0.6666666666666667 (ACTUAL), 1.0 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.33333333\n ACTUAL: array([0.666667, 1.      ])\n DESIRED: array("
+     }
+    },
+    {
+     "seed": 2,
+     "faulty_only": [
+      "test_input_unchanged",
+      "test_round_trip"
+     ],
+     "both": [],
+     "fixed_only": [],
+     "messages": {
+      "test_round_trip": "AssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-09\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 1.0000000000000002 (ACTUAL), 0.6666666666666667 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.5\n ACTUAL: array([1., 1.])\n DESIRED: ar",
+      "test_input_unchanged": "AssertionError: \nNot equal to tolerance rtol=0, atol=0\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [0]: 0.6666666666666667 (ACTUAL), 1.0 (DESIRED)\nMax absolute difference among violations: 0.33333333\nMax relative difference among violations: 0.33333333\n ACTUAL: array([0.666667, 1.      ])\n DESIRED: array("
+     }
+    }
+   ]
+  }
+ ]
+}

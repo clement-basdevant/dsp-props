@@ -256,3 +256,87 @@
 \newcommand{\dpGpuFftCupyGpuCSixFourWorst}{\ensuremath{3.0 \varepsilon}}  % gpu_fft.cupy_gpu.c64.worst
 \newcommand{\dpGpuFftCupyGpuCSixFourWorstN}{124}  % gpu_fft.cupy_gpu.c64.worst_n
 \newcommand{\dpGpuFftCupyGpuCSixFourMedian}{\ensuremath{1.5 \varepsilon}}  % gpu_fft.cupy_gpu.c64.median
+\newcommand{\dpBaselineKilled}{450}  % baseline.killed
+\newcommand{\dpBaselineRate}{64 %}  % baseline.rate
+\newcommand{\dpBaselineDspOnly}{16}  % baseline.dsp_only
+\newcommand{\dpBaselineHypothesisOnly}{68}  % baseline.hypothesis_only
+\newcommand{\dpBaselineDspOnlyVsBoth}{2}  % baseline.dsp_only_vs_both
+\newcommand{\dpBaselineHypothesisOrUpstreamRate}{82 %}  % baseline.hypothesis_or_upstream_rate
+\newcommand{\dpBaselineAnyRate}{82 %}  % baseline.any_rate
+\newcommand{\dpBaselineResample}{203}  % baseline.resample
+\newcommand{\dpBaselineResampleDsp}{157}  % baseline.resample.dsp
+\newcommand{\dpBaselineResampleMutants}{281}  % baseline.resample.mutants
+\newcommand{\dpBaselineResamplePoly}{101}  % baseline.resample_poly
+\newcommand{\dpBaselineResamplePolyDsp}{93}  % baseline.resample_poly.dsp
+\newcommand{\dpBaselineResamplePolyMutants}{206}  % baseline.resample_poly.mutants
+\newcommand{\dpBaselineDecimate}{69}  % baseline.decimate
+\newcommand{\dpBaselineDecimateDsp}{71}  % baseline.decimate.dsp
+\newcommand{\dpBaselineDecimateMutants}{121}  % baseline.decimate.mutants
+\newcommand{\dpBaselineHilbert}{77}  % baseline.hilbert
+\newcommand{\dpBaselineHilbertDsp}{77}  % baseline.hilbert.dsp
+\newcommand{\dpBaselineHilbertMutants}{93}  % baseline.hilbert.mutants
+\newcommand{\dpBaselineMedianSeconds}{5.3}  % baseline.median_seconds
+\newcommand{\dpBaselineTimeouts}{5}  % baseline.timeouts
+\newcommand{\dpBaselineDspMedianSeconds}{10.6}  % baseline.dsp_median_seconds
+\newcommand{\dpBaselineDspOnlyList}{decimate:636, decimate:637, decimate:644, decimate:670, resample:278, resample:290, resample_poly:472, resample_poly:474, resample_poly:485, resample_poly:488}  % baseline.dsp_only_list
+\newcommand{\dpBaselineOptionsOffKilled}{293}  % baseline.options_off.killed
+\newcommand{\dpBaselineOptionsOffRate}{42 %}  % baseline.options_off.rate
+\newcommand{\dpBaselineOptionsOffDspOnly}{110}  % baseline.options_off.dsp_only
+\newcommand{\dpBaselineOptionsOffHypothesisOnly}{5}  % baseline.options_off.hypothesis_only
+\newcommand{\dpBaselineOptionsOffDspOnlyVsBoth}{2}  % baseline.options_off.dsp_only_vs_both
+\newcommand{\dpBaselineOptionsOffHypothesisOrUpstreamRate}{82 %}  % baseline.options_off.hypothesis_or_upstream_rate
+\newcommand{\dpBaselineOptionsOffAnyRate}{82 %}  % baseline.options_off.any_rate
+\newcommand{\dpBaselineOptionsOffResample}{66}  % baseline.options_off.resample
+\newcommand{\dpBaselineOptionsOffResampleDsp}{157}  % baseline.options_off.resample.dsp
+\newcommand{\dpBaselineOptionsOffResampleMutants}{281}  % baseline.options_off.resample.mutants
+\newcommand{\dpBaselineOptionsOffResamplePoly}{85}  % baseline.options_off.resample_poly
+\newcommand{\dpBaselineOptionsOffResamplePolyDsp}{93}  % baseline.options_off.resample_poly.dsp
+\newcommand{\dpBaselineOptionsOffResamplePolyMutants}{206}  % baseline.options_off.resample_poly.mutants
+\newcommand{\dpBaselineOptionsOffDecimate}{65}  % baseline.options_off.decimate
+\newcommand{\dpBaselineOptionsOffDecimateDsp}{71}  % baseline.options_off.decimate.dsp
+\newcommand{\dpBaselineOptionsOffDecimateMutants}{121}  % baseline.options_off.decimate.mutants
+\newcommand{\dpBaselineOptionsOffHilbert}{77}  % baseline.options_off.hilbert
+\newcommand{\dpBaselineOptionsOffHilbertDsp}{77}  % baseline.options_off.hilbert.dsp
+\newcommand{\dpBaselineOptionsOffHilbertMutants}{93}  % baseline.options_off.hilbert.mutants
+\newcommand{\dpBaselineOptionsOffMedianSeconds}{4.3}  % baseline.options_off.median_seconds
+\newcommand{\dpBaselineOptionsOffTimeouts}{5}  % baseline.options_off.timeouts
+\newcommand{\dpBaselineLines}{65}  % baseline.lines
+\newcommand{\dpBaselineDspLines}{23}  % baseline.dsp_lines
+\newcommand{\dpBaselineHandKilled}{31}  % baseline.hand.killed
+\newcommand{\dpBaselineHandTotal}{31}  % baseline.hand.total
+\newcommand{\dpBaselineHandFalseAlarms}{0}  % baseline.hand.false_alarms
+\newcommand{\dpBaselineHandSeconds}{27}  % baseline.hand.seconds
+\newcommand{\dpBaselineHandDspSeconds}{189}  % baseline.hand.dsp_seconds
+\newcommand{\dpBaselineHandLines}{89}  % baseline.hand.lines
+\newcommand{\dpBaselineRediscoveryFound}{5}  % baseline.rediscovery.found
+\newcommand{\dpBaselineRediscoveryDspFound}{7}  % baseline.rediscovery.dsp_found
+\newcommand{\dpBaselineRediscoveryBugs}{12}  % baseline.rediscovery.bugs
+\newcommand{\dpBaselineRediscoveryDspOnly}{scipy-decimate-dlti, scipy-resample-complex}  % baseline.rediscovery.dsp_only
+\newcommand{\dpBaselineRediscoveryHypothesisOnly}{none}  % baseline.rediscovery.hypothesis_only
+\newcommand{\dpBaselinePrecisionFftTwiddles}{\ensuremath{5.2\times10^{6} \varepsilon}}  % baseline.precision.fft_twiddles
+\newcommand{\dpBaselinePrecisionFftTwiddlesDsp}{\ensuremath{90 \varepsilon}}  % baseline.precision.fft_twiddles.dsp
+\newcommand{\dpBaselinePrecisionIirCoefficients}{\ensuremath{9.6\times10^{7} \varepsilon}}  % baseline.precision.iir_coefficients
+\newcommand{\dpBaselinePrecisionIirCoefficientsDsp}{\ensuremath{7.1\times10^{5} \varepsilon}}  % baseline.precision.iir_coefficients.dsp
+\newcommand{\dpBaselinePrecisionIirArithmetic}{\ensuremath{2.0\times10^{8} \varepsilon}}  % baseline.precision.iir_arithmetic
+\newcommand{\dpBaselinePrecisionIirArithmeticDsp}{\ensuremath{3.0\times10^{6} \varepsilon}}  % baseline.precision.iir_arithmetic.dsp
+\newcommand{\dpBaselinePrecisionResamplerTaps}{never}  % baseline.precision.resampler_taps
+\newcommand{\dpBaselinePrecisionResamplerTapsDsp}{never}  % baseline.precision.resampler_taps.dsp
+\newcommand{\dpBaselinePrecisionResamplerArithmetic}{never}  % baseline.precision.resampler_arithmetic
+\newcommand{\dpBaselinePrecisionResamplerArithmeticDsp}{\ensuremath{1.1\times10^{5} \varepsilon}}  % baseline.precision.resampler_arithmetic.dsp
+\newcommand{\dpBaselinePrecisionStreamingState}{never}  % baseline.precision.streaming_state
+\newcommand{\dpBaselinePrecisionStreamingStateDsp}{\ensuremath{7.1\times10^{3} \varepsilon}}  % baseline.precision.streaming_state.dsp
+\newcommand{\dpBaselinePrecisionFftRadixTwoRecursiveTwiddles}{0/3}  % baseline.precision.fft_radix2_recursive_twiddles
+\newcommand{\dpBaselinePrecisionFftRadixTwoRecursiveTwiddlesDsp}{0/3}  % baseline.precision.fft_radix2_recursive_twiddles.dsp
+\newcommand{\dpBaselinePrecisionFftRadixTwoRecursiveTwiddlesLoss}{\ensuremath{19 \varepsilon}}  % baseline.precision.fft_radix2_recursive_twiddles.loss
+\newcommand{\dpBaselinePrecisionFftRadixTwoSingleTwiddles}{3/3}  % baseline.precision.fft_radix2_single_twiddles
+\newcommand{\dpBaselinePrecisionFftRadixTwoSingleTwiddlesDsp}{3/3}  % baseline.precision.fft_radix2_single_twiddles.dsp
+\newcommand{\dpBaselinePrecisionFftRadixTwoSingleTwiddlesLoss}{\ensuremath{2.5\times10^{8} \varepsilon}}  % baseline.precision.fft_radix2_single_twiddles.loss
+\newcommand{\dpBaselinePrecisionFftNaiveDftUnreduced}{0/3}  % baseline.precision.fft_naive_dft_unreduced
+\newcommand{\dpBaselinePrecisionFftNaiveDftUnreducedDsp}{3/3}  % baseline.precision.fft_naive_dft_unreduced.dsp
+\newcommand{\dpBaselinePrecisionFftNaiveDftUnreducedLoss}{\ensuremath{800 \varepsilon}}  % baseline.precision.fft_naive_dft_unreduced.loss
+\newcommand{\dpBaselinePrecisionFftGoertzel}{0/3}  % baseline.precision.fft_goertzel
+\newcommand{\dpBaselinePrecisionFftGoertzelDsp}{3/3}  % baseline.precision.fft_goertzel.dsp
+\newcommand{\dpBaselinePrecisionFftGoertzelLoss}{\ensuremath{1.4\times10^{4} \varepsilon}}  % baseline.precision.fft_goertzel.loss
+\newcommand{\dpBaselinePrecisionIirSingleCoefficients}{3/3}  % baseline.precision.iir_single_coefficients
+\newcommand{\dpBaselinePrecisionIirSingleCoefficientsDsp}{3/3}  % baseline.precision.iir_single_coefficients.dsp
+\newcommand{\dpBaselinePrecisionIirSingleCoefficientsLoss}{\ensuremath{7.1\times10^{9} \varepsilon}}  % baseline.precision.iir_single_coefficients.loss

@@ -263,3 +263,87 @@ scripts; do not edit. A number quoted in the documentation is marked
 | `gpu_fft.cupy_gpu.c64.worst` | 3.0 ε | `gpu_fft_profile.json` |
 | `gpu_fft.cupy_gpu.c64.worst_n` | 124 | `gpu_fft_profile.json` |
 | `gpu_fft.cupy_gpu.c64.median` | 1.5 ε | `gpu_fft_profile.json` |
+| `baseline.killed` | 450 | `hypothesis_baseline/automutation.json` |
+| `baseline.rate` | 64 % | `hypothesis_baseline/automutation.json` |
+| `baseline.dsp_only` | 16 | `hypothesis_baseline/automutation.json` |
+| `baseline.hypothesis_only` | 68 | `hypothesis_baseline/automutation.json` |
+| `baseline.dsp_only_vs_both` | 2 | `hypothesis_baseline/automutation.json` |
+| `baseline.hypothesis_or_upstream_rate` | 82 % | `hypothesis_baseline/automutation.json` |
+| `baseline.any_rate` | 82 % | `hypothesis_baseline/automutation.json` |
+| `baseline.resample` | 203 | `hypothesis_baseline/automutation.json` |
+| `baseline.resample.dsp` | 157 | `hypothesis_baseline/automutation.json` |
+| `baseline.resample.mutants` | 281 | `hypothesis_baseline/automutation.json` |
+| `baseline.resample_poly` | 101 | `hypothesis_baseline/automutation.json` |
+| `baseline.resample_poly.dsp` | 93 | `hypothesis_baseline/automutation.json` |
+| `baseline.resample_poly.mutants` | 206 | `hypothesis_baseline/automutation.json` |
+| `baseline.decimate` | 69 | `hypothesis_baseline/automutation.json` |
+| `baseline.decimate.dsp` | 71 | `hypothesis_baseline/automutation.json` |
+| `baseline.decimate.mutants` | 121 | `hypothesis_baseline/automutation.json` |
+| `baseline.hilbert` | 77 | `hypothesis_baseline/automutation.json` |
+| `baseline.hilbert.dsp` | 77 | `hypothesis_baseline/automutation.json` |
+| `baseline.hilbert.mutants` | 93 | `hypothesis_baseline/automutation.json` |
+| `baseline.median_seconds` | 5.3 | `hypothesis_baseline/automutation.json` |
+| `baseline.timeouts` | 5 | `hypothesis_baseline/automutation.json` |
+| `baseline.dsp_median_seconds` | 10.6 | `automutation/results.json` |
+| `baseline.dsp_only_list` | decimate:636, decimate:637, decimate:644, decimate:670, resample:278, resample:290, resample_poly:472, resample_poly:474, resample_poly:485, resample_poly:488 | `hypothesis_baseline/automutation.json` |
+| `baseline.options_off.killed` | 293 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.rate` | 42 % | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.dsp_only` | 110 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.hypothesis_only` | 5 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.dsp_only_vs_both` | 2 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.hypothesis_or_upstream_rate` | 82 % | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.any_rate` | 82 % | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample` | 66 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample.dsp` | 157 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample.mutants` | 281 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample_poly` | 85 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample_poly.dsp` | 93 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.resample_poly.mutants` | 206 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.decimate` | 65 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.decimate.dsp` | 71 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.decimate.mutants` | 121 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.hilbert` | 77 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.hilbert.dsp` | 77 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.hilbert.mutants` | 93 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.median_seconds` | 4.3 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.options_off.timeouts` | 5 | `hypothesis_baseline/automutation_options_off.json` |
+| `baseline.lines` | 65 | `hypothesis_baseline/automutation/test_baseline.py` |
+| `baseline.dsp_lines` | 23 | `automutation/dsp_tests/test_declarations.py` |
+| `baseline.hand.killed` | 31 | `hypothesis_baseline/hand_mutants.json` |
+| `baseline.hand.total` | 31 | `hypothesis_baseline/hand_mutants.json` |
+| `baseline.hand.false_alarms` | 0 | `hypothesis_baseline/hand_mutants.json` |
+| `baseline.hand.seconds` | 27 | `hypothesis_baseline/hand_mutants.json` |
+| `baseline.hand.dsp_seconds` | 189 | `mutant_results.json` |
+| `baseline.hand.lines` | 89 | `hypothesis_baseline/hand_tests.py` |
+| `baseline.rediscovery.found` | 5 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.dsp_found` | 7 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.bugs` | 12 | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.dsp_only` | scipy-decimate-dlti, scipy-resample-complex | `hypothesis_baseline/rediscovery.json` |
+| `baseline.rediscovery.hypothesis_only` | none | `hypothesis_baseline/rediscovery.json` |
+| `baseline.precision.fft_twiddles` | 5.2e6 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_twiddles.dsp` | 90 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_coefficients` | 9.6e7 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_coefficients.dsp` | 7.1e5 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_arithmetic` | 2.0e8 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_arithmetic.dsp` | 3.0e6 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.resampler_taps` | never | `hypothesis_baseline/precision.json` |
+| `baseline.precision.resampler_taps.dsp` | never | `hypothesis_baseline/precision.json` |
+| `baseline.precision.resampler_arithmetic` | never | `hypothesis_baseline/precision.json` |
+| `baseline.precision.resampler_arithmetic.dsp` | 1.1e5 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.streaming_state` | never | `hypothesis_baseline/precision.json` |
+| `baseline.precision.streaming_state.dsp` | 7.1e3 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_recursive_twiddles` | 0/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_recursive_twiddles.dsp` | 0/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_recursive_twiddles.loss` | 19 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_single_twiddles` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_single_twiddles.dsp` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_radix2_single_twiddles.loss` | 2.5e8 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_naive_dft_unreduced` | 0/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_naive_dft_unreduced.dsp` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_naive_dft_unreduced.loss` | 800 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_goertzel` | 0/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_goertzel.dsp` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.fft_goertzel.loss` | 1.4e4 ε | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_single_coefficients` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_single_coefficients.dsp` | 3/3 | `hypothesis_baseline/precision.json` |
+| `baseline.precision.iir_single_coefficients.loss` | 7.1e9 ε | `hypothesis_baseline/precision.json` |

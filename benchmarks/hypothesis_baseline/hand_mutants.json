@@ -1,0 +1,265 @@
+{
+ "killed": 31,
+ "total": 31,
+ "false_alarms": {},
+ "mutants": [
+  {
+   "mutant": "fft_ifft_missing_1_over_n",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.67
+  },
+  {
+   "mutant": "fft_ifft_missing_conj",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.55
+  },
+  {
+   "mutant": "fft_circular_off_by_one",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.75
+  },
+  {
+   "mutant": "fft_wrong_normalisation",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy",
+    "test_impulse"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "mutant": "fft_float32_internal",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "mutant": "fft_wrong_twiddle_sign",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 4.12
+  },
+  {
+   "mutant": "fft_last_sample_dropped",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy",
+    "test_impulse"
+   ],
+   "seconds": 0.75
+  },
+  {
+   "mutant": "fft_dc_offset",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "mutant": "rfft_half_bins_off_by_one",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy",
+    "test_impulse"
+   ],
+   "seconds": 1.18
+  },
+  {
+   "mutant": "rfft_inverse_ignores_length",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "mutant": "rfft_nyquist_halved",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy",
+    "test_impulse"
+   ],
+   "seconds": 0.79
+  },
+  {
+   "mutant": "rfft_conjugated",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "mutant": "rfft_inverse_without_symmetry",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "mutant": "dct_missing_dc_weight",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.64
+  },
+  {
+   "mutant": "dct_inverse_wrong_type",
+   "killed": true,
+   "tests": [
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.56
+  },
+  {
+   "mutant": "dct_float32_internal",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_round_trip_and_energy"
+   ],
+   "seconds": 0.65
+  },
+  {
+   "mutant": "iir_float32_recursion",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_transfer_and_causality"
+   ],
+   "seconds": 0.91
+  },
+  {
+   "mutant": "iir_zero_phase_declared_causal",
+   "killed": true,
+   "tests": [
+    "test_transfer_and_causality"
+   ],
+   "seconds": 1.19
+  },
+  {
+   "mutant": "iir_coefficients_change",
+   "killed": true,
+   "tests": [
+    "test_transfer_and_causality"
+   ],
+   "seconds": 1.24
+  },
+  {
+   "mutant": "iir_nonzero_initial_state",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_transfer_and_causality"
+   ],
+   "seconds": 0.85
+  },
+  {
+   "mutant": "iir_wrong_gain",
+   "killed": true,
+   "tests": [
+    "test_transfer_and_causality"
+   ],
+   "seconds": 0.99
+  },
+  {
+   "mutant": "rate_missing_interpolation_gain",
+   "killed": true,
+   "tests": [
+    "test_gain"
+   ],
+   "seconds": 1.22
+  },
+  {
+   "mutant": "rate_weak_antialiasing",
+   "killed": true,
+   "tests": [
+    "test_gain"
+   ],
+   "seconds": 0.89
+  },
+  {
+   "mutant": "rate_floor_length",
+   "killed": true,
+   "tests": [
+    "test_length_and_shift"
+   ],
+   "seconds": 0.87
+  },
+  {
+   "mutant": "rate_phase_depends_on_length",
+   "killed": true,
+   "tests": [
+    "test_length_and_shift"
+   ],
+   "seconds": 1.02
+  },
+  {
+   "mutant": "rate_float32_filter",
+   "killed": true,
+   "tests": [
+    "test_linear"
+   ],
+   "seconds": 1.02
+  },
+  {
+   "mutant": "rate_state_leak",
+   "killed": true,
+   "tests": [
+    "test_linear",
+    "test_length_and_shift"
+   ],
+   "seconds": 0.79
+  },
+  {
+   "mutant": "stream_state_reset_every_block",
+   "killed": true,
+   "tests": [
+    "test_blocks"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "mutant": "stream_history_off_by_one",
+   "killed": true,
+   "tests": [
+    "test_blocks"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "mutant": "stream_empty_block_resets_state",
+   "killed": true,
+   "tests": [
+    "test_blocks"
+   ],
+   "seconds": 0.36
+  },
+  {
+   "mutant": "stream_short_block_passthrough",
+   "killed": true,
+   "tests": [
+    "test_blocks"
+   ],
+   "seconds": 0.34
+  }
+ ]
+}
